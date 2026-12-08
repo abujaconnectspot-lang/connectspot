@@ -1,0 +1,101 @@
+Objective
+- Build the complete “Abuja Hook Spot” paid dating platform (Next.js 16 + TypeScript + Tailwind v4 + Supabase + Paystack), all 10 phases, production-ready, with no fake statistics or testimonials.
+Requirements
+- Next.js 16 App Router, TypeScript, Tailwind v4, Framer Motion, Supabase (Postgres/Auth/Storage/Realtime/RLS), Paystack behind a provider interface, video behind an interface, Resend, Zod, React Hook Form, TanStack Query, Vercel, Vitest + Playwright.
+- Public marketing/legal pages, /app/*, /admin/*, APIs, 18+ age gate, Nigerian phone OTP, verification, discovery/matching, realtime chat, video dates, subscriptions, moderation, notifications, privacy/NDPA, admin, hardening, docs.
+- No fabricated member counts, testimonials, success stories or fake profile content; success stories hidden until real consented content exists.
+- Legal pages marked templates for lawyer review; no bank details hardcoded; payment verification server-side only.
+- App must remain usable in no-env mode: marketing/legal pages render; app/admin show configuration guidance.
+- Record ambiguous decisions in DECISIONS.md.
+Decisions
+- Stack versions: Next 16.5.1, React 19.3.1, Tailwind 4.3.5, TypeScript 5.9.3; Next 16 conventions (src/proxy.ts, async params/cookies).
+- Self-hosted fonts; custom abstract SVG hero/logo art, no stock models on public pages.
+- Private Storage buckets + signed URLs; Sharp re-encode/EXIF strip; uploads via server API.
+- Paystack webhook is source of truth (HMAC SHA512, idempotent webhook_events), plus server-side verify route.
+- Subscription gating in DB helpers, 3-day grace period.
+- Incognito is a feature-flagged premium perk; only neighbourhood + approximate distance bands stored/displayed.
+- Auth uses Supabase email/password with consent metadata; Nigerian phone verification via updateUser + verifyOtp (phone_change).
+- CSP nonce generated in src/proxy.ts; JSON-LD uses nonce from headers().
+- Member writes touching protected fields use service-role client after explicit session checks.
+- Photos insert as pending; auto-moderation only when Sightengine configured, otherwise human review.
+- Account deletion soft-deletes immediately, hard auth deletion after 30 days via cron.
+- Member pages use public_profiles/public_photos; getProfileRelationship supplies liked/saved/blocked/match flags.
+- Admin content publishing enforces real consent for success stories (consent_reference required before publish).
+- Video join uses Daily room URL rebuilt from VIDEO_PROVIDER_DOMAIN + short-lived meeting token; mock mode returns configured:false.
+- Vitest 5 requires vite as a required peer; installed vite@8.4.2 as devDependency.
+- Vitest config renamed vitest.config.ts → vitest.config.mts to avoid Vite native config-loader warning.
+Work State
+Completed
+- Config, dependencies, design tokens, SEO files, constants/types/utils/env, content, UI components, Supabase/data/auth foundations.
+- Root layout, age gate, cookie consent, providers, Analytics, skip link, JSON-LD with nonce; src/proxy.ts with CSP/session refresh.
+- Marketing pages: home + sections, /how-it-works, /matches, /safety, /success-stories, /pricing, /contact, /stories, /stories/[slug], /terms, /privacy, /community-guidelines, /refund-policy.
+- Auth pages /login, /join, /suspended, /forgot-password, /reset-password; /auth/callback, /auth/signout.
+- Shared server libs: api.ts, rate-limit.ts, validation.ts, paystack.ts, email.ts, video.ts, moderation.ts, notifications.ts, audit.ts, billing.ts.
+- Supabase schema, functions/triggers/views/RPCs, RLS, non-fabricated seed.sql, supabase/config.jsonc.
+- Member data/admin data layers, incl. getProfileRelationship, getMyReports, admin metrics/queues/users/audit/content.
+- Member shell + routes: /app redirect, onboarding, discover, likes, matches, /app/matches/[id], /app/people/[id], profile, settings, billing, notifications, safety, /app/verification, /app/video.
+- Member APIs incl. onboarding, profile, photos, likes, passes, saved, blocks, messages, match actions, reports, verification, phone, notification read-all, push subscribe, video create/update, /api/video/join, billing init/verify/cancel, Paystack webhook, account export/delete, contact, cron housekeeping.
+- Admin APIs: reports, verifications, photos, users, settings, stories, success-stories, faqs.
+- Admin area: layout/nav, dashboard, reports, verifications, photos, users, stories, success stories, FAQs, settings, audit; client action/editor components.
+- Fixed earlier typecheck errors (Switch imports from @/components/ui/switch, getApiSession import, messages push-preference narrowing, report reason typing, signPaths bucket typing, unused Checkbox).
+- Created supabase/migrations/20261208000004_realtime.sql publishing messages, matches, notifications with replica identity full.
+- Created public/sw.js push-only service worker (payload {title, body, url, tag}, notification click routing).
+- Created scripts/seed-demo.mjs seeding only areas/plans/settings/FAQs/editorial stories; explicitly skips members/testimonials/success stories; supports --stories-only.
+- Fixed editorial fallback slug typo abuya-... → abuja-dating-intentions-clear-communication.
+- Added unit tests tests/unit/utils.test.ts, tests/unit/subscriptions.test.ts, tests/unit/validation.test.ts; npm test passes 41 tests across 3 files.
+- Added tests/e2e/public.spec.ts with 9 smoke tests; installed Playwright Chromium.
+- npm run typecheck passed after the mid-session fixes; npm run build passed earlier (all routes listed).
+Active
+- Fix 3 failing E2E assertions (wrong expected copy/URL):
+- home H1 is actually “Where love meets in Abuja.” (test expects /Dating in Abuja/).
+- pricing H1 is actually “One price. No games.” (test expects /Pricing/).
+- stories click did not navigate to /stories/safe-first-dates-in-abuja; link may target a different path or click intercepted/hydration issue.
+- Hydration error in E2E logs from ToastProvider (src/components/ui/toast.tsx:76) using typeof document !== "undefined" ? createPortal(...) during SSR; should be fixed to avoid server/client mismatch.
+- Write README.md, DECISIONS.md, docs/supabase-setup.md, docs/email-setup.md, docs/launch-checklist.md, docs/walkthrough-script.md, docs/legal-review.md, assets checklist.
+- Fix .env.example Paystack webhook path (/api/payments/webhook → /api/paystack/webhook).
+- Align vercel.json crons (currently renewal-reminders, expire-subscriptions, purge-deleted) with actual /api/cron/housekeeping, or add missing cron routes.
+- Initialize git and commit (not a repo yet).
+- Investigate npm audit high-severity vulnerability reported after installing vite.
+Blocked
+- DB migrations/RLS not executed or linted: no Docker/psql or Supabase project credentials.
+- No Supabase/Paystack/Resend/video credentials supplied; app must keep working in no-env mode.
+Next Move
+1. Fix the 3 E2E expectations to match actual copy/behavior, and fix the toast hydration mismatch (src/components/ui/toast.tsx — render portal only after mount via effect/state).
+2. Re-run npm run test:e2e until all 9 pass (dev server auto-starts; first compile is slow).
+3. Write docs (README, DECISIONS, setup/launch/legal/walkthrough, asset checklist) and correct .env.example webhook path.
+4. Reconcile vercel.json crons with implemented routes.
+5. Final npm run typecheck, npm test, npm run build; git init and commit all work.
+Relevant Files
+- C:\Users\hp\Documents\My Development\abjhookup\tests\e2e\public.spec.ts: failing assertions to correct.
+- C:\Users\hp\Documents\My Development\abjhookup\src\components\ui\toast.tsx: hydration mismatch around line 76 portal.
+- C:\Users\hp\Documents\My Development\abjhookup\src\app\(marketing)\page.tsx: home H1 actual text.
+- C:\Users\hp\Documents\My Development\abjhookup\src\app\(marketing)\pricing\page.tsx: pricing H1 actual text.
+- C:\Users\hp\Documents\My Development\abjhookup\src\app\(marketing)\stories\page.tsx and stories\[slug]\page.tsx: story link target.
+- C:\Users\hp\Documents\My Development\abjhookup\supabase\migrations\20261208000001_schema.sql: exact table columns.
+- C:\Users\hp\Documents\My Development\abjhookup\supabase\seed.sql: existing non-fabricated seed.
+- C:\Users\hp\Documents\My Development\abjhookup\src\lib\data\app.ts, src\lib\data\admin.ts, src\lib\data\content.ts.
+- C:\Users\hp\Documents\My Development\abjhookup\src\lib\validation.ts, src\lib\subscriptions.ts, src\lib\utils.ts.
+- C:\Users\hp\Documents\My Development\abjhookup\.env.example: webhook path correction.
+- C:\Users\hp\Documents\My Development\abjhookup\vercel.json: cron path alignment.
+- C:\Users\hp\Documents\My Development\abjhookup\package.json / vitest.config.mts / playwright.config.ts: test tooling.
+- C:\Users\hp\Documents\My Development\abjhookup\scripts\seed-demo.mjs: demo seeding.
+- C:\Users\hp\Documents\My Development\abjhookup\public\sw.js: push service worker.
+- C:\Users\hp\Documents\My Development\abjhookup\src\lib\notifications.ts: push payload shape.
+Important Context
+- Always run npm/Next commands with workdir set to canonical C:\Users\hp\Documents\My Development\abjhookup (capital Documents).
+- Working directory is not a git repo yet; no commit exists.
+- config has no .env.local; E2E runs in no-env mode, so /app and /admin render ConfigurationRequired (“Backend connection needed”).
+- vitest requires vite; installed vite@8.4.2. npm test currently passes 41 unit tests.
+- Playwright Chromium/FFmpeg/headless shell installed at C:\Users\hp\AppData\Local\ms-playwright; npm run test:e2e starts npm run dev automatically.
+- E2E beforeEach sets localStorage keys ahs-age-confirmed-v1 and ahs-cookie-consent to dismiss overlays.
+- E2E passing tests: legal template notice, success-stories empty state, app/admin config guidance, 404, sitemap/robots.
+- profiles row created by on_auth_user_created; onboarding updates existing row.
+- Discovery uses public.public_profiles/public.public_photos, not direct profile reads.
+- Storage buckets private; uploads use processImage + uploadPrivateObject with service role.
+- Onboarding requires photo_ids of at least 2 uploaded photo rows; photos may be pending.
+- discover_candidates RPC params: p_age_min, p_age_max, p_areas, p_intents, p_religions, p_education, p_verified_only, p_online_now, p_distance_km, p_query, p_lat, p_lng, p_limit, p_offset.
+- seed.sql and scripts/seed-demo.mjs contain no fake members/testimonials; success stories stay empty until real consented content.
+- App/admin render ConfigurationRequired when Supabase unconfigured; layout early-returns before rendering children, so page-level redirects do not run.
+- /api/admin/photos uses adminModerationSchema.user_id to carry the photo id (functional but confusing).
+- Video mock mode returns room_url: null; UI explains provider not configured.
+- npm install vite reported “1 high severity vulnerability”; run npm audit to inspect before finalizing.

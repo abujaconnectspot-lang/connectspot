@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" role="img" aria-label="Abstract illustration of a couple at night in Abuja">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2B0E26" />
+      <stop offset="0.5" stop-color="#170C1C" />
+      <stop offset="1" stop-color="#0B0B10" />
+    </linearGradient>
+    <radialGradient id="pinkGlow" cx="0.72" cy="0.2" r="0.55">
+      <stop offset="0" stop-color="#FF5C9E" stop-opacity="0.55" />
+      <stop offset="0.55" stop-color="#FF5C9E" stop-opacity="0.12" />
+      <stop offset="1" stop-color="#FF5C9E" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="goldGlow" cx="0.18" cy="0.62" r="0.4">
+      <stop offset="0" stop-color="#FFB020" stop-opacity="0.22" />
+      <stop offset="1" stop-color="#FFB020" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="silhouette" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A0710" />
+      <stop offset="1" stop-color="#050408" />
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B0B10" stop-opacity="0" />
+      <stop offset="1" stop-color="#08080C" />
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="22" />
+    </filter>
+    <filter id="rim" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" />
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer><feFuncA type="linear" slope="0.06" /></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="900" height="1200" fill="url(#bg)" />
+  <rect width="900" height="1200" fill="url(#pinkGlow)" />
+  <rect width="900" height="1200" fill="url(#goldGlow)" />
+
+  <!-- bokeh -->
+  <g fill="#FFC2DC">
+    <circle cx="128" cy="220" r="5" opacity="0.5" />
+    <circle cx="214" cy="150" r="2.5" opacity="0.65" />
+    <circle cx="742" cy="360" r="3.5" opacity="0.6" />
+    <circle cx="660" cy="120" r="2" opacity="0.5" />
+    <circle cx="810" cy="520" r="5" opacity="0.3" />
+    <circle cx="86" cy="520" r="3" opacity="0.4" />
+    <circle cx="520" cy="250" r="2.5" opacity="0.55" />
+  </g>
+  <g fill="#FF5C9E" opacity="0.16" filter="url(#soft)">
+    <circle cx="150" cy="420" r="46" />
+    <circle cx="780" cy="700" r="62" />
+    <circle cx="420" cy="180" r="30" />
+  </g>
+
+  <!-- neon heart -->
+  <g transform="translate(660 190) scale(0.72)" fill="none" stroke="#FF5C9E" stroke-width="4" opacity="0.8">
+    <path d="M60 100c-2-2-38-27-38-54 0-14 11-23 24-19 6 2 11 7 14 12 3-5 8-10 14-12 13-4 24 5 24 19 0 27-36 52-38 54Z" />
+  </g>
+
+  <!-- moon -->
+  <circle cx="720" cy="320" r="115" fill="#FFC2DC" opacity="0.08" filter="url(#soft)" />
+
+  <!-- skyline -->
+  <g opacity="0.85">
+    <path d="M0 960h70v-80h48v80h60v-140h56v140h58v-70h44v70h62v-190h60v190h52v-110h48v110h58v-160h64v160h56v-80h52v80h70v240H0Z" fill="#08080D" />
+    <g fill="#FF5C9E" opacity="0.35">
+      <rect x="84" y="906" width="5" height="8" /><rect x="100" y="924" width="5" height="8" />
+      <rect x="236" y="856" width="5" height="8" /><rect x="252" y="890" width="5" height="8" />
+      <rect x="470" y="806" width="5" height="8" /><rect x="486" y="842" width="5" height="8" /><rect x="470" y="878" width="5" height="8" />
+      <rect x="640" y="886" width="5" height="8" /><rect x="656" y="922" width="5" height="8" />
+    </g>
+    <g fill="#FFB020" opacity="0.3">
+      <rect x="160" y="920" width="5" height="8" /><rect x="330" y="900" width="5" height="8" />
+      <rect x="548" y="860" width="5" height="8" /><rect x="730" y="900" width="5" height="8" />
+    </g>
+  </g>
+  <rect y="880" width="900" height="320" fill="url(#sky)" />
+
+  <!-- couple -->
+  <g>
+    <!-- back figure -->
+    <g>
+      <circle cx="392" cy="642" r="132" fill="url(#silhouette)" />
+      <path d="M270 650c6-66 54-112 122-112s116 46 122 112c4 48 6 94 6 156H264c0-62 2-108 6-156Z" fill="url(#silhouette)" />
+      <path d="M330 560c22-30 86-44 126-6 24 23 28 58 20 88-12-52-84-74-146-82Z" fill="#050408" />
+      <path d="M392 510c30 0 54 18 60 46-34-20-84-22-120-2 8-26 32-44 60-44Z" fill="#0A0710" />
+      <path d="M392 510c-36 0-64 26-64 66" fill="none" stroke="#FF5C9E" stroke-width="3" opacity="0.55" filter="url(#rim)" />
+    </g>
+    <!-- front figure -->
+    <g>
+      <circle cx="568" cy="700" r="142" fill="url(#silhouette)" />
+      <path d="M560 536c58 0 100 44 104 110 3 46 4 92 10 154H446c0-80 8-134 18-176 14-58 48-88 96-88Z" fill="url(#silhouette)" />
+      <path d="M494 616c-28 60-24 124-6 184 6-78 24-144 58-192-18-8-38-4-52 8Z" fill="#050408" />
+      <path d="M636 610c28 60 24 126 4 190-8-80-26-148-58-196 18-8 40-4 54 6Z" fill="#050408" />
+      <path d="M568 558c-54 0-92 34-96 86 34-28 84-42 130-26 30 10 48 30 58 56 2-66-38-116-92-116Z" fill="#0A0710" />
+      <path d="M472 636c4-44 38-76 88-78" fill="none" stroke="#FFC2DC" stroke-width="3" opacity="0.5" filter="url(#rim)" />
+      <path d="M664 664c14 44 18 96 12 146" fill="none" stroke="#FF5C9E" stroke-width="2.5" opacity="0.35" filter="url(#rim)" />
+    </g>
+    <!-- joined hands -->
+    <path d="M470 940c40-36 74-36 108 0" fill="none" stroke="#0A0710" stroke-width="34" stroke-linecap="round" />
+  </g>
+
+  <!-- foreground light -->
+  <ellipse cx="450" cy="1120" rx="360" ry="120" fill="#FF5C9E" opacity="0.07" filter="url(#soft)" />
+
+  <!-- floating hearts -->
+  <g fill="none" stroke="#FFC2DC" stroke-width="2" opacity="0.45">
+    <path d="M764 640c0 0-16-11-16-23 0-6 5-10 10-8l6 5 6-5c5-2 10 2 10 8 0 12-16 23-16 23Z" />
+    <path d="M126 700c0 0-12-8-12-17 0-4 4-8 8-6l4 4 4-4c4-2 8 2 8 6 0 9-12 17-12 17Z" />
+  </g>
+
+  <rect width="900" height="1200" filter="url(#grain)" opacity="0.6" />
+</svg>

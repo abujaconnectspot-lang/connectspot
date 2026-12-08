@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" role="img" aria-label="Abstract illustration of a couple under a neon heart in Abuja">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#170B21" />
+      <stop offset="0.45" stop-color="#1E0C1F" />
+      <stop offset="1" stop-color="#0B0B10" />
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.32" r="0.45">
+      <stop offset="0" stop-color="#FF5C9E" stop-opacity="0.4" />
+      <stop offset="1" stop-color="#FF5C9E" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="dark3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#08070C" />
+      <stop offset="1" stop-color="#040306" />
+    </linearGradient>
+    <filter id="neon" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="16" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="blur3" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="26" />
+    </filter>
+    <filter id="grain3">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer><feFuncA type="linear" slope="0.05" /></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="900" height="1200" fill="url(#bg3)" />
+  <rect width="900" height="1200" fill="url(#halo)" />
+
+  <!-- neon heart sign -->
+  <g transform="translate(450 350)" filter="url(#neon)">
+    <path d="M0 120C-8 112-170 10-170-100c0-68 54-110 116-90 28 9 44 29 54 50 10-21 26-41 54-50 62-20 116 22 116 90C170 10 8 112 0 120Z" fill="none" stroke="#FF5C9E" stroke-width="7" stroke-linejoin="round" />
+  </g>
+  <g transform="translate(450 350)">
+    <path d="M0 104C-6 98-140 12-140-82c0-58 44-94 96-76 24 8 38 24 44 40 6-16 20-32 44-40 52-18 96 18 96 76C140 12 6 98 0 104Z" fill="none" stroke="#FFC2DC" stroke-width="1.5" opacity="0.5" />
+  </g>
+
+  <!-- hanging lights -->
+  <g stroke="#FFB020" stroke-width="1.5" opacity="0.3">
+    <path d="M60 90v170M130 90v120M200 90v210M780 90v150M850 90v210" />
+  </g>
+  <g fill="#FFB020" opacity="0.7">
+    <circle cx="60" cy="266" r="5" /><circle cx="130" cy="216" r="4" /><circle cx="200" cy="306" r="5" />
+    <circle cx="780" cy="246" r="5" /><circle cx="850" cy="306" r="4" />
+  </g>
+
+  <!-- floor -->
+  <rect y="1040" width="900" height="160" fill="#08070C" />
+  <ellipse cx="450" cy="1080" rx="330" ry="60" fill="#FF5C9E" opacity="0.15" filter="url(#blur3)" />
+
+  <!-- seated couple silhouettes -->
+  <g>
+    <!-- left person -->
+    <circle cx="360" cy="700" r="86" fill="url(#dark3)" />
+    <path d="M262 792c22-56 62-84 104-84 40 0 74 26 94 78 22 56 34 136 38 254H228c4-122 14-196 34-248Z" fill="url(#dark3)" />
+    <path d="M300 660c10-44 54-68 100-52 20 8 34 24 40 44-40-24-98-22-140 8Z" fill="#0A080E" />
+    <path d="M360 600c-54 0-92 34-96 82" fill="none" stroke="#FFC2DC" stroke-width="2.5" opacity="0.35" />
+    <!-- right person -->
+    <circle cx="566" cy="716" r="90" fill="url(#dark3)" />
+    <path d="M470 806c18-58 58-88 98-88 44 0 78 30 98 88 18 52 26 130 28 236H444c2-112 10-184 26-236Z" fill="url(#dark3)" />
+    <path d="M566 612c-46 0-82 28-90 70 34-30 100-38 148-4 6-38-18-66-58-66Z" fill="#0A080E" />
+    <path d="M654 682c18 34 26 78 26 126" fill="none" stroke="#FF5C9E" stroke-width="2.5" opacity="0.4" />
+    <!-- hands meeting -->
+    <path d="M430 940c34-22 86-22 120 4" fill="none" stroke="#060509" stroke-width="28" stroke-linecap="round" />
+  </g>
+
+  <!-- foreground bokeh -->
+  <g fill="#FF5C9E">
+    <circle cx="120" cy="880" r="16" opacity="0.25" filter="url(#blur3)" />
+    <circle cx="790" cy="930" r="22" opacity="0.2" filter="url(#blur3)" />
+    <circle cx="700" cy="560" r="4" opacity="0.5" />
+    <circle cx="190" cy="480" r="3" opacity="0.4" />
+  </g>
+
+  <rect width="900" height="1200" filter="url(#grain3)" opacity="0.6" />
+</svg>

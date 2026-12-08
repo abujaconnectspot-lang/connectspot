@@ -1,0 +1,68 @@
+/**
+ * Server-only environment access. Do not import this file from client components.
+ */
+
+function value(name: string, fallback = "") {
+  return process.env[name]?.trim() || fallback;
+}
+
+export const serverEnv = {
+  supabaseUrl: value("NEXT_PUBLIC_SUPABASE_URL"),
+  supabaseAnonKey: value("NEXT_PUBLIC_SUPABASE_ANON_KEY"),
+  supabaseServiceRoleKey: value("SUPABASE_SERVICE_ROLE_KEY"),
+  siteUrl: value("NEXT_PUBLIC_SITE_URL", "http://localhost:3000").replace(/\/$/, ""),
+  paystackPublicKey: value("PAYSTACK_PUBLIC_KEY"),
+  paystackSecretKey: value("PAYSTACK_SECRET_KEY"),
+  paystackPlanMonthly: value("PAYSTACK_PLAN_CODE_MONTHLY"),
+  paystackPlanQuarterly: value("PAYSTACK_PLAN_CODE_QUARTERLY"),
+  paystackPlanSemiannual: value("PAYSTACK_PLAN_CODE_SEMIANNUAL"),
+  videoProvider: value("VIDEO_PROVIDER", "mock"),
+  videoApiKey: value("VIDEO_PROVIDER_API_KEY"),
+  videoDomain: value("VIDEO_PROVIDER_DOMAIN"),
+  resendApiKey: value("RESEND_API_KEY"),
+  emailFrom: value("EMAIL_FROM", "Abuja Hook Spot <hello@abujahookspot.com>"),
+  supportEmail: value("SUPPORT_EMAIL", "support@abujahookspot.com"),
+  moderationProvider: value("MODERATION_PROVIDER", "none"),
+  moderationApiKey: value("MODERATION_API_KEY"),
+  turnstileSecret: value("TURNSTILE_SECRET_KEY"),
+  cronSecret: value("CRON_SECRET"),
+  upstashUrl: value("UPSTASH_REDIS_REST_URL"),
+  upstashToken: value("UPSTASH_REDIS_REST_TOKEN"),
+  vapidPublicKey: value("NEXT_PUBLIC_VAPID_PUBLIC_KEY"),
+  vapidPrivateKey: value("VAPID_PRIVATE_KEY"),
+  vapidSubject: value("VAPID_SUBJECT", "mailto:support@abujahookspot.com"),
+  sentryDsn: value("SENTRY_DSN"),
+  legalEntityName: value("LEGAL_ENTITY_NAME", "Abuja Hook Spot"),
+  supportPhone: value("SUPPORT_PHONE"),
+  facebookUrl: value("NEXT_PUBLIC_FACEBOOK_URL"),
+  instagramUrl: value("NEXT_PUBLIC_INSTAGRAM_URL"),
+  tiktokUrl: value("NEXT_PUBLIC_TIKTOK_URL", "https://www.tiktok.com/@abuja.hook.spot"),
+  smsProvider: value("SMS_PROVIDER", "none"),
+  smsApiKey: value("SMS_API_KEY"),
+  smsSenderId: value("SMS_SENDER_ID", "AbujaHookSpot"),
+  paystackWebhookSecret: value("PAYSTACK_WEBHOOK_SECRET"),
+} as const;
+
+export function isSupabaseAdminConfigured() {
+  return Boolean(serverEnv.supabaseUrl && serverEnv.supabaseServiceRoleKey);
+}
+
+export function isPaystackConfigured() {
+  return Boolean(serverEnv.paystackSecretKey);
+}
+
+export function isResendConfigured() {
+  return Boolean(serverEnv.resendApiKey);
+}
+
+export function isTurnstileConfigured() {
+  return Boolean(serverEnv.turnstileSecret);
+}
+
+export function assertServerEnv(name: keyof typeof serverEnv) {
+  const current = serverEnv[name];
+  if (!current) {
+    throw new Error(`Missing required server environment variable for "${name}".`);
+  }
+  return current;
+}

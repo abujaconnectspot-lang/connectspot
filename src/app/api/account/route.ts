@@ -48,7 +48,7 @@ export async function GET() {
         "Photo files and verification media are stored privately. Contact support to request the original files as part of your data export.",
     };
 
-    const filename = `abuja-hook-spot-export-${new Date().toISOString().slice(0, 10)}.json`;
+    const filename = `abuja-connect-spot-export-${new Date().toISOString().slice(0, 10)}.json`;
     return new NextResponse(JSON.stringify(payload, null, 2), {
       headers: {
         "Content-Type": "application/json; charset=utf-8",

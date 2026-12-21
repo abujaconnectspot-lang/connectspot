@@ -4,7 +4,7 @@ import { Cookie } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-const KEY = "ahs-cookie-consent";
+const KEY = "acs-cookie-consent";
 
 export function CookieConsent() {
   const [visible, setVisible] = useState(false);

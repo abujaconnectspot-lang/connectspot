@@ -1,44 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" role="img" aria-labelledby="title desc">
   <title id="title">Abuja Connect Spot logo</title>
-  <desc id="desc">A glossy black heart with a neon pink outline and location pin, with the Abuja Connect Spot wordmark and a pink floral flourish.</desc>
+  <desc id="desc">A warm heart with a pink outline and location pin, with the Abuja Connect Spot wordmark and a soft floral flourish.</desc>
   <defs>
     <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
       <feMerge>
         <feMergeNode in="blur" />
         <feMergeNode in="SourceGraphic" />
       </feMerge>
     </filter>
     <linearGradient id="gloss" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.35" />
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.45" />
       <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
     </linearGradient>
     <linearGradient id="pinkline" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FFC2DC" />
-      <stop offset="0.55" stop-color="#FF5C9E" />
-      <stop offset="1" stop-color="#C92A66" />
+      <stop offset="0" stop-color="#F1B9CB" />
+      <stop offset="0.55" stop-color="#A8325F" />
+      <stop offset="1" stop-color="#74213F" />
     </linearGradient>
   </defs>
 
   <g filter="url(#glow)">
-    <!-- glossy heart -->
-    <path id="heart" d="M104 166c-5-4-63-46-63-91 0-24 19-39 41-32 10 3 18 11 22 19 4-8 12-16 22-19 22-7 41 8 41 32 0 45-58 87-63 91Z" fill="#0B0B10" stroke="url(#pinkline)" stroke-width="3.4" stroke-linejoin="round" />
+    <path id="heart" d="M104 166c-5-4-63-46-63-91 0-24 19-39 41-32 10 3 18 11 22 19 4-8 12-16 22-19 22-7 41 8 41 32 0 45-58 87-63 91Z" fill="#FFF2EC" stroke="url(#pinkline)" stroke-width="3.4" stroke-linejoin="round" />
     <path d="M72 70c9-9 22-8 30 1-11 1-20 7-25 17-5-6-7-12-5-18Z" fill="url(#gloss)" />
-    <!-- location pin -->
-    <path d="M104 12c-12 0-21 9-21 21 0 16 21 35 21 35s21-19 21-35c0-12-9-21-21-21Z" fill="#FF5C9E" stroke="#FFC2DC" stroke-width="2" />
-    <circle cx="104" cy="33" r="7" fill="#0B0B10" />
-    <!-- sparkles -->
-    <path d="M172 44l3.2 8.4 8.4 3.2-8.4 3.2-3.2 8.4-3.2-8.4-8.4-3.2 8.4-3.2Z" fill="#FFC2DC" opacity="0.8" />
+    <path d="M104 12c-12 0-21 9-21 21 0 16 21 35 21 35s21-19 21-35c0-12-9-21-21-21Z" fill="#A8325F" stroke="#8E2A51" stroke-width="2" />
+    <circle cx="104" cy="33" r="7" fill="#FFF9F6" />
+    <path d="M172 44l3.2 8.4 8.4 3.2-8.4 3.2-3.2 8.4-3.2-8.4-8.4-3.2 8.4-3.2Z" fill="#A8325F" opacity="0.7" />
   </g>
 
-  <text x="204" y="104" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-size="48" font-weight="600" fill="#FFFFFF" letter-spacing="-1">Abuja Connect Spot</text>
-  <text x="208" y="138" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#FFC2DC" letter-spacing="4.2">WHERE LOVE MEETS IN ABUJA</text>
+  <text x="204" y="104" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-size="48" font-weight="600" fill="#2A1620" letter-spacing="-1">Abuja Connect Spot</text>
+  <text x="208" y="138" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#8E2A51" letter-spacing="4.2">REAL PEOPLE. REAL CONVERSATIONS.</text>
 
-  <g stroke="#FF5C9E" fill="none" stroke-width="1.4" stroke-linecap="round" opacity="0.85">
+  <g stroke="#A8325F" fill="none" stroke-width="1.4" stroke-linecap="round" opacity="0.65">
     <path d="M208 156c32 12 76 10 116-2 30-9 62-13 96-8" />
     <path d="M250 158c8-7 17-10 27-12M330 146c6-8 14-13 24-16M420 140c5-7 11-11 19-14" />
   </g>
-  <g fill="#FF5C9E" opacity="0.9">
+  <g fill="#A8325F" opacity="0.75">
     <circle cx="248" cy="147" r="3" />
     <circle cx="279" cy="156" r="2.2" />
     <circle cx="332" cy="132" r="2.6" />

@@ -11,9 +11,9 @@ import { expect, test } from "@playwright/test";
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     try {
-      localStorage.setItem("ahs-age-confirmed-v1", "1");
+      localStorage.setItem("acs-age-confirmed-v1", "1");
       localStorage.setItem(
-        "ahs-cookie-consent",
+        "acs-cookie-consent",
         JSON.stringify({ choice: "essential", at: new Date().toISOString(), version: 1 }),
       );
     } catch {

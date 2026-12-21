@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Announcement } from "@/lib/data/settings";
 
-const STORAGE_KEY = "ahs-announcement-dismissed";
+const STORAGE_KEY = "acs-announcement-dismissed";
 
 export function AnnouncementBanner({ announcement }: { announcement: Announcement }) {
   const [dismissed, setDismissed] = useState(true);

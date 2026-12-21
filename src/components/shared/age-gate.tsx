@@ -6,7 +6,7 @@ import { ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LogoMark } from "@/components/brand/logo";
 
-const KEY = "ahs-age-confirmed-v1";
+const KEY = "acs-age-confirmed-v1";
 
 export function AgeGate() {
   const [state, setState] = useState<"checking" | "open" | "denied" | "closed">("checking");

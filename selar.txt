@@ -87,7 +87,7 @@ Important Context
 - config has no .env.local; E2E runs in no-env mode, so /app and /admin render ConfigurationRequired (“Backend connection needed”).
 - vitest requires vite; installed vite@8.4.2. npm test currently passes 41 unit tests.
 - Playwright Chromium/FFmpeg/headless shell installed at C:\Users\hp\AppData\Local\ms-playwright; npm run test:e2e starts npm run dev automatically.
-- E2E beforeEach sets localStorage keys ahs-age-confirmed-v1 and ahs-cookie-consent to dismiss overlays.
+- E2E beforeEach sets localStorage keys acs-age-confirmed-v1 and acs-cookie-consent to dismiss overlays.
 - E2E passing tests: legal template notice, success-stories empty state, app/admin config guidance, 404, sitemap/robots.
 - profiles row created by on_auth_user_created; onboarding updates existing row.
 - Discovery uses public.public_profiles/public.public_photos, not direct profile reads.

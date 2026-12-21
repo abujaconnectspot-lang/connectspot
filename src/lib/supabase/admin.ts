@@ -17,7 +17,7 @@ export function createSupabaseAdminClient(): SupabaseClient {
   if (!adminClient) {
     adminClient = createClient(serverEnv.supabaseUrl, serverEnv.supabaseServiceRoleKey, {
       auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
-      global: { headers: { "X-Client-Info": "abuja-hook-spot-server" } },
+      global: { headers: { "X-Client-Info": "abuja-connect-spot-server" } },
     });
   }
   return adminClient;

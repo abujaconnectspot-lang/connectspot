@@ -108,7 +108,7 @@ export function isVideoConfigured() {
 }
 
 export function videoRoomName(matchId: string) {
-  return `ahs-${matchId.replace(/-/g, "").slice(0, 24)}-${Date.now().toString(36)}`;
+  return `acs-${matchId.replace(/-/g, "").slice(0, 24)}-${Date.now().toString(36)}`;
 }
 
 /**

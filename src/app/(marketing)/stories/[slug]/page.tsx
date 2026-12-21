@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getPublishedStories, getStoryBySlug } from "@/lib/data/content";
+import { OG_IMAGE } from "@/lib/seo";
 import { absoluteUrl, formatDate } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -29,6 +30,7 @@ export async function generateMetadata({
       title: story.title,
       description: story.excerpt,
       url: absoluteUrl(`/stories/${story.slug}`),
+      images: [OG_IMAGE],
       publishedTime: story.published_at ?? undefined,
       authors: [story.author_name],
     },
@@ -108,7 +110,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
               <p className="text-xs leading-relaxed text-muted">
                 This is editorial guidance, not legal, medical or professional advice. If you are in
                 immediate danger, call <span className="font-semibold text-white">112</span>. To
-                report someone on Abuja Hook Spot, use the report button inside the app.
+                report someone on Abuja Connect Spot, use the report button inside the app.
               </p>
             </div>
 
@@ -150,7 +152,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
                 Verified profiles, private chat and video dates. Membership is ₦20,000 per month.
               </p>
               <ButtonLink href="/join" size="sm" className="mt-4 w-full">
-                Join Abuja Hook Spot
+                Join Abuja Connect Spot
               </ButtonLink>
             </Card>
           </aside>

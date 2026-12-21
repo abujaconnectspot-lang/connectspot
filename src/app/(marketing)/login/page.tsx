@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import { Suspense } from "react";
 import Link from "next/link";
 import { ShieldCheck, Sparkles } from "lucide-react";
@@ -9,9 +10,12 @@ import { absoluteUrl } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Login",
-  description: "Sign in to Abuja Hook Spot to continue discovering verified singles in Abuja.",
+  description: "Sign in to Abuja Connect Spot to continue discovering verified singles in Abuja.",
   alternates: { canonical: "/login" },
-  openGraph: { url: absoluteUrl("/login") },
+  openGraph: {
+    url: absoluteUrl("/login"),
+    images: [OG_IMAGE],
+  },
 };
 
 export default function LoginPage() {

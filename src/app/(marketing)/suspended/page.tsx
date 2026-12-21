@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import { ShieldAlert } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -6,9 +7,12 @@ import { absoluteUrl } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Account suspended",
-  description: "This Abuja Hook Spot account has been suspended.",
+  description: "This Abuja Connect Spot account has been suspended.",
   alternates: { canonical: "/suspended" },
-  openGraph: { url: absoluteUrl("/suspended") },
+  openGraph: {
+    url: absoluteUrl("/suspended"),
+    images: [OG_IMAGE],
+  },
   robots: { index: false, follow: false },
 };
 

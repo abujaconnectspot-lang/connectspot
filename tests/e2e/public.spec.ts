@@ -25,25 +25,44 @@ test.beforeEach(async ({ page }) => {
 test("home page renders the hero and primary calls to action", async ({ page }) => {
   await page.goto("/");
 
-  await expect(page).toHaveTitle(/Abuja Hook Spot/i);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(/Where love meets in Abuja/i);
+  await expect(page).toHaveTitle(/Abuja Connect Spot/i);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/Meet someone real/i);
   await expect(page.locator('a[href="/join"]').first()).toBeVisible();
   await expect(page.locator('a[href="/login"]').first()).toBeVisible();
+  await expect(page.getByText(/Verified singles\. Real dates\. Intentional community\./i).first()).toBeVisible();
 });
 
-test("pricing shows the real monthly price and renewal terms", async ({ page }) => {
+test("pricing shows the real monthly price and guarantee terms", async ({ page }) => {
   await page.goto("/pricing");
 
   await expect(page.getByRole("heading", { level: 1 })).toContainText(/One price/i);
   await expect(page.getByText(/₦20,000/).first()).toBeVisible();
+  await expect(page.getByText(/7-day money-back guarantee/i).first()).toBeVisible();
   await expect(page.getByText(/renew/i).first()).toBeVisible();
 });
 
+test("refund policy explains the 7-day guarantee", async ({ page }) => {
+  await page.goto("/refund-policy");
+
+  await expect(page.getByText("Template for legal review")).toBeVisible();
+  await expect(page.getByRole("heading", { name: /7-day money-back guarantee/i })).toBeVisible();
+  await expect(page.getByText(/first membership payment/i).first()).toBeVisible();
+});
+
 test("legal pages carry the template-for-review notice", async ({ page }) => {
-  for (const path of ["/terms", "/privacy", "/community-guidelines", "/refund-policy"]) {
+  for (const path of ["/terms", "/privacy", "/community-guidelines"]) {
     await page.goto(path);
     await expect(page.getByText("Template for legal review")).toBeVisible();
   }
+});
+
+test("area pages render distinct local content", async ({ page }) => {
+  await page.goto("/areas");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/Meet by area/i);
+
+  await page.goto("/areas/maitama");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/Maitama/i);
+  await expect(page.locator('a[href*="/join?area=Maitama"]').first()).toBeVisible();
 });
 
 test("stories hub lists editorial guides and opens an article", async ({ page }) => {

@@ -8,7 +8,7 @@ export type ButtonSize = "sm" | "md" | "lg" | "icon";
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-primary text-ink font-bold hover:bg-primary-soft active:bg-primary shadow-[0_10px_34px_-12px_rgba(255,92,158,0.85)]",
+    "bg-primary text-ink font-bold hover:bg-primary-soft active:bg-primary-dark shadow-[0_10px_28px_-14px_rgba(168,50,95,0.75)]",
   outline:
     "border border-pink-border bg-primary/[0.06] text-primary-soft hover:bg-primary/[0.13] hover:border-primary/50",
   soft: "bg-primary/15 text-primary-soft hover:bg-primary/25",

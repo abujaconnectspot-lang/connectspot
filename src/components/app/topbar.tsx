@@ -55,7 +55,7 @@ export function AppTopbar({
 
   const title =
     Object.entries(TITLES).find(([href]) => pathname === href || pathname.startsWith(`${href}/`))?.[1] ??
-    "Abuja Hook Spot";
+    "Abuja Connect Spot";
 
   useEffect(() => {
     if (!open) return;

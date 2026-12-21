@@ -1,6 +1,6 @@
 # Email setup
 
-Abuja Hook Spot sends transactional email through [Resend](https://resend.com).
+Abuja Connect Spot sends transactional email through [Resend](https://resend.com).
 Email is optional: when `RESEND_API_KEY` is absent, messages are logged in
 development and skipped in production — the app never pretends an email was
 delivered.
@@ -20,7 +20,7 @@ Set it in `.env.local` (and in Vercel for production):
 
 ```bash
 RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxxxxxx
-EMAIL_FROM="Abuja Hook Spot <hello@your-domain.com>"
+EMAIL_FROM="Abuja Connect Spot <hello@your-domain.com>"
 SUPPORT_EMAIL=support@your-domain.com
 ```
 
@@ -35,12 +35,12 @@ are routed.
 You cannot reliably send from `gmail.com`/`yahoo.com` addresses. Verify a domain
 you control:
 
-1. In Resend, **Domains → Add Domain**, enter e.g. `abujahookspot.com`.
+1. In Resend, **Domains → Add Domain**, enter e.g. `abujaconnectspot.com`.
 2. Add the DNS records Resend shows (SPF, DKIM, and typically a DMARC record) at
    your DNS provider.
 3. Wait for verification (usually minutes, can take longer with DNS propagation).
 4. Set `EMAIL_FROM` to an address on that domain, e.g.
-   `Abuja Hook Spot <hello@abujahookspot.com>`.
+   `Abuja Connect Spot <hello@abujaconnectspot.com>`.
 
 For staging, `onboarding@resend.dev` works for testing but is rate-limited and
 should not be used for real members.

@@ -78,7 +78,7 @@ export const FALLBACK_STORIES: Story[] = [
     excerpt:
       "Public, easy to leave, and good for real conversation. Six Abuja date ideas that put comfort and safety first.",
     category: "Safety",
-    author_name: "Abuja Hook Spot editorial team",
+    author_name: "Abuja Connect Spot editorial team",
     cover_gradient: "from-[#3A1230] via-[#1B0F24] to-[#0B0B10]",
     status: "published",
     published_at: "2026-02-12T09:00:00.000Z",
@@ -124,7 +124,7 @@ First dates are meant to be simple. Meet somewhere you can be seen, keep a frien
     excerpt:
       "Consistency, clear intentions and respectful boundaries matter more than a perfect opener. Here's what to look for.",
     category: "Dating",
-    author_name: "Abuja Hook Spot editorial team",
+    author_name: "Abuja Connect Spot editorial team",
     cover_gradient: "from-[#143023] via-[#121A1B] to-[#0B0B10]",
     status: "published",
     published_at: "2026-01-28T09:00:00.000Z",
@@ -171,7 +171,7 @@ Green flags are not perfection. They are patterns of care that make space for yo
     excerpt:
       "Talking about what you want early is not too much. A practical guide to honest, low-drama dating conversations.",
     category: "Relationships",
-    author_name: "Abuja Hook Spot editorial team",
+    author_name: "Abuja Connect Spot editorial team",
     cover_gradient: "from-[#2C1436] via-[#1A1020] to-[#0B0B10]",
     status: "published",
     published_at: "2026-01-15T09:00:00.000Z",
@@ -214,7 +214,7 @@ Abuja is full of people who are ready for something real. The quickest way to fi
     excerpt:
       "Urgency, isolation, too-good-to-be-true stories and requests for money. The patterns that matter more than perfect grammar.",
     category: "Safety",
-    author_name: "Abuja Hook Spot editorial team",
+    author_name: "Abuja Connect Spot editorial team",
     cover_gradient: "from-[#351219] via-[#1C1016] to-[#0B0B10]",
     status: "published",
     published_at: "2026-01-06T09:00:00.000Z",

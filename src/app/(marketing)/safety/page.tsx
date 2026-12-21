@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import {
   AlertTriangle,
   ArrowRight,
@@ -24,9 +25,12 @@ import { absoluteUrl } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Safety centre",
   description:
-    "Practical safety advice for dating in Abuja: verification, first-date checklist, avoiding scams and how to report or block someone on Abuja Hook Spot.",
+    "Practical safety advice for dating in Abuja: verification, first-date checklist, avoiding scams and how to report or block someone on Abuja Connect Spot.",
   alternates: { canonical: "/safety" },
-  openGraph: { url: absoluteUrl("/safety") },
+  openGraph: {
+    url: absoluteUrl("/safety"),
+    images: [OG_IMAGE],
+  },
 };
 
 const beforeMeet = [
@@ -241,7 +245,7 @@ export default function SafetyPage() {
               </div>
               <p className="mt-3 text-sm leading-relaxed text-muted">
                 Call <span className="font-bold text-white">112</span> or go to the nearest police
-                station. Abuja Hook Spot is not an emergency service and cannot dispatch help.
+                station. Abuja Connect Spot is not an emergency service and cannot dispatch help.
               </p>
               <p className="mt-2 text-xs leading-relaxed text-muted-2">
                 For concerns involving a child, contact the Nigeria Police Force or NAPTIP. If you
@@ -269,7 +273,7 @@ export default function SafetyPage() {
             <Card className="p-6">
               <h3 className="text-sm font-bold text-white">Underage users</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">
-                Abuja Hook Spot is strictly 18+. If you believe a member is under 18, report the
+                Abuja Connect Spot is strictly 18+. If you believe a member is under 18, report the
                 profile immediately and select “Suspected underage user”. We prioritise these reports
                 and remove accounts that cannot prove they meet the age requirement.
               </p>

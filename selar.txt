@@ -1,5 +1,5 @@
 Objective
-- Build the complete “Abuja Hook Spot” paid dating platform (Next.js 16 + TypeScript + Tailwind v4 + Supabase + Paystack), all 10 phases, production-ready, with no fake statistics or testimonials.
+- Build the complete “Abuja Connect Spot” paid dating platform (Next.js 16 + TypeScript + Tailwind v4 + Supabase + Paystack), all 10 phases, production-ready, with no fake statistics or testimonials.
 Requirements
 - Next.js 16 App Router, TypeScript, Tailwind v4, Framer Motion, Supabase (Postgres/Auth/Storage/Realtime/RLS), Paystack behind a provider interface, video behind an interface, Resend, Zod, React Hook Form, TanStack Query, Vercel, Vitest + Playwright.
 - Public marketing/legal pages, /app/*, /admin/*, APIs, 18+ age gate, Nigerian phone OTP, verification, discovery/matching, realtime chat, video dates, subscriptions, moderation, notifications, privacy/NDPA, admin, hardening, docs.
@@ -47,7 +47,7 @@ Completed
 - npm run typecheck passed after the mid-session fixes; npm run build passed earlier (all routes listed).
 Active
 - Fix 3 failing E2E assertions (wrong expected copy/URL):
-- home H1 is actually “Where love meets in Abuja.” (test expects /Dating in Abuja/).
+- home H1 is actually “Meet someone real.” (test expects /Dating in Abuja/).
 - pricing H1 is actually “One price. No games.” (test expects /Pricing/).
 - stories click did not navigate to /stories/safe-first-dates-in-abuja; link may target a different path or click intercepted/hydration issue.
 - Hydration error in E2E logs from ToastProvider (src/components/ui/toast.tsx:76) using typeof document !== "undefined" ? createPortal(...) during SSR; should be fixed to avoid server/client mismatch.

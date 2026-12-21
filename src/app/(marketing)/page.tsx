@@ -1,37 +1,43 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
+import Link from "next/link";
 import {
   FaqSection,
-  FeaturesSection,
   FinalCtaSection,
+  FoundingProofSection,
   Hero,
   HowItWorksSection,
   NeighbourhoodsSection,
   PricingSection,
-  SafetySection,
   SuccessStoriesSection,
+  VerificationSection,
 } from "@/components/marketing/sections";
-import { getPublishedStories, getFaqs, getSuccessStories } from "@/lib/data/content";
+import { ButtonLink } from "@/components/ui/button";
+import { LANDING_FAQS } from "@/content/faqs";
+import { getPublishedStories, getSuccessStories } from "@/lib/data/content";
 import { getSiteSettings } from "@/lib/data/settings";
-import { getPlatformStats } from "@/lib/data/stats";
+import { OG_IMAGE } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/utils";
 
+const title = "Abuja Connect Spot — Verified dating, real dates";
+const description =
+  "Verification-first dating for adults in Abuja and beyond. Real profiles, private chat and video dates. Build your profile free.";
+
 export const metadata: Metadata = {
-  title: "Abuja Hook Spot — Meet verified singles across Abuja",
-  description:
-    "A premium, verification-first dating platform for Abuja. Meet compatible singles in Maitama, Wuse, Garki, Asokoro, Gwarinpa, Jabi and beyond. 18+ only.",
+  title,
+  description,
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Abuja Hook Spot — Where Love Meets in Abuja",
-    description:
-      "Verified profiles, neighbourhood discovery, private chat and in-app video dates for singles in Abuja.",
+    title,
+    description,
     url: absoluteUrl("/"),
+    images: [OG_IMAGE],
   },
 };
 
 export default async function HomePage() {
-  const [stats, faqs, settings, stories, articles] = await Promise.all([
-    getPlatformStats(),
-    getFaqs(),
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const [settings, stories, articles] = await Promise.all([
     getSiteSettings(),
     getSuccessStories(),
     getPublishedStories(),
@@ -40,14 +46,31 @@ export default async function HomePage() {
   const shouldShowStories = stories.length > 0;
   const shouldShowJournal = articles.length > 0 && settings.features.stories;
 
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: LANDING_FAQS.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  };
+
   return (
     <>
-      <Hero stats={stats} />
+      <script
+        type="application/ld+json"
+        nonce={nonce}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+
+      <Hero />
+      <FoundingProofSection stories={stories} />
       <HowItWorksSection />
-      <FeaturesSection />
+      <VerificationSection />
       <NeighbourhoodsSection />
       <PricingSection pricingNote={settings.pricingNote} />
-      <SafetySection />
+
       {shouldShowStories ? <SuccessStoriesSection stories={stories} /> : null}
 
       {shouldShowJournal ? (
@@ -55,46 +78,54 @@ export default async function HomePage() {
           <div className="container-page">
             <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-primary">Journal</p>
-                <h2 className="mt-3 font-heading text-3xl font-bold text-white sm:text-4xl">
-                  Dating in Abuja,{" "}
-                  <span className="font-serif italic text-gradient">without the noise</span>
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary">Journal</p>
+                <h2 className="mt-3 font-heading text-3xl font-bold text-foreground sm:text-4xl">
+                  Dating with <span className="font-serif italic text-gradient">a little more care</span>
                 </h2>
               </div>
-              <a
-                href="/stories"
-                className="text-sm font-semibold text-primary-soft underline decoration-primary/40 underline-offset-4 hover:text-white"
-              >
+              <Link href="/stories" className="text-sm font-semibold text-primary-soft underline decoration-pink-border underline-offset-4 hover:text-primary">
                 Read the journal
-              </a>
+              </Link>
             </div>
             <div className="mt-9 grid gap-4 md:grid-cols-3">
               {articles.slice(0, 3).map((article) => (
-                <a
+                <Link
                   key={article.id}
                   href={`/stories/${article.slug}`}
-                  className="group overflow-hidden rounded-card border border-white/10 bg-surface/60 transition hover:border-primary/35"
+                  className="group overflow-hidden rounded-card border border-border bg-surface/70 transition hover:border-primary/35"
                 >
-                  <div className={`h-28 bg-gradient-to-br ${article.cover_gradient ?? "from-primary/30 to-surface"}`} />
+                  <div className={`h-28 bg-gradient-to-br ${article.cover_gradient ?? "from-primary/20 to-surface-2"}`} />
                   <div className="p-5">
                     <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
                       {article.category}
                     </p>
-                    <h3 className="mt-2 text-base font-bold leading-snug text-white transition group-hover:text-primary-soft">
+                    <h3 className="mt-2 text-base font-bold leading-snug text-foreground transition group-hover:text-primary-soft">
                       {article.title}
                     </h3>
                     <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-muted">
                       {article.excerpt}
                     </p>
                   </div>
-                </a>
+                </Link>
               ))}
             </div>
           </div>
         </section>
       ) : null}
 
-      <FaqSection faqs={faqs} />
+      <FaqSection faqs={LANDING_FAQS} />
+
+      <section className="border-t border-border py-12">
+        <div className="container-page flex flex-col items-center gap-4 text-center sm:flex-row sm:justify-between sm:text-left">
+          <p className="text-sm text-muted">
+            Want the full walkthrough before joining?
+          </p>
+          <ButtonLink href="/how-it-works" variant="outline">
+            See how it works
+          </ButtonLink>
+        </div>
+      </section>
+
       <FinalCtaSection />
     </>
   );

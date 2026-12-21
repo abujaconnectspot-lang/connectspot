@@ -1,8 +1,8 @@
 {
-  "name": "abuja-hook-spot",
+  "name": "abuja-connect-spot",
   "version": "1.0.0",
   "private": true,
-  "description": "Abuja Hook Spot - a premium, location-focused dating platform for Abuja, Nigeria.",
+  "description": "Abuja Connect Spot — a verification-first dating platform for adults in Abuja and beyond.",
   "engines": {
     "node": ">=20.9.0"
   },

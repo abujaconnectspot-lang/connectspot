@@ -1,4 +1,4 @@
-# Abuja Hook Spot
+# Abuja Connect Spot
 
 A premium, verification-first dating platform for singles in Abuja, Nigeria.
 

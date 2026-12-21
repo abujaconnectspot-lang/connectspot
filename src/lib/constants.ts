@@ -4,19 +4,20 @@
  */
 
 export const SITE = {
-  name: "Abuja Hook Spot",
-  shortName: "AHS",
-  tagline: "Where Love Meets in Abuja",
+  name: "Abuja Connect Spot",
+  shortName: "ACS",
+  tagline: "Real people. Real conversations.",
   description:
-    "A premium, verification-first dating platform for singles in Abuja. Meet compatible people across Maitama, Wuse, Garki, Asokoro, Gwarinpa, Jabi and beyond.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+    "A verification-first dating space for adults in Abuja and beyond. Meet intentional singles through real profiles, private chat and in-app video dates.",
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://abujaconnectspot.com").replace(/\/$/, ""),
+  email: "support@abujaconnectspot.com",
   locale: "en_NG",
-  twitterHandle: "@abujahookspot",
+  twitterHandle: "@abujaconnectspot",
 } as const;
 
 export const SOCIAL_LINKS = {
   facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL ?? "",
-  tiktok: process.env.NEXT_PUBLIC_TIKTOK_URL ?? "https://www.tiktok.com/@abuja.hook.spot",
+  tiktok: process.env.NEXT_PUBLIC_TIKTOK_URL ?? "https://www.tiktok.com/@abuja.connect.spot",
   instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "",
 } as const;
 
@@ -31,6 +32,10 @@ export const REPORT_RATE_LIMIT = { limit: 5, windowSeconds: 3600 };
 
 export const PRICE_KOBO = 2_000_000; // ₦20,000
 export const PRICE_DISPLAY = "₦20,000";
+export const QUARTERLY_PRICE_KOBO = 5_500_000; // ₦55,000 for 3 months
+export const QUARTERLY_PRICE_DISPLAY = "₦55,000";
+export const QUARTERLY_MONTHLY_EQUIVALENT = "₦18,333";
+export const MONEY_BACK_DAYS = 7;
 export const GRACE_PERIOD_DAYS = 3;
 export const ACCOUNT_HARD_DELETE_DAYS = 30;
 
@@ -64,6 +69,33 @@ export const ABUJA_AREAS = [
 ] as const;
 
 export const AREA_NAMES = ABUJA_AREAS.map((area) => area.name);
+
+const INTERNATIONAL_AREA_NAMES = new Set([
+  "United States",
+  "United Kingdom",
+  "Canada",
+  "France",
+  "Other (International)",
+]);
+
+export const NIGERIAN_AREAS = ABUJA_AREAS.filter((area) => !INTERNATIONAL_AREA_NAMES.has(area.name));
+export const INTERNATIONAL_AREAS = ABUJA_AREAS.filter((area) =>
+  INTERNATIONAL_AREA_NAMES.has(area.name),
+);
+
+/** Stable, URL-safe slug for every area page (Abuja neighbourhood and international). */
+export function areaSlug(name: string) {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export function getAreaBySlug(slug: string) {
+  return ABUJA_AREAS.find((area) => areaSlug(area.name) === slug) ?? null;
+}
+
+export const AREA_SLUGS = ABUJA_AREAS.map((area) => areaSlug(area.name));
 
 export const GENDERS = [
   { value: "woman", label: "Woman" },
@@ -172,17 +204,19 @@ export const ICEBREAKERS = [
 
 export const PUBLIC_NAV = [
   { href: "/", label: "Home" },
-  { href: "/matches", label: "Matches" },
-  { href: "/stories", label: "Stories" },
+  { href: "/how-it-works", label: "How it works" },
+  { href: "/areas", label: "Areas" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/safety", label: "Safety" },
 ] as const;
 
 export const FOOTER_LINKS = {
   explore: [
     { href: "/how-it-works", label: "How it works" },
+    { href: "/areas", label: "Meet by area" },
     { href: "/pricing", label: "Pricing" },
-    { href: "/matches", label: "Matches preview" },
-    { href: "/stories", label: "Stories" },
+    { href: "/matches", label: "Free profile preview" },
+    { href: "/stories", label: "Journal" },
     { href: "/success-stories", label: "Success stories" },
   ],
   support: [

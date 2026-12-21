@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import {
   ArrowRight,
   BadgeCheck,
@@ -23,9 +24,12 @@ import { absoluteUrl } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "How it works",
   description:
-    "How Abuja Hook Spot works: create a profile, verify your selfie, discover compatible members by Abuja neighbourhood, chat and take a private video date.",
+    "How Abuja Connect Spot works: create a profile, verify your selfie, discover compatible members by Abuja neighbourhood, chat and take a private video date.",
   alternates: { canonical: "/how-it-works" },
-  openGraph: { url: absoluteUrl("/how-it-works") },
+  openGraph: {
+    url: absoluteUrl("/how-it-works"),
+    images: [OG_IMAGE],
+  },
 };
 
 const steps = [
@@ -105,7 +109,7 @@ export default function HowItWorksPage() {
             <span className="font-serif italic text-gradient">real date</span>
           </>
         }
-        description="A clear look at how Abuja Hook Spot works, what we ask of you, and what you should expect from other members. No dark patterns, no surprise charges."
+        description="A clear look at how Abuja Connect Spot works, what we ask of you, and what you should expect from other members. No dark patterns, no surprise charges."
       >
         <div className="flex flex-wrap gap-3">
           <ButtonLink href="/join" rightIcon={<ArrowRight className="size-4" />}>

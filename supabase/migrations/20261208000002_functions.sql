@@ -1,5 +1,5 @@
 -- =============================================================================
--- Abuja Hook Spot — functions, triggers and safe read models
+-- Abuja Connect Spot — functions, triggers and safe read models
 -- Migration 0002
 -- =============================================================================
 
@@ -77,7 +77,7 @@ set search_path = public
 as $$
 begin
   if new.dob is not null and new.dob > (current_date - interval '18 years') then
-    raise exception 'You must be at least 18 years old to use Abuja Hook Spot.'
+    raise exception 'You must be at least 18 years old to use Abuja Connect Spot.'
       using errcode = 'check_violation';
   end if;
 

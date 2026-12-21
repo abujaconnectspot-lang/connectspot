@@ -1,5 +1,5 @@
 -- =============================================================================
--- Abuja Hook Spot — Row Level Security
+-- Abuja Connect Spot — Row Level Security
 -- Migration 0003
 --
 -- Principles:

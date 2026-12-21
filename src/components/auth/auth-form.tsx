@@ -218,7 +218,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
       <p className="text-center text-xs text-muted-2">
         {mode === "login" ? (
           <>
-            New to Abuja Hook Spot?{" "}
+            New to Abuja Connect Spot?{" "}
             <Link href="/join" className="font-semibold text-primary-soft hover:text-white">
               Create an account
             </Link>

@@ -115,7 +115,7 @@ export function ContactForm() {
       <Checkbox
         id="contact-consent"
         name="consent"
-        label="I am happy for Abuja Hook Spot to reply to this email about my enquiry."
+        label="I am happy for Abuja Connect Spot to reply to this email about my enquiry."
       />
 
       {error ? (

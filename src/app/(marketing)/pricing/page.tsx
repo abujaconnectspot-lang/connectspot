@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import {
   ArrowRight,
   CalendarClock,
@@ -15,6 +16,7 @@ import { Badge, PillBadge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SectionHeading } from "@/components/ui/feedback";
+import { MONEY_BACK_DAYS, SITE } from "@/lib/constants";
 import { getActivePlans } from "@/lib/data/plans";
 import { getSiteSettings } from "@/lib/data/settings";
 import { formatNaira, absoluteUrl } from "@/lib/utils";
@@ -23,9 +25,12 @@ import type { Plan } from "@/types";
 export const metadata: Metadata = {
   title: "Pricing & membership",
   description:
-    "Abuja Hook Spot membership is ₦20,000 per month with full access to discovery, chat and video dates. Clear renewal and cancellation terms, payments secured by Paystack.",
+    "Membership is ₦20,000 monthly or ₦55,000 for 3 months. Free profile preview, 7-day money-back guarantee, clear cancellation, secure Paystack checkout.",
   alternates: { canonical: "/pricing" },
-  openGraph: { url: absoluteUrl("/pricing") },
+  openGraph: {
+    url: absoluteUrl("/pricing"),
+    images: [OG_IMAGE],
+  },
 };
 
 const included = [
@@ -71,12 +76,12 @@ const billingFaqs = [
   },
   {
     value: "refund",
-    title: "Do you offer refunds?",
+    title: "What if it is not right for me?",
     content: (
       <p>
-        Subscriptions are generally non-refundable once the paid period has started, except where
-        required by law or where there was a duplicate or unauthorised charge. Read the{" "}
-        <a href="/refund-policy">Refund Policy</a> and contact support if something has gone wrong.
+        Your first payment has a 7-day money-back guarantee. Email support within 7 days of that
+        payment and we will refund it. Read the <a href="/refund-policy">Refund Policy</a> for the
+        full terms.
       </p>
     ),
   },
@@ -103,12 +108,12 @@ const billingFaqs = [
   },
   {
     value: "free",
-    title: "Can I use the platform without paying?",
+    title: "Can I look around before paying?",
     content: (
       <p>
-        Yes — you can create an account, verify your age, build your profile and submit verification
-        for free. Discovery, chat and video dates require an active membership. You will always see
-        the price before you pay.
+        Yes. Create an account, verify your age, build your profile and explore a limited sample of
+        discovery for free. Likes, full discovery, chat and video dates require an active membership.
+        You will always see the price before you pay.
       </p>
     ),
   },
@@ -129,7 +134,7 @@ export default async function PricingPage() {
             <span className="font-serif italic text-gradient">No games.</span>
           </>
         }
-        description="Abuja Hook Spot is funded by memberships, not adverts or pay-per-message credits. Build your profile for free and subscribe when you are ready to meet people."
+        description="Abuja Connect Spot is funded by memberships, not adverts or pay-per-message credits. Build your profile for free and subscribe when you are ready to meet people."
       >
         <div className="flex flex-wrap gap-3">
           <ButtonLink href="/join" rightIcon={<ArrowRight className="size-4" />}>
@@ -164,13 +169,13 @@ export default async function PricingPage() {
                         <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary">
                           {plan.interval === "monthly" ? "Monthly membership" : "Multi-month membership"}
                         </p>
-                        <h2 className="mt-2 font-heading text-xl font-bold text-white">{plan.name}</h2>
+                        <h2 className="mt-2 font-heading text-xl font-bold text-foreground">{plan.name}</h2>
                       </div>
                       {featured ? <Badge variant="soft">Most flexible</Badge> : null}
                     </div>
 
                     <div className="mt-7 flex items-end gap-2">
-                      <span className="font-heading text-4xl font-bold tracking-tight text-white sm:text-5xl">
+                      <span className="font-heading text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
                         {formatNaira(plan.amount_kobo)}
                       </span>
                       <span className="pb-1.5 text-sm text-muted-2">{intervalLabel(plan)}</span>
@@ -185,7 +190,7 @@ export default async function PricingPage() {
 
                     <ul className="space-y-2.5">
                       {included.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5 text-sm text-white/90">
+                        <li key={item} className="flex items-start gap-2.5 text-sm text-foreground">
                           <Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
                           {item}
                         </li>
@@ -202,6 +207,15 @@ export default async function PricingPage() {
                 </Card>
               );
             })}
+          </div>
+
+          <div className="mx-auto mt-6 flex max-w-3xl items-start gap-3 rounded-2xl border border-success/25 bg-success/[0.06] p-4 sm:p-5">
+            <ShieldCheck className="mt-0.5 size-5 shrink-0 text-success" aria-hidden="true" />
+            <p className="text-[13px] leading-relaxed text-foreground">
+              <strong>{MONEY_BACK_DAYS}-day money-back guarantee.</strong> If your first membership
+              payment is not right, email {SITE.email} within {MONEY_BACK_DAYS} days and we will
+              refund it. You can also cancel any time and keep access until the paid period ends.
+            </p>
           </div>
 
           {!showMultiMonth ? (
@@ -235,9 +249,9 @@ export default async function PricingPage() {
                 body: "Cancel and keep the access you already paid for until the period ends.",
               },
             ].map((item) => (
-              <div key={item.title} className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+              <div key={item.title} className="rounded-2xl border border-border bg-surface/70 p-5">
                 <item.icon className="size-5 text-primary" aria-hidden="true" />
-                <p className="mt-3 text-sm font-bold text-white">{item.title}</p>
+                <p className="mt-3 text-sm font-bold text-foreground">{item.title}</p>
                 <p className="mt-1.5 text-xs leading-relaxed text-muted">{item.body}</p>
               </div>
             ))}
@@ -245,11 +259,11 @@ export default async function PricingPage() {
         </div>
       </section>
 
-      <section className="border-y border-white/8 bg-[#09090e] py-16 sm:py-20" id="billing">
+      <section className="border-y border-border bg-surface-2/70 py-16 sm:py-20" id="billing">
         <div className="container-page grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
             <PillBadge>Billing, explained</PillBadge>
-            <h2 className="mt-5 font-heading text-3xl font-bold text-white sm:text-4xl">
+            <h2 className="mt-5 font-heading text-3xl font-bold text-foreground sm:text-4xl">
               Clear terms.{" "}
               <span className="font-serif italic text-gradient">No traps.</span>
             </h2>
@@ -265,7 +279,7 @@ export default async function PricingPage() {
                 Ask a billing question
               </ButtonLink>
             </div>
-            <div className="mt-8 flex items-start gap-2.5 rounded-2xl border border-white/10 bg-white/[0.02] p-4">
+            <div className="mt-8 flex items-start gap-2.5 rounded-2xl border border-border bg-surface/70 p-4">
               <CalendarClock className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
               <p className="text-xs leading-relaxed text-muted">
                 If a renewal payment fails, we may keep limited access for up to 3 days while the
@@ -291,7 +305,7 @@ export default async function PricingPage() {
             }
             description="You can create, verify and edit your profile for free. Membership unlocks the parts of the platform that involve meeting other people."
           />
-          <div className="mx-auto mt-8 max-w-3xl overflow-hidden rounded-card border border-white/10">
+          <div className="mx-auto mt-8 max-w-3xl overflow-hidden rounded-card border border-border">
             <table className="w-full text-left text-sm">
               <thead className="bg-surface-2/80 text-xs uppercase tracking-wider text-muted-2">
                 <tr>
@@ -300,7 +314,7 @@ export default async function PricingPage() {
                   <th className="px-4 py-4 text-center font-semibold text-primary">Member</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/8 bg-surface/40">
+              <tbody className="divide-y divide-border bg-surface/40">
                 {[
                   ["Create and edit your profile", true, true],
                   ["Selfie and phone verification", true, true],

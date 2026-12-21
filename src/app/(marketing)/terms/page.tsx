@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import { PageHero } from "@/components/marketing/page-hero";
 import { LegalSection, LegalTemplateNotice } from "@/components/marketing/legal";
 import { ButtonLink } from "@/components/ui/button";
@@ -8,9 +9,12 @@ import { absoluteUrl } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
-    "The terms that govern your use of Abuja Hook Spot, including eligibility, membership, payments, acceptable use, moderation and liability.",
+    "The terms that govern your use of Abuja Connect Spot, including eligibility, membership, payments, acceptable use, moderation and liability.",
   alternates: { canonical: "/terms" },
-  openGraph: { url: absoluteUrl("/terms") },
+  openGraph: {
+    url: absoluteUrl("/terms"),
+    images: [OG_IMAGE],
+  },
 };
 
 export default function TermsPage() {

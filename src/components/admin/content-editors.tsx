@@ -66,7 +66,7 @@ export function StoryEditor({ story }: { story?: Story }) {
     excerpt: story?.excerpt ?? "",
     content: story?.content ?? "",
     category: story?.category ?? "Dating advice",
-    author_name: story?.author_name ?? "Abuja Hook Spot",
+    author_name: story?.author_name ?? "Abuja Connect Spot",
     cover_gradient: story?.cover_gradient ?? "",
     status: (story?.status ?? "draft") as Story["status"],
   }));

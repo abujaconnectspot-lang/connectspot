@@ -34,7 +34,7 @@ export default async function VerificationPage({
         <div className="rounded-card border border-warning/30 bg-warning/[0.08] p-4 text-sm leading-relaxed text-warning">
           <p className="font-semibold">Selfie verification is required</p>
           <p className="mt-1 text-warning/90">
-            To keep Abuja Hook Spot safe and real, members need an approved selfie verification before using
+            To keep Abuja Connect Spot safe and real, members need an approved selfie verification before using
             discovery, likes, matches, chat, or video dates. Submit a clear selfie below — our team reviews it.
           </p>
         </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import { Clock, Mail, MapPin, MessageSquare, ShieldCheck } from "lucide-react";
 import { PageHero } from "@/components/marketing/page-hero";
 import { ContactForm } from "@/components/marketing/contact-form";
@@ -10,9 +11,12 @@ import { absoluteUrl } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Contact us",
   description:
-    "Contact Abuja Hook Spot support for account help, billing, verification, safety reports or privacy requests. A human replies.",
+    "Contact Abuja Connect Spot support for account help, billing, verification, safety reports or privacy requests. A human replies.",
   alternates: { canonical: "/contact" },
-  openGraph: { url: absoluteUrl("/contact") },
+  openGraph: {
+    url: absoluteUrl("/contact"),
+    images: [OG_IMAGE],
+  },
 };
 
 export default function ContactPage() {
@@ -87,7 +91,7 @@ export default function ContactPage() {
               </span>
               <h3 className="mt-4 text-sm font-bold text-white">Based in Abuja</h3>
               <p className="mt-1 text-xs leading-relaxed text-muted">
-                Abuja Hook Spot serves the Federal Capital Territory. We do not operate walk-in
+                Abuja Connect Spot serves the Federal Capital Territory. We do not operate walk-in
                 offices or accept cash payments.
               </p>
             </Card>

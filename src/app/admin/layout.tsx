@@ -23,7 +23,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <div className="flex items-center justify-between gap-3">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-primary">Operations</p>
-              <p className="font-heading text-sm font-bold text-white">Abuja Hook Spot admin</p>
+              <p className="font-heading text-sm font-bold text-white">Abuja Connect Spot admin</p>
             </div>
             <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-semibold text-muted">
               {role}

@@ -25,7 +25,7 @@ const FALLBACK_QUARTERLY: Plan = {
   amount_kobo: 5_500_000,
   interval: "quarterly",
   interval_months: 3,
-  active: false,
+  active: true,
   paystack_plan_code: serverEnv.paystackPlanQuarterly || null,
 };
 

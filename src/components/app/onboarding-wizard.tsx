@@ -71,7 +71,7 @@ export function OnboardingWizard({
       if (displayName.trim().length < 2) return "Add the name you want members to see.";
       if (!dob) return "Add your date of birth.";
       if (new Date(`${dob}T00:00:00Z`).getTime() > new Date(`${latestAllowedDob(18)}T00:00:00Z`).getTime()) {
-        return "You must be at least 18 to use Abuja Hook Spot.";
+        return "You must be at least 18 to use Abuja Connect Spot.";
       }
       if (!gender) return "Choose how you identify.";
       if (lookingFor.length === 0) return "Choose who you would like to meet.";
@@ -180,7 +180,7 @@ export function OnboardingWizard({
       if (!response.ok || !result.ok) {
         throw new Error(result.ok ? "Could not save." : result.error);
       }
-      toast({ title: "Profile complete", description: "Welcome to Abuja Hook Spot.", variant: "success" });
+      toast({ title: "Profile complete", description: "Welcome to Abuja Connect Spot.", variant: "success" });
       router.push("/app/billing?welcome=1");
       router.refresh();
     } catch (submitError) {

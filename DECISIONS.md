@@ -1,6 +1,6 @@
 # Decisions
 
-A running log of the non-obvious choices behind Abuja Hook Spot, why they were
+A running log of the non-obvious choices behind Abuja Connect Spot, why they were
 made, and what would trigger revisiting them. Keeping this current is part of the
 definition of done for any structural change.
 

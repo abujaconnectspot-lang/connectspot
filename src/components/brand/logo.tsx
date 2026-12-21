@@ -1,6 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SITE } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+
+const logoSizes = {
+  sm: "h-8 w-auto",
+  md: "h-10 w-auto",
+  lg: "h-14 w-auto",
+} as const;
 
 export function Logo({
   href = "/",
@@ -15,39 +22,20 @@ export function Logo({
   showTagline?: boolean;
   size?: "sm" | "md" | "lg";
 }) {
-  const markSizes = { sm: "size-8", md: "size-10", lg: "size-14" } as const;
-  const textSizes = { sm: "text-lg", md: "text-xl", lg: "text-3xl" } as const;
-
   const inner = (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <LogoMark className={cn(markSizes[size], markClassName)} />
-      <span className="flex flex-col leading-none">
-        <span
-          className={cn(
-            "font-serif font-semibold tracking-[-0.01em] text-white",
-            textSizes[size],
-          )}
-        >
-          Abuja Hook Spot
+    <span className={cn("inline-flex flex-col gap-1", className)}>
+      <LogoMark className={cn(logoSizes[size], markClassName)} />
+      {showTagline ? (
+        <span className="pl-0.5 text-[9px] font-semibold uppercase tracking-[0.24em] text-primary-soft">
+          {SITE.tagline}
         </span>
-        {showTagline ? (
-          <span className="mt-1.5 text-[9px] font-semibold uppercase tracking-[0.28em] text-primary-soft/80">
-            Where love meets in Abuja
-          </span>
-        ) : (
-          <span className="mt-1 flex items-center gap-1.5" aria-hidden="true">
-            <span className="h-px w-5 bg-primary/60" />
-            <Flourish className="h-1.5 w-10 text-primary/80" />
-            <span className="h-px w-2 bg-primary/40" />
-          </span>
-        )}
-      </span>
+      ) : null}
     </span>
   );
 
   if (!href) return inner;
   return (
-    <Link href={href} aria-label="Abuja Hook Spot home" className="inline-flex rounded-lg">
+    <Link href={href} aria-label={`${SITE.name} home`} className="inline-flex rounded-lg">
       {inner}
     </Link>
   );
@@ -57,9 +45,9 @@ export function LogoMark({ className }: { className?: string }) {
   return (
     <Image
       src="/abuja-connect-spot-logo.png"
-      alt="Abuja Hook Spot logo"
-      width={160}
-      height={160}
+      alt={SITE.name}
+      width={320}
+      height={292}
       className={cn("shrink-0 object-contain", className)}
       priority
     />

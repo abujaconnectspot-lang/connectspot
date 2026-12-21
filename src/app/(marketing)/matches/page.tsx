@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import {
   ArrowRight,
   BadgeCheck,
@@ -22,9 +23,12 @@ import { absoluteUrl } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Matches preview",
   description:
-    "Preview how discovery works on Abuja Hook Spot: neighbourhood filters, shared interests, intent matching and verified profiles. Profile cards shown are illustrative placeholders.",
+    "Preview how discovery works on Abuja Connect Spot: neighbourhood filters, shared interests, intent matching and verified profiles. Profile cards shown are illustrative placeholders.",
   alternates: { canonical: "/matches" },
-  openGraph: { url: absoluteUrl("/matches") },
+  openGraph: {
+    url: absoluteUrl("/matches"),
+    images: [OG_IMAGE],
+  },
 };
 
 const filters = [
@@ -260,7 +264,7 @@ export default function MatchesPreviewPage() {
           </div>
           <div className="mt-9 text-center">
             <ButtonLink href="/join" size="lg">
-              Join Abuja Hook Spot
+              Join Abuja Connect Spot
             </ButtonLink>
           </div>
         </div>

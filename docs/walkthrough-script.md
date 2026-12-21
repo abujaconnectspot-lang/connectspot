@@ -1,6 +1,6 @@
 # Walkthrough script
 
-A guided tour of Abuja Hook Spot for demos, QA and onboarding. It has two parts: a
+A guided tour of Abuja Connect Spot for demos, QA and onboarding. It has two parts: a
 **public tour** that works with no backend configured, and a **full member tour**
 that needs a configured staging environment and two test accounts.
 
@@ -17,7 +17,7 @@ Works with `npm run dev` and an empty `.env.local`.
 1. **Landing page (`/`).**
    - Age gate appears first; confirm 18+. Point out that the site does not show
      invented member numbers or fake testimonials.
-   - Hero: "Where love meets in Abuja." Scroll through how-it-works, features,
+   - Hero: "Real people. Real conversations.." Scroll through how-it-works, features,
      neighbourhoods, pricing, safety.
    - The success-stories section is hidden until real consented stories exist.
 

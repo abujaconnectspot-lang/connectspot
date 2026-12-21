@@ -1,5 +1,5 @@
 -- =============================================================================
--- Abuja Hook Spot — Realtime
+-- Abuja Connect Spot — Realtime
 --
 -- Adds the tables that the member area streams over Supabase Realtime to the
 -- `supabase_realtime` publication. Row Level Security still applies to each

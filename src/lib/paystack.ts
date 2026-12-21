@@ -165,7 +165,7 @@ export function planPaystackCode(plan: Plan | null) {
 
 export function paymentReference(userId: string) {
   const random = Math.random().toString(36).slice(2, 10);
-  return `ahs_${Date.now().toString(36)}_${userId.slice(0, 8)}_${random}`;
+  return `acs_${Date.now().toString(36)}_${userId.slice(0, 8)}_${random}`;
 }
 
 export function verifyPaystackWebhook(rawBody: string, signature: string | null) {

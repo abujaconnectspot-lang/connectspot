@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import { Suspense } from "react";
 import Link from "next/link";
 import { BadgeCheck, HeartHandshake, Lock, ShieldCheck } from "lucide-react";
@@ -9,11 +10,14 @@ import { PRICE_DISPLAY } from "@/lib/constants";
 import { absoluteUrl } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Join Abuja Hook Spot",
+  title: "Join Abuja Connect Spot",
   description:
-    "Create your Abuja Hook Spot profile. It's free to start — verify your age, build your profile and subscribe when you're ready to meet people.",
+    "Create your Abuja Connect Spot profile. It's free to start — verify your age, build your profile and subscribe when you're ready to meet people.",
   alternates: { canonical: "/join" },
-  openGraph: { url: absoluteUrl("/join") },
+  openGraph: {
+    url: absoluteUrl("/join"),
+    images: [OG_IMAGE],
+  },
 };
 
 const perks = [

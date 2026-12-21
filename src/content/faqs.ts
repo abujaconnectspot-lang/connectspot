@@ -1,94 +1,92 @@
 import type { Faq } from "@/types";
 
-export const FALLBACK_FAQS: Faq[] = [
+/**
+ * Canonical landing-page FAQs. These are intentionally static so every visitor
+ * sees the same honest answers about price, verification, refunds, privacy and
+ * coverage — even before Supabase is configured.
+ */
+export const LANDING_FAQS: Faq[] = [
   {
-    id: "faq-1",
-    question: "How much does Abuja Hook Spot cost?",
+    id: "landing-price",
+    question: "What does membership cost?",
     answer:
-      "Membership is ₦20,000 per month. The subscription renews automatically each month until you cancel, and you get full access to discovery, matches, chat and video dates while it is active. There are no hidden charges.",
+      "₦20,000 per month. A 3-month plan is ₦55,000, which works out to about ₦18,333 per month. Both include discovery, chat and video dates. There are no credit packs, boosts or pay-per-message fees.",
     category: "Membership",
     position: 1,
     published: true,
   },
   {
-    id: "faq-2",
-    question: "Why is membership paid?",
+    id: "landing-free",
+    question: "Can I look around before paying?",
     answer:
-      "A paid membership helps us fund human moderation, verification and scam prevention — which means fewer bots, fewer fake profiles and a more intentional community. You can create an account and build your profile before paying; full access starts after your subscription is active.",
+      "Yes. You can create a profile and explore a limited sample of how discovery works for free. Likes, full discovery, chat and video dates start when your membership is active.",
     category: "Membership",
     position: 2,
     published: true,
   },
   {
-    id: "faq-3",
-    question: "How does verification work?",
+    id: "landing-verification",
+    question: "How does verification actually work?",
     answer:
-      "You take a live selfie in the app using a random pose prompt. A member of our team compares it with your profile photos and approves or rejects it. You can also optionally verify a government ID for a higher trust badge, and verify your phone number with a one-time code (Nigeria, US, UK, Canada, and France supported). Verification usually takes one to two working days.",
-    category: "Trust & safety",
+      "You take a live selfie using a random pose prompt. A human moderator compares it with your profile photos before approval. Phone verification uses a one-time code; government ID verification is optional and adds a higher trust badge. Core features require an approved selfie.",
+    category: "Safety",
     position: 3,
     published: true,
   },
   {
-    id: "faq-4",
-    question: "Can I join without paying?",
+    id: "landing-fake-profiles",
+    question: "How do you handle fake profiles and bad behaviour?",
     answer:
-      "Yes. You can create an account, complete the 18+ age check and set up your profile for free. To browse matches, chat and join video dates, you need an active subscription. You will always see the price and renewal terms before checkout.",
-    category: "Membership",
+      "Photos and selfies are reviewed by people, not just software. Every profile has a report and block button. Reports go to a moderation queue where a human reviews them. We remove accounts that impersonate people, ask for money or break our Community Guidelines.",
+    category: "Safety",
     position: 4,
     published: true,
   },
   {
-    id: "faq-5",
-    question: "How do I cancel my subscription?",
+    id: "landing-refund",
+    question: "What if it is not right for me?",
     answer:
-      "Sign in, open Billing, and choose Cancel subscription. Your access continues until the end of the period you have already paid for, and you will not be charged again. You can also email support and we will help you cancel.",
+      "Your first payment has a 7-day money-back guarantee. Email support within 7 days of that payment and we will refund it. You can also cancel at any time from Billing and keep access until the end of the period you paid for. See the Refund Policy for the full terms.",
     category: "Billing",
     position: 5,
     published: true,
   },
   {
-    id: "faq-6",
-    question: "Will people see my exact location?",
+    id: "landing-privacy",
+    question: "How is my private information handled?",
     answer:
-      "No. We only show your chosen Abuja neighbourhood and an approximate distance band. Your exact coordinates are never displayed to other members, and you can hide your online status.",
+      "We follow the Nigeria Data Protection Act 2023. We collect only what the service needs, restrict access with row-level security, use short-lived signed links for photos, and never show your exact location to other members. You can export or delete your data. Read the Privacy Policy for details.",
     category: "Privacy",
     position: 6,
     published: true,
   },
   {
-    id: "faq-7",
-    question: "What payment methods can I use?",
+    id: "landing-nearby",
+    question: "What if nobody is near me?",
     answer:
-      "Payments are processed securely by Paystack. You can pay with a debit or credit card, bank transfer or USSD. We verify every payment on our server; your card details never pass through our servers and we do not store them.",
-    category: "Billing",
+      "Abuja is our home base, but membership is open internationally. You can choose an Abuja neighbourhood or a country such as the United States, United Kingdom, Canada or France. If your area has few members yet, you can browse nearby areas and wait for a real match rather than padding the app with fake profiles.",
+    category: "Discovery",
     position: 7,
     published: true,
   },
   {
-    id: "faq-8",
-    question: "How do I report someone?",
+    id: "landing-cancel",
+    question: "How do I cancel?",
     answer:
-      "Use the report button on a profile or inside a chat, choose the closest reason and add any details. You can also block or unmatch immediately. Reports go to our moderation queue, and we do not tell the other person who reported them.",
-    category: "Trust & safety",
+      "Sign in, open Billing and choose Cancel subscription. Renewal stops immediately and your access continues until the end of the period you already paid for. You can also email support and we will help.",
+    category: "Billing",
     position: 8,
     published: true,
   },
   {
-    id: "faq-9",
-    question: "Do you offer refunds?",
+    id: "landing-payment",
+    question: "Is payment secure?",
     answer:
-      "Subscriptions can be cancelled at any time and remain active until the end of the paid period. Refunds are handled case by case in line with our Refund Policy and your statutory rights. Contact support and we will review your request with you.",
+      "Payments are processed by Paystack. Card details go to Paystack's checkout and never reach our servers. We verify every payment on our server before granting access. We do not store bank details in the app.",
     category: "Billing",
     position: 9,
     published: true,
   },
-  {
-    id: "faq-10",
-    question: "How is my data protected?",
-    answer:
-      "We follow the Nigeria Data Protection Act 2023. We collect only what we need, restrict access with row-level security, and give you tools to export or delete your data. Read our Privacy Policy for the full details and your rights.",
-    category: "Privacy",
-    position: 10,
-    published: true,
-  },
 ];
+
+export const FALLBACK_FAQS: Faq[] = LANDING_FAQS;

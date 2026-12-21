@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Abuja Hook Spot — demo seed (Supabase JS, service role)
+ * Abuja Connect Spot — demo seed (Supabase JS, service role)
  * -----------------------------------------------------------------------------
  * Seeds ONLY safe, real, non-fabricated reference content:
  *   • Abuja areas
@@ -100,11 +100,16 @@ const AREAS = [
   ["Kubwa", 9.158, 7.324, false, "Big community, big hearts."],
   ["Jikwoyi", 9.016, 7.558, false, "A quieter edge of the capital."],
   ["Other (Abuja)", 9.057, 7.495, false, "Somewhere else in the FCT."],
+  ["United States", 39.8283, -98.5795, false, "Joining from the United States."],
+  ["United Kingdom", 55.3781, -3.436, false, "Joining from the United Kingdom."],
+  ["Canada", 56.1304, -106.3468, false, "Joining from Canada."],
+  ["France", 46.2276, 2.2137, false, "Joining from France."],
+  ["Other (International)", 0, 0, false, "Somewhere else in the world."],
 ].map(([name, lat, lng, featured, blurb]) => ({ name, lat, lng, featured, blurb }));
 
 const PLANS = [
   { code: "premium_monthly", name: "Premium Monthly", amount_kobo: 2000000, interval: "monthly", interval_months: 1, active: true },
-  { code: "premium_quarterly", name: "Premium 3 Months", amount_kobo: 5500000, interval: "quarterly", interval_months: 3, active: false },
+  { code: "premium_quarterly", name: "Premium 3 Months", amount_kobo: 5500000, interval: "quarterly", interval_months: 3, active: true },
   { code: "premium_semiannual", name: "Premium 6 Months", amount_kobo: 10000000, interval: "semiannual", interval_months: 6, active: false },
 ];
 
@@ -113,7 +118,7 @@ const SETTINGS = [
   {
     key: "feature_flags",
     value: {
-      multiMonthPlans: false,
+      multiMonthPlans: true,
       videoDates: true,
       incognito: false,
       stories: true,
@@ -125,31 +130,31 @@ const SETTINGS = [
 
 const FAQS = [
   {
-    question: "How much does Abuja Hook Spot cost?",
+    question: "What does membership cost?",
     answer:
-      "Membership is ₦20,000 per month. The subscription renews automatically each month until you cancel, and you get full access to discovery, matches, chat and video dates while it is active. There are no hidden charges.",
+      "Membership is ₦20,000 per month, or ₦55,000 for 3 months. Full access includes discovery, chat and video dates. There are no credit packs, boosts or pay-per-message fees.",
     category: "Membership",
     position: 1,
   },
   {
-    question: "Why is membership paid?",
+    question: "Can I look around before paying?",
     answer:
-      "A paid membership helps us fund human moderation, verification and scam prevention — which means fewer bots, fewer fake profiles and a more intentional community. You can create an account and build your profile before paying; full access starts after your subscription is active.",
+      "Yes. You can create an account, complete the 18+ age check and preview how discovery works for free. Likes, full discovery, chat and video dates need an active membership. You always see the price and renewal terms before checkout.",
     category: "Membership",
     position: 2,
   },
   {
     question: "How does verification work?",
     answer:
-      "You take a live selfie in the app using a random pose prompt. A member of our team compares it with your profile photos and approves or rejects it. You can also optionally verify a government ID for a higher trust badge, and verify your Nigerian phone number with a one-time code. Verification usually takes one to two working days.",
+      "You take a live selfie in the app using a random pose prompt. A human moderator compares it with your profile photos and approves or rejects it. Phone codes for Nigeria, the US, UK, Canada and France are supported. Optional ID verification adds a higher trust badge.",
     category: "Trust & safety",
     position: 3,
   },
   {
-    question: "Can I join without paying?",
+    question: "What if it is not right for me?",
     answer:
-      "Yes. You can create an account, complete the 18+ age check and set up your profile for free. To browse matches, chat and join video dates, you need an active subscription. You will always see the price and renewal terms before checkout.",
-    category: "Membership",
+      "Your first payment has a 7-day money-back guarantee. Email support within 7 days of that payment and we will refund it. You can also cancel any time and keep access until the end of the paid period. See the Refund Policy for full terms.",
+    category: "Billing",
     position: 4,
   },
   {
@@ -162,7 +167,7 @@ const FAQS = [
   {
     question: "Will people see my exact location?",
     answer:
-      "No. We only show your chosen Abuja neighbourhood and an approximate distance band. Your exact coordinates are never displayed to other members, and you can hide your online status.",
+      "No. We only show your chosen area and an approximate distance band. Your exact coordinates are never displayed to other members, and you can hide your online status.",
     category: "Privacy",
     position: 6,
   },
@@ -181,17 +186,17 @@ const FAQS = [
     position: 8,
   },
   {
-    question: "Do you offer refunds?",
-    answer:
-      "Subscriptions can be cancelled at any time and remain active until the end of the paid period. Refunds are handled case by case in line with our Refund Policy and your statutory rights. Contact support and we will review your request with you.",
-    category: "Billing",
-    position: 9,
-  },
-  {
     question: "How is my data protected?",
     answer:
       "We follow the Nigeria Data Protection Act 2023. We collect only what we need, restrict access with row-level security, and give you tools to export or delete your data. Read our Privacy Policy for the full details and your rights.",
     category: "Privacy",
+    position: 9,
+  },
+  {
+    question: "What if nobody is near me?",
+    answer:
+      "Abuja is our home base, but membership is open internationally. You can choose an Abuja neighbourhood or a country such as the United States, United Kingdom, Canada or France. We would rather wait for a real match than fill the app with fake profiles.",
+    category: "Discovery",
     position: 10,
   },
 ];
@@ -204,7 +209,7 @@ const STORIES = [
     excerpt:
       "Public, easy to leave, and good for real conversation. Six Abuja date ideas that put comfort and safety first.",
     category: "Safety",
-    author_name: "Abuja Hook Spot editorial team",
+    author_name: "Abuja Connect Spot editorial team",
     cover_gradient: "from-[#3A1230] via-[#1B0F24] to-[#0B0B10]",
     content: `Meeting someone new should feel exciting, not risky. The best first dates do three things: they happen in public, they are easy to leave, and they leave room for genuine conversation.
 
@@ -245,7 +250,7 @@ First dates are meant to be simple. Meet somewhere you can be seen, keep a frien
     excerpt:
       "Consistency, clear intentions and respectful boundaries matter more than a perfect opener. Here's what to look for.",
     category: "Dating",
-    author_name: "Abuja Hook Spot editorial team",
+    author_name: "Abuja Connect Spot editorial team",
     cover_gradient: "from-[#143023] via-[#121A1B] to-[#0B0B10]",
     content: `Chemistry gets you to the first date. Green flags tell you whether to go on a second one.
 
@@ -287,7 +292,7 @@ Green flags are not perfection. They are patterns of care that make space for yo
     excerpt:
       "Talking about what you want early is not too much. A practical guide to honest, low-drama dating conversations.",
     category: "Relationships",
-    author_name: "Abuja Hook Spot editorial team",
+    author_name: "Abuja Connect Spot editorial team",
     cover_gradient: "from-[#2C1436] via-[#1A1020] to-[#0B0B10]",
     content: `Dating gets simpler when people stop treating "what are you looking for?" as a trick question.
 
@@ -325,7 +330,7 @@ Abuja is full of people who are ready for something real. The quickest way to fi
     excerpt:
       "Urgency, isolation, too-good-to-be-true stories and requests for money. The patterns that matter more than perfect grammar.",
     category: "Safety",
-    author_name: "Abuja Hook Spot editorial team",
+    author_name: "Abuja Connect Spot editorial team",
     cover_gradient: "from-[#351219] via-[#1C1016] to-[#0B0B10]",
     content: `Romance fraud is not always obvious. The people behind it are patient, scripted and often very good at sounding like exactly what you need.
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Clock, Sparkles } from "lucide-react";
 import { PageHero } from "@/components/marketing/page-hero";
@@ -14,7 +15,10 @@ export const metadata: Metadata = {
   description:
     "Practical editorial guides on dating safely in Abuja: first-date ideas, green flags, clear intentions and how to spot romance scams.",
   alternates: { canonical: "/stories" },
-  openGraph: { url: absoluteUrl("/stories") },
+  openGraph: {
+    url: absoluteUrl("/stories"),
+    images: [OG_IMAGE],
+  },
 };
 
 export default async function StoriesPage() {

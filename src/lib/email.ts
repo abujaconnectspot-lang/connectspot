@@ -91,7 +91,7 @@ export function emailLayout({
 <html lang="en">
   <body style="margin:0;background:#0b0b10;font-family:Helvetica,Arial,sans-serif;color:#ffffff;">
     <div style="max-width:560px;margin:0 auto;padding:36px 22px;">
-      <p style="font-size:13px;letter-spacing:0.24em;text-transform:uppercase;color:#ff5c9e;margin:0 0 22px;">Abuja Hook Spot</p>
+      <p style="font-size:13px;letter-spacing:0.24em;text-transform:uppercase;color:#ff5c9e;margin:0 0 22px;">Abuja Connect Spot</p>
       <div style="background:#14141c;border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:28px;">
         <h1 style="font-size:24px;line-height:1.25;margin:0 0 14px;color:#ffffff;">${escapeHtml(title)}</h1>
         <p style="font-size:15px;line-height:1.7;color:#cfcfdb;margin:0 0 18px;">${escapeHtml(intro)}</p>
@@ -104,7 +104,7 @@ export function emailLayout({
       </div>
       <p style="font-size:12px;line-height:1.7;color:#8f8fa1;margin:20px 2px 0;">
         ${footerNote ? `${escapeHtml(footerNote)}<br/>` : ""}
-        Abuja Hook Spot · Abuja, Nigeria · 18+ only<br/>
+        Abuja Connect Spot · Abuja, Nigeria · 18+ only<br/>
         Need help? Reply to this email or contact ${escapeHtml(serverEnv.supportEmail)}.
       </p>
     </div>
@@ -115,14 +115,14 @@ export function emailLayout({
 export async function sendWelcomeEmail(to: string, name: string) {
   return sendEmail({
     to,
-    subject: "Welcome to Abuja Hook Spot",
+    subject: "Welcome to Abuja Connect Spot",
     html: emailLayout({
       title: `Welcome, ${name}`,
       intro:
         "Your account is ready. Complete your profile, add a few clear photos and verify your selfie to start meeting people across Abuja.",
       ctaLabel: "Complete your profile",
       ctaUrl: `${serverEnv.siteUrl}/app/onboarding`,
-      footerNote: "You are receiving this because you created an Abuja Hook Spot account.",
+      footerNote: "You are receiving this because you created an Abuja Connect Spot account.",
     }),
     tags: ["welcome"],
   });
@@ -141,7 +141,7 @@ export async function sendSubscriptionReceiptEmail({
 }) {
   return sendEmail({
     to,
-    subject: "Your Abuja Hook Spot membership is active",
+    subject: "Your Abuja Connect Spot membership is active",
     html: emailLayout({
       title: "Membership confirmed",
       intro: `Thanks ${name} — your payment of ${amountDisplay} was received and your membership is active until ${periodEnd}.`,

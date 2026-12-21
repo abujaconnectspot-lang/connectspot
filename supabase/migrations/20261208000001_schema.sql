@@ -1,5 +1,5 @@
 -- =============================================================================
--- Abuja Hook Spot — core schema
+-- Abuja Connect Spot — core schema
 -- Migration 0001
 --
 -- Conventions:

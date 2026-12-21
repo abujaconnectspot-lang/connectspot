@@ -1,4 +1,4 @@
-/* Abuja Hook Spot service worker.
+/* Abuja Connect Spot service worker.
  *
  * Scope: web push only. The app is a Next.js App Router project, so caching is
  * intentionally left to the framework/platform (Vercel edge cache + the
@@ -21,7 +21,7 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("push", (event) => {
   let payload = {
-    title: "Abuja Hook Spot",
+    title: "Abuja Connect Spot",
     body: "You have a new notification.",
     url: "/app/notifications",
     tag: undefined,

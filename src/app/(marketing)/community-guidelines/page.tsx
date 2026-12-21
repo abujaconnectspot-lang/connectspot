@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import { PageHero } from "@/components/marketing/page-hero";
 import { LegalSection, LegalTemplateNotice } from "@/components/marketing/legal";
 import { ButtonLink } from "@/components/ui/button";
@@ -8,9 +9,12 @@ import { absoluteUrl } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Community Guidelines",
   description:
-    "The rules that keep Abuja Hook Spot safer: consent, honesty, respect, no minors, no solicitation and no scams. How enforcement works.",
+    "The rules that keep Abuja Connect Spot safer: consent, honesty, respect, no minors, no solicitation and no scams. How enforcement works.",
   alternates: { canonical: "/community-guidelines" },
-  openGraph: { url: absoluteUrl("/community-guidelines") },
+  openGraph: {
+    url: absoluteUrl("/community-guidelines"),
+    images: [OG_IMAGE],
+  },
 };
 
 export default function CommunityGuidelinesPage() {

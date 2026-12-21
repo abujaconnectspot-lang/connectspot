@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import { CalendarHeart, HeartHandshake, Quote, ShieldCheck } from "lucide-react";
 import { PageHero } from "@/components/marketing/page-hero";
 import { Badge } from "@/components/ui/badge";
@@ -11,9 +12,12 @@ import { absoluteUrl } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Success stories",
   description:
-    "Real Abuja Hook Spot success stories, published only with written consent from both people. No invented testimonials or stock photography.",
+    "Real Abuja Connect Spot success stories, published only with written consent from both people. No invented testimonials or stock photography.",
   alternates: { canonical: "/success-stories" },
-  openGraph: { url: absoluteUrl("/success-stories") },
+  openGraph: {
+    url: absoluteUrl("/success-stories"),
+    images: [OG_IMAGE],
+  },
 };
 
 export const dynamic = "force-dynamic";
@@ -51,7 +55,7 @@ export default async function SuccessStoriesPage() {
                 title="No published stories yet"
                 description={
                   <>
-                    Abuja Hook Spot is new, and we will not manufacture testimonials to look
+                    Abuja Connect Spot is new, and we will not manufacture testimonials to look
                     established. When members meet and choose to share their experience, their
                     consented stories will appear here.
                     <br />

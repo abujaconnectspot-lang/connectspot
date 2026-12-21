@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import { PageHero } from "@/components/marketing/page-hero";
 import { LegalSection, LegalTemplateNotice } from "@/components/marketing/legal";
 import { ButtonLink } from "@/components/ui/button";
@@ -8,9 +9,12 @@ import { absoluteUrl } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How Abuja Hook Spot collects, uses, shares and protects personal data under the Nigeria Data Protection Act 2023, and how to exercise your privacy rights.",
+    "How Abuja Connect Spot collects, uses, shares and protects personal data under the Nigeria Data Protection Act 2023, and how to exercise your privacy rights.",
   alternates: { canonical: "/privacy" },
-  openGraph: { url: absoluteUrl("/privacy") },
+  openGraph: {
+    url: absoluteUrl("/privacy"),
+    images: [OG_IMAGE],
+  },
 };
 
 export default function PrivacyPage() {

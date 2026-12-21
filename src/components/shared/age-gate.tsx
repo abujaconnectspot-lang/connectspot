@@ -52,7 +52,7 @@ export function AgeGate() {
         <div className="flex items-center gap-3">
           <LogoMark className="size-12" />
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-primary">Abuja Hook Spot</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-primary">Abuja Connect Spot</p>
             <h1 id="age-gate-title" className="font-serif text-2xl font-semibold text-white">
               18+ only
             </h1>
@@ -62,13 +62,13 @@ export function AgeGate() {
         {state === "denied" ? (
           <div className="mt-6 space-y-4">
             <p className="text-sm leading-relaxed text-muted">
-              You must be at least 18 years old to use Abuja Hook Spot. Thanks for being honest — we
+              You must be at least 18 years old to use Abuja Connect Spot. Thanks for being honest — we
               cannot let you continue.
             </p>
             <p className="rounded-2xl border border-white/10 bg-black/25 p-4 text-xs leading-relaxed text-muted-2">
               If you think this is a mistake, ask a parent or guardian for help, or contact{" "}
-              <a className="text-primary-soft underline underline-offset-2" href="mailto:support@abujahookspot.com">
-                support@abujahookspot.com
+              <a className="text-primary-soft underline underline-offset-2" href="mailto:support@abujaconnectspot.com">
+                support@abujaconnectspot.com
               </a>
               .
             </p>

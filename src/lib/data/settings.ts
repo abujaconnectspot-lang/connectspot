@@ -26,7 +26,7 @@ export interface SiteSettings {
 export const DEFAULT_SETTINGS: SiteSettings = {
   announcement: { enabled: false, message: "" },
   features: {
-    multiMonthPlans: false,
+    multiMonthPlans: true,
     videoDates: true,
     incognito: false,
     stories: true,
@@ -61,7 +61,7 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
     }
     if (row.key === "feature_flags") {
       settings.features = {
-        multiMonthPlans: asBoolean(row.value.multiMonthPlans, false),
+        multiMonthPlans: asBoolean(row.value.multiMonthPlans, true),
         videoDates: asBoolean(row.value.videoDates, true),
         incognito: asBoolean(row.value.incognito, false),
         stories: asBoolean(row.value.stories, true),

@@ -1,14 +1,15 @@
 import type { MetadataRoute } from "next";
+import { SITE } from "@/lib/constants";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Abuja Hook Spot",
-    short_name: "AHS",
-    description: "Where Love Meets in Abuja. A premium, verification-first dating platform. 18+.",
+    name: SITE.name,
+    short_name: SITE.shortName,
+    description: SITE.description,
     start_url: "/",
     display: "standalone",
-    background_color: "#FFF8FB",
-    theme_color: "#FFF8FB",
+    background_color: "#FFF9F6",
+    theme_color: "#FFF9F6",
     orientation: "portrait",
     categories: ["social", "lifestyle"],
     icons: [

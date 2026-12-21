@@ -8,8 +8,8 @@ export function LegalTemplateNotice({ updated }: { updated?: string }) {
           <FileWarning className="size-4" aria-hidden="true" />
         </span>
         <div>
-          <p className="text-sm font-bold text-white">Template for legal review</p>
-          <p className="mt-1.5 text-[13px] leading-relaxed text-warning/90">
+          <p className="text-sm font-bold text-foreground">Template for legal review</p>
+          <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
             This document is a working template, not legal advice. It must be reviewed and approved
             by a qualified Nigerian lawyer before launch. Replace every{" "}
             <span className="font-mono text-[12px]">[BRACKETED]</span> placeholder with accurate
@@ -32,7 +32,7 @@ export function LegalSection({
 }) {
   return (
     <section id={id} className="scroll-mt-28">
-      <h2 className="font-heading text-xl font-bold text-white sm:text-2xl">{title}</h2>
+      <h2 className="font-heading text-xl font-bold text-foreground sm:text-2xl">{title}</h2>
       <div className="prose-brand mt-3">{children}</div>
     </section>
   );

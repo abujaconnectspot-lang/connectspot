@@ -25,7 +25,7 @@ export function Accordion({
   const baseId = useId();
 
   return (
-    <div className={cn("divide-y divide-white/8 overflow-hidden rounded-card border border-white/10 bg-surface/50", className)}>
+    <div className={cn("divide-y divide-border overflow-hidden rounded-card border border-border bg-surface/70", className)}>
       {items.map((item) => {
         const isOpen = open === item.value;
         const buttonId = `${baseId}-${item.value}-button`;
@@ -39,12 +39,12 @@ export function Accordion({
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpen(isOpen ? null : item.value)}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4.5 text-left transition hover:bg-white/[0.03] sm:px-6"
+                className="flex w-full items-center justify-between gap-4 px-5 py-4.5 text-left transition hover:bg-surface-2/60 sm:px-6"
               >
-                <span className="text-[15px] font-semibold text-white">{item.title}</span>
+                <span className="text-[15px] font-semibold text-foreground">{item.title}</span>
                 <span
                   className={cn(
-                    "grid size-7 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-muted transition-transform duration-300",
+                    "grid size-7 shrink-0 place-items-center rounded-full border border-border bg-white/[0.03] text-muted transition-transform duration-300",
                     isOpen && "rotate-45 border-primary/40 text-primary",
                   )}
                 >

@@ -23,7 +23,7 @@ export function Navbar({
   const reduceMotion = useReducedMotion();
 
   const links = [
-    ...PUBLIC_NAV.slice(0, 4),
+    ...PUBLIC_NAV,
     ...(showSuccessStories ? [{ href: "/success-stories", label: "Success Stories" }] : []),
   ];
 
@@ -31,7 +31,7 @@ export function Navbar({
     const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll, {});
   }, []);
 
   useEffect(() => {
@@ -50,14 +50,14 @@ export function Navbar({
       className={cn(
         "sticky top-0 z-50 border-b transition-all duration-300",
         scrolled || open
-          ? "border-white/10 bg-background/85 shadow-[0_16px_50px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl"
-          : "border-transparent bg-transparent",
+          ? "border-border bg-background/90 shadow-[0_16px_50px_-38px_rgba(74,30,50,0.45)] backdrop-blur-xl"
+          : "border-transparent bg-background/70",
       )}
     >
       <nav className="container-page flex h-17 items-center justify-between gap-4" aria-label="Main navigation">
         <Logo size="sm" className="py-2" />
 
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="hidden items-center gap-1 xl:flex">
           {links.map((link) => {
             const active =
               link.href === "/" ? pathname === "/" : pathname === link.href || pathname.startsWith(`${link.href}/`);
@@ -67,13 +67,13 @@ export function Navbar({
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative rounded-full px-3.5 py-2 text-[13.5px] font-medium transition-colors",
-                  active ? "text-white" : "text-muted hover:text-white",
+                  "relative rounded-full px-3 py-2 text-[13px] font-medium transition-colors",
+                  active ? "text-primary-soft" : "text-muted hover:text-foreground",
                 )}
               >
                 {link.label}
                 {active ? (
-                  <span className="absolute inset-x-3.5 -bottom-0.5 h-px bg-gradient-to-r from-transparent via-primary to-transparent" />
+                  <span className="absolute inset-x-3 -bottom-0.5 h-px bg-gradient-to-r from-transparent via-primary to-transparent" />
                 ) : null}
               </Link>
             );
@@ -91,7 +91,7 @@ export function Navbar({
                 Login
               </ButtonLink>
               <ButtonLink href="/join" size="sm">
-                Join Now
+                Join now
               </ButtonLink>
             </>
           )}
@@ -99,7 +99,7 @@ export function Navbar({
 
         <button
           type="button"
-          className="grid size-10 place-items-center rounded-full border border-white/12 text-white sm:hidden"
+          className="grid size-10 place-items-center rounded-full border border-border bg-surface/70 text-foreground sm:hidden"
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
           aria-controls="mobile-menu"
@@ -117,7 +117,7 @@ export function Navbar({
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-white/8 bg-background/95 backdrop-blur-xl sm:hidden"
+            className="overflow-hidden border-t border-border bg-background/95 backdrop-blur-xl sm:hidden"
           >
             <div className="container-page flex flex-col gap-1 py-5">
               {links.map((link) => (
@@ -125,7 +125,7 @@ export function Navbar({
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="rounded-xl px-3 py-3 text-base font-semibold text-white transition hover:bg-white/5"
+                  className="rounded-xl px-3 py-3 text-base font-semibold text-foreground transition hover:bg-surface-2"
                 >
                   {link.label}
                 </Link>
@@ -141,13 +141,13 @@ export function Navbar({
                       Login
                     </ButtonLink>
                     <ButtonLink href="/join" onClick={() => setOpen(false)}>
-                      Join Now
+                      Join now
                     </ButtonLink>
                   </>
                 )}
               </div>
               <p className="mt-4 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-2">
-                18+ only · Abuja, Nigeria
+                18+ only · Abuja and beyond
               </p>
             </div>
           </motion.div>

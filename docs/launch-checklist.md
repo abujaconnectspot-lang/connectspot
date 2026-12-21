@@ -14,9 +14,10 @@ marked **(legal)**.
       is published.
 - [ ] Editorial `/stories` content reviewed for accuracy (it's advice, not
       testimonials).
-- [ ] Pricing copy matches the live Paystack amount (₦20,000/month) and states
-      renewal + cancellation terms.
-- [ ] Multi-month plans remain disabled unless pricing is finalized
+- [ ] Pricing copy matches the live Paystack amounts (₦20,000/month and
+      ₦55,000/3 months) and states renewal + cancellation terms.
+- [ ] Multi-month plans are enabled only after the live Paystack 3-month plan is
+      created and its code is set in `PAYSTACK_PLAN_CODE_QUARTERLY`
       (`multiMonthPlans` flag).
 - [ ] Empty states are helpful and honest on every member/admin screen.
 - [ ] All member-facing copy is reviewed for Nigerian English, tone and spelling.
@@ -60,8 +61,8 @@ marked **(legal)**.
 - [ ] Email/password enabled; Site URL and redirect allow-list set for the
       production origin (`/auth/callback`, `/reset-password`).
 - [ ] Password policy raised for production (email confirmations as desired).
-- [ ] SMS provider configured in Supabase Auth for Nigerian phone OTP, and a real
-      OTP received end-to-end.
+- [ ] SMS provider configured in Supabase Auth for `+234`, `+1`, `+44`, `+33`
+      phone OTP, and a real OTP received end-to-end.
 - [ ] At least one admin account promoted (`profiles.role = 'admin'`) and tested.
 - [ ] Suspended/banned users are blocked at access checks.
 
@@ -141,7 +142,7 @@ marked **(legal)**.
 
 - [ ] DNS and TLS for the production domain.
 - [ ] Environment variables verified in Vercel (Production scope).
-- [ ] Cron scheduled (`/api/cron/housekeeping`, hourly) and observed once.
+- [ ] Cron scheduled (`/api/cron/housekeeping`, daily at 02:00 UTC) and observed once.
 - [ ] Paystack in **live** mode and webhook confirmed from the live domain.
 - [ ] A real end-to-end run: sign up → onboard → subscribe → match → chat →
       video → report → account delete (on a test account).

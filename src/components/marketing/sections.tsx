@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -756,15 +755,15 @@ function CalendarHeartIcon() {
 const COMMUNITY_MOMENTS = [
   {
     src: "/images/site/whatsapp-1.jpg",
-    alt: "Abuja Connect Spot community moment",
+    alt: "Happy couple from different backgrounds spending time together",
   },
   {
     src: "/images/site/whatsapp-2.jpg",
-    alt: "Abuja Connect Spot community gathering",
+    alt: "Happy couple from different backgrounds smiling together",
   },
   {
     src: "/images/site/whatsapp-3.jpg",
-    alt: "Abuja Connect Spot community connection",
+    alt: "Happy couple from different backgrounds sharing a moment together",
   },
 ] as const;
 
@@ -773,32 +772,30 @@ export function CommunityMomentsSection() {
     <section className="py-16 sm:py-20">
       <div className="container-page">
         <div className="max-w-2xl">
-          <PillBadge>Real moments</PillBadge>
+          <PillBadge>Real connection</PillBadge>
           <h2 className="mt-5 font-heading text-3xl font-bold leading-[1.14] text-foreground sm:text-4xl">
-            Community, <span className="font-serif italic text-gradient">in real life.</span>
+            Love has no <span className="font-serif italic text-gradient">one look.</span>
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-muted">
-            Abuja Connect Spot is built around real people and intentional connection — online and offline.
+            Abuja Connect Spot welcomes real people from different backgrounds, at home and abroad.
           </p>
         </div>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          {COMMUNITY_MOMENTS.map((photo, index) => (
-            <div
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {COMMUNITY_MOMENTS.map((photo) => (
+            <figure
               key={photo.src}
-              className="group relative overflow-hidden rounded-[1.5rem] border border-border bg-surface-2 shadow-card"
+              className="overflow-hidden rounded-[1.5rem] border border-border bg-surface shadow-card"
             >
-              <div className="relative aspect-[4/5]">
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  sizes="(min-width: 640px) 33vw, 100vw"
-                  className="object-cover transition duration-500 group-hover:scale-[1.02]"
-                  priority={index === 0}
-                />
-              </div>
-            </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                loading="lazy"
+                decoding="async"
+                className="block h-auto w-full"
+              />
+            </figure>
           ))}
         </div>
       </div>

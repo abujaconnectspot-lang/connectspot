@@ -28,11 +28,17 @@ export async function POST(request: Request) {
     });
     if (!user) return jsonError("Could not create your account.", 500);
 
-    // In production, require email confirmation. In local dev without email delivery, sign in directly.
+    // Send confirmation email when configured. If email delivery is not configured,
+    // do not block account creation - sign the user in and let them continue.
     const confirm = await sendConfirmationEmail(user.email, user.id, body.next || "/app/onboarding");
-    if (!confirm.sent && process.env.NODE_ENV !== "production") {
+    if (!confirm.sent) {
+      // Mark email as verified only when no delivery channel is configured, so early
+      // deployments are not blocked. Real confirmation is enforced once email is sent.
+      const { dbExecute } = await import("@/lib/db/client");
+      const now = new Date().toISOString();
+      await dbExecute("UPDATE users SET email_verified_at = COALESCE(email_verified_at, ?), updated_at = ? WHERE id = ?", [now, now, user.id]).catch(() => null);
       await signIn(body.email, body.password);
-      return jsonOk({ authenticated: true, next: body.next || "/app/onboarding" });
+      return jsonOk({ authenticated: true, next: body.next || "/app/onboarding", emailDelivery: "unavailable" });
     }
 
     return jsonOk({ authenticated: false, confirmationRequired: true });

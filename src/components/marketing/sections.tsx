@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -750,6 +751,59 @@ export function SuccessStoriesSection({ stories }: { stories: SuccessStory[] }) 
 
 function CalendarHeartIcon() {
   return <FileCheck2 className="size-6" aria-hidden="true" />;
+}
+
+const COMMUNITY_MOMENTS = [
+  {
+    src: "/images/site/whatsapp-1.jpg",
+    alt: "Abuja Connect Spot community moment",
+  },
+  {
+    src: "/images/site/whatsapp-2.jpg",
+    alt: "Abuja Connect Spot community gathering",
+  },
+  {
+    src: "/images/site/whatsapp-3.jpg",
+    alt: "Abuja Connect Spot community connection",
+  },
+] as const;
+
+export function CommunityMomentsSection() {
+  return (
+    <section className="py-16 sm:py-20">
+      <div className="container-page">
+        <div className="max-w-2xl">
+          <PillBadge>Real moments</PillBadge>
+          <h2 className="mt-5 font-heading text-3xl font-bold leading-[1.14] text-foreground sm:text-4xl">
+            Community, <span className="font-serif italic text-gradient">in real life.</span>
+          </h2>
+          <p className="mt-4 text-[15px] leading-relaxed text-muted">
+            Abuja Connect Spot is built around real people and intentional connection — online and offline.
+          </p>
+        </div>
+
+        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          {COMMUNITY_MOMENTS.map((photo, index) => (
+            <div
+              key={photo.src}
+              className="group relative overflow-hidden rounded-[1.5rem] border border-border bg-surface-2 shadow-card"
+            >
+              <div className="relative aspect-[4/5]">
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  sizes="(min-width: 640px) 33vw, 100vw"
+                  className="object-cover transition duration-500 group-hover:scale-[1.02]"
+                  priority={index === 0}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export function FinalCtaSection() {

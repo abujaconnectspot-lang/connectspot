@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
 import {
+  CommunityMomentsSection,
   FaqSection,
   FinalCtaSection,
   FoundingProofSection,
@@ -68,6 +69,7 @@ export default async function HomePage() {
       <FoundingProofSection stories={stories} />
       <HowItWorksSection />
       <VerificationSection />
+      <CommunityMomentsSection />
       <NeighbourhoodsSection />
       <PricingSection pricingNote={settings.pricingNote} />
 

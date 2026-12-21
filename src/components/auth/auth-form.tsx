@@ -7,8 +7,6 @@ import { ArrowRight, Lock, Mail, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input } from "@/components/ui/form";
 import { useToast } from "@/components/ui/toast";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";
-import { isSupabaseConfigured } from "@/lib/env";
 import { safeNextPath } from "@/lib/utils";
 
 type Mode = "login" | "join";
@@ -21,9 +19,13 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const [error, setError] = useState<string | null>(
     searchParams.get("error") === "account"
       ? "This account is not available. Contact support if you need help."
-      : null,
+      : searchParams.get("error") === "link"
+        ? "That link is invalid or has expired. Please try again."
+        : null,
   );
-  const [notice, setNotice] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(
+    searchParams.get("confirmed") === "1" ? "Email confirmed. You can sign in now." : null,
+  );
 
   const nextPath = safeNextPath(searchParams.get("next"), mode === "join" ? "/app/onboarding" : "/app/discover");
 
@@ -31,19 +33,6 @@ export function AuthForm({ mode }: { mode: Mode }) {
     event.preventDefault();
     setError(null);
     setNotice(null);
-
-    if (!isSupabaseConfigured()) {
-      setError(
-        "Sign-in is not configured on this deployment yet. Add your Supabase project URL and anon key to .env.local.",
-      );
-      return;
-    }
-
-    const client = createSupabaseBrowserClient();
-    if (!client) {
-      setError("Sign-in is not available right now. Please try again later.");
-      return;
-    }
 
     const formData = new FormData(event.currentTarget);
     const email = String(formData.get("email") ?? "").trim();
@@ -60,33 +49,34 @@ export function AuthForm({ mode }: { mode: Mode }) {
 
     setPending(true);
     try {
+      const endpoint = mode === "login" ? "/api/auth/login" : "/api/auth/signup";
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email,
+          password,
+          next: nextPath,
+          acceptedTerms: mode === "join",
+          acceptedPrivacy: mode === "join",
+        }),
+      });
+      const payload = (await response.json().catch(() => null)) as { ok?: boolean; error?: string; data?: { authenticated?: boolean; confirmationRequired?: boolean; next?: string } } | null;
+
+      if (!response.ok || !payload?.ok) {
+        throw new Error(payload?.error || "Something went wrong.");
+      }
+
       if (mode === "login") {
-        const { error: signInError } = await client.auth.signInWithPassword({ email, password });
-        if (signInError) throw new Error(signInError.message);
         toast({ title: "Signed in", variant: "success" });
         router.replace(nextPath);
         router.refresh();
         return;
       }
 
-      const { data, error: signUpError } = await client.auth.signUp({
-        email,
-        password,
-        options: {
-          emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent("/app/onboarding")}`,
-          data: {
-            accepted_terms: true,
-            accepted_privacy: true,
-            age_confirmed: true,
-            terms_version: "2026-01",
-          },
-        },
-      });
-      if (signUpError) throw new Error(signUpError.message);
-
-      if (data.session) {
+      if (payload.data?.authenticated) {
         toast({ title: "Account created", description: "Let's build your profile.", variant: "success" });
-        router.replace("/app/onboarding");
+        router.replace(payload.data.next || "/app/onboarding");
         router.refresh();
         return;
       }
@@ -109,7 +99,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
   return (
     <form onSubmit={onSubmit} className="space-y-4" noValidate>
       <div>
-        <h2 className="font-heading text-2xl font-bold text-white">
+        <h2 className="font-heading text-2xl font-bold text-foreground">
           {mode === "login" ? "Sign in" : "Create your account"}
         </h2>
         <p className="mt-1 text-sm text-muted">
@@ -156,13 +146,13 @@ export function AuthForm({ mode }: { mode: Mode }) {
       </Field>
 
       {mode === "join" ? (
-        <div className="space-y-3 rounded-2xl border border-white/10 bg-black/20 p-4">
+        <div className="space-y-3 rounded-2xl border border-border bg-surface-2/60 p-4">
           <Checkbox
             id="auth-adult"
             name="adult"
             label={
               <span>
-                I confirm I am <strong className="text-white">18 years or older</strong>. Abuja Hook
+                I confirm I am <strong className="text-foreground">18 years or older</strong>. Abuja Connect
                 Spot is strictly for adults.
               </span>
             }
@@ -194,7 +184,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
           <span className="inline-flex items-center gap-1.5 text-muted-2">
             <ShieldCheck className="size-3.5 text-primary" aria-hidden="true" /> Secure sign-in
           </span>
-          <Link href="/forgot-password" className="font-semibold text-primary-soft hover:text-white">
+          <Link href="/forgot-password" className="font-semibold text-primary-soft hover:text-foreground">
             Forgot password?
           </Link>
         </div>
@@ -219,14 +209,14 @@ export function AuthForm({ mode }: { mode: Mode }) {
         {mode === "login" ? (
           <>
             New to Abuja Connect Spot?{" "}
-            <Link href="/join" className="font-semibold text-primary-soft hover:text-white">
+            <Link href="/join" className="font-semibold text-primary-soft hover:text-foreground">
               Create an account
             </Link>
           </>
         ) : (
           <>
             Already a member?{" "}
-            <Link href="/login" className="font-semibold text-primary-soft hover:text-white">
+            <Link href="/login" className="font-semibold text-primary-soft hover:text-foreground">
               Sign in
             </Link>
           </>

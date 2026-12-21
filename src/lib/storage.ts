@@ -1,6 +1,7 @@
-import "server-only";
+﻿import "server-only";
 import { randomUUID } from "node:crypto";
-import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { dbExecute, dbQuery, dbQueryOne } from "@/lib/db/client";
+import { signPayload, verifyPayload } from "@/lib/security";
 
 export const STORAGE_BUCKETS = {
   profilePhotos: "profile-photos",
@@ -25,21 +26,36 @@ export async function uploadPrivateObject({
   body: Buffer;
   contentType: string;
 }) {
-  const admin = createSupabaseAdminClient();
-  const { error } = await admin.storage.from(bucket).upload(path, body, {
-    contentType,
-    cacheControl: "3600",
-    upsert: false,
-  });
-  if (error) throw new Error(`Upload failed: ${error.message}`);
+  const id = randomUUID();
+  const ownerId = path.split("/")[0] || null;
+  await dbExecute(
+    `INSERT INTO media_objects (id, bucket, path, owner_user_id, content_type, byte_size, bytes, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+    [id, bucket, path, ownerId, contentType, body.byteLength, new Uint8Array(body), new Date().toISOString()],
+  );
   return path;
 }
 
 export async function removePrivateObjects(bucket: StorageBucket, paths: string[]) {
   if (paths.length === 0) return;
-  const admin = createSupabaseAdminClient();
-  const { error } = await admin.storage.from(bucket).remove(paths);
-  if (error) console.error("[storage] remove failed", { bucket, error: error.message });
+  for (const path of paths) {
+    await dbExecute("DELETE FROM media_objects WHERE bucket = ? AND path = ?", [bucket, path]).catch((error) => {
+      console.error("[storage] remove failed", { bucket, path, error });
+    });
+  }
+}
+
+type MediaTokenPayload = { bucket: string; path: string; exp: number };
+
+function signMediaUrl(bucket: string, path: string, expiresInSeconds: number) {
+  const token = signPayload({ bucket, path, exp: Date.now() + expiresInSeconds * 1000 } satisfies MediaTokenPayload);
+  return `/api/media/object?token=${encodeURIComponent(token)}`;
+}
+
+export function verifyMediaToken(token: string): { bucket: string; path: string } | null {
+  const payload = verifyPayload<MediaTokenPayload>(token);
+  if (!payload || typeof payload.bucket !== "string" || typeof payload.path !== "string") return null;
+  return { bucket: payload.bucket, path: payload.path };
 }
 
 export async function signedUrlMap(
@@ -51,14 +67,14 @@ export async function signedUrlMap(
   const result = new Map<string, string>();
   if (unique.length === 0) return result;
 
-  const admin = createSupabaseAdminClient();
-  const { data, error } = await admin.storage.from(bucket).createSignedUrls(unique, expiresInSeconds);
-  if (error || !data) {
-    console.error("[storage] signing failed", error?.message);
-    return result;
-  }
-  for (const item of data) {
-    if (item.path && item.signedUrl) result.set(item.path, item.signedUrl);
+  // Only sign paths that actually exist to avoid broken image links.
+  const rows = await dbQuery(
+    `SELECT path FROM media_objects WHERE bucket = ? AND path IN (${unique.map(() => "?").join(", ")})`,
+    [bucket, ...unique],
+  );
+  const existing = new Set(rows.map((r) => String(r.path)));
+  for (const path of unique) {
+    if (existing.has(path)) result.set(path, signMediaUrl(bucket, path, expiresInSeconds));
   }
   return result;
 }
@@ -71,4 +87,11 @@ export async function signedUrl(
   if (!path) return null;
   const map = await signedUrlMap([path], bucket, expiresInSeconds);
   return map.get(path) ?? null;
+}
+
+export async function getMediaObject(bucket: string, path: string) {
+  return dbQueryOne(
+    "SELECT bucket, path, content_type, byte_size, bytes FROM media_objects WHERE bucket = ? AND path = ?",
+    [bucket, path],
+  );
 }

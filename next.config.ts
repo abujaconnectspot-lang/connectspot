@@ -1,24 +1,10 @@
 import type { NextConfig } from "next";
 
-const supabaseHost = (() => {
-  try {
-    return process.env.NEXT_PUBLIC_SUPABASE_URL
-      ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname
-      : "*.supabase.co";
-  } catch {
-    return "*.supabase.co";
-  }
-})();
-
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
-  serverExternalPackages: ["sharp", "web-push"],
+  serverExternalPackages: ["sharp", "web-push", "@libsql/client"],
   images: {
-    remotePatterns: [
-      { protocol: "https", hostname: supabaseHost },
-      { protocol: "https", hostname: "*.supabase.co" },
-    ],
     formats: ["image/avif", "image/webp"],
     qualities: [60, 75, 90],
   },

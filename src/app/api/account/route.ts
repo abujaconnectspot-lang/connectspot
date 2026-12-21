@@ -39,7 +39,7 @@ export async function GET() {
       preferences: preferences.data ?? null,
       photos: photos.data ?? [],
       subscriptions: subscriptions.data ?? [],
-      payments: (payments.data ?? []).map((row) => ({ ...row, raw: undefined })),
+      payments: (payments.data ?? []).map((row: any) => ({ ...row, raw: undefined })),
       matches: matches.data ?? [],
       messages_sent: messages.data ?? [],
       notifications: notifications.data ?? [],

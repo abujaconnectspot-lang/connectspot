@@ -1,7 +1,7 @@
-import { getApiSession, jsonOk, handleApiError, readJson, ApiError } from "@/lib/api";
+﻿import { getApiSession, jsonOk, handleApiError, readJson, ApiError } from "@/lib/api";
 import { phoneVerifySchema } from "@/lib/validation";
 import { normalizePhone } from "@/lib/utils";
-import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { verifyPhoneOtp } from "@/lib/auth/account";
 
 export const dynamic = "force-dynamic";
 
@@ -11,25 +11,19 @@ export async function POST(request: Request) {
     const { phone, token } = phoneVerifySchema.parse(await readJson(request));
     const normalized = normalizePhone(phone);
 
-    const { data, error } = await session.supabase.auth.verifyOtp({
-      phone: normalized,
-      token,
-      type: "phone_change",
-    });
-    if (error || !data.user) {
-      throw new ApiError(error?.message || "That code is invalid or has expired.", 422);
-    }
-
-    const admin = createSupabaseAdminClient();
-    const { error: updateError } = await admin
-      .from("profiles")
-      .update({ phone: normalized, verified_phone: true })
-      .eq("id", session.user.id);
-    if (updateError) {
-      if (updateError.code === "23505") {
+    let verified = false;
+    try {
+      verified = await verifyPhoneOtp(session.user.id, normalized, token);
+    } catch (error) {
+      const code = (error as { code?: string }).code;
+      if (code === "23505") {
         throw new ApiError("That phone number is already linked to another account.", 409);
       }
-      throw new ApiError("Phone verified, but we could not save it to your profile.", 500, updateError.message);
+      throw error;
+    }
+
+    if (!verified) {
+      throw new ApiError("That code is invalid or has expired.", 422);
     }
 
     return jsonOk({ verified: true, phone: normalized });

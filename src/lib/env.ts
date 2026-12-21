@@ -1,12 +1,13 @@
 /**
  * Client-safe environment access.
  * Values must be referenced statically so Next can inline NEXT_PUBLIC_* vars.
+ *
+ * Database credentials are deliberately not exposed here. The browser talks
+ * only to application route handlers, which use the server-only libSQL client.
  */
 
 export const publicEnv = {
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://abujaconnectspot.com").replace(/\/$/, ""),
-  supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL ?? "",
-  supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "",
   turnstileSiteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "",
   vapidPublicKey: process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? "",
   plausibleDomain: process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN ?? "",
@@ -17,9 +18,14 @@ export const publicEnv = {
   siteName: process.env.NEXT_PUBLIC_SITE_NAME ?? "Abuja Connect Spot",
 } as const;
 
-export function isSupabaseConfigured() {
-  return Boolean(publicEnv.supabaseUrl && publicEnv.supabaseAnonKey);
+/** The public site is usable without credentials; member/admin routes are not. */
+export function isBackendConfigured() {
+  return typeof process.env.TURSO_DATABASE_URL === "string" && process.env.TURSO_DATABASE_URL.trim().length > 0;
 }
 
-export const SUPABASE_SETUP_MESSAGE =
-  "This part of Abuja Connect Spot needs Supabase credentials. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to .env.local, then restart the app.";
+export const BACKEND_SETUP_MESSAGE =
+  "This part of Abuja Connect Spot needs a managed database connection. Add TURSO_DATABASE_URL, TURSO_AUTH_TOKEN and AUTH_SECRET, then redeploy.";
+
+// Kept as aliases while callers are migrated in small, reviewable steps.
+export const isSupabaseConfigured = isBackendConfigured;
+export const SUPABASE_SETUP_MESSAGE = BACKEND_SETUP_MESSAGE;

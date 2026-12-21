@@ -1,92 +1,55 @@
-import { NextResponse, type NextRequest } from "next/server";
-import { createServerClient } from "@supabase/ssr";
-import { isSupabaseConfigured, publicEnv } from "@/lib/env";
+import { NextRequest, NextResponse } from "next/server";
+
+const isDev = process.env.NODE_ENV !== "production";
 
 function buildCsp(nonce: string) {
-  const isDev = process.env.NODE_ENV !== "production";
-
   const scriptSrc = [
     "'self'",
     `'nonce-${nonce}'`,
     "'strict-dynamic'",
     "https://challenges.cloudflare.com",
     "https://va.vercel-scripts.com",
-    isDev ? "'unsafe-eval'" : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
+    ...(isDev ? ["'unsafe-eval'"] : []),
+  ];
 
   const connectSrc = [
     "'self'",
-    "https://*.supabase.co",
-    "wss://*.supabase.co",
     "https://*.daily.co",
     "wss://*.daily.co",
     "https://challenges.cloudflare.com",
     "https://vitals.vercel-insights.com",
     "https://va.vercel-scripts.com",
     "https://*.sentry.io",
-    isDev ? "http://localhost:*" : "",
-    isDev ? "ws://localhost:*" : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
+    ...(isDev ? ["http://localhost:*", "ws://localhost:*"] : []),
+  ];
 
   return [
     "default-src 'self'",
-    `script-src ${scriptSrc}`,
+    `script-src ${scriptSrc.join(" ")}`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob: https://*.supabase.co https://*.daily.co",
+    "img-src 'self' data: blob: https://*.daily.co",
     "font-src 'self' data:",
-    `connect-src ${connectSrc}`,
+    `connect-src ${connectSrc.join(" ")}`,
     "media-src 'self' blob: https://*.daily.co",
     "frame-src https://challenges.cloudflare.com https://*.daily.co",
     "worker-src 'self' blob:",
-    "manifest-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self' https://checkout.paystack.com",
     "frame-ancestors 'none'",
-    isDev ? "" : "upgrade-insecure-requests",
-  ]
-    .filter(Boolean)
-    .join("; ");
+    "manifest-src 'self'",
+    ...(isDev ? [] : ["upgrade-insecure-requests"]),
+  ].join("; ");
 }
 
-export async function proxy(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const nonce = crypto.randomUUID().replace(/-/g, "");
   const csp = buildCsp(nonce);
-
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-nonce", nonce);
   requestHeaders.set("Content-Security-Policy", csp);
 
-  let response = NextResponse.next({ request: { headers: requestHeaders } });
-
-  if (isSupabaseConfigured()) {
-    const supabase = createServerClient(publicEnv.supabaseUrl, publicEnv.supabaseAnonKey, {
-      cookies: {
-        getAll() {
-          return request.cookies.getAll();
-        },
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
-          response = NextResponse.next({ request: { headers: requestHeaders } });
-          cookiesToSet.forEach(({ name, value, options }) => {
-            response.cookies.set(name, value, {
-              ...options,
-              sameSite: options?.sameSite ?? "lax",
-              secure: process.env.NODE_ENV === "production" ? true : options?.secure,
-            });
-          });
-        },
-      },
-    });
-
-    // Refreshes the session and keeps the auth cookies in sync.
-    await supabase.auth.getUser();
-  }
-
+  const response = NextResponse.next({ request: { headers: requestHeaders } });
   response.headers.set("Content-Security-Policy", csp);
   response.headers.set("x-nonce", nonce);
   return response;

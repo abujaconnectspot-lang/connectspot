@@ -129,7 +129,7 @@ export async function PATCH(request: Request) {
       .from("photos")
       .select("id")
       .eq("user_id", session.user.id);
-    const owned = new Set((photos ?? []).map((photo) => photo.id as string));
+    const owned = new Set((photos ?? []).map((photo: any) => photo.id as string));
 
     const order = body.order.filter((value): value is string => typeof value === "string" && owned.has(value));
     if (order.length === 0) throw new ApiError("No photos to reorder.", 422);

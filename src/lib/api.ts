@@ -63,7 +63,7 @@ export interface ApiSession {
  */
 export async function getApiSession(): Promise<ApiSession> {
   const supabase = await createSupabaseServerClient();
-  if (!supabase) throw new ApiError("Supabase is not configured on this deployment.", 503);
+  if (!supabase) throw new ApiError("The database is not configured on this deployment.", 503);
 
   const {
     data: { user },

@@ -5,8 +5,6 @@ import { useState } from "react";
 import { ArrowLeft, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/form";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";
-import { isSupabaseConfigured } from "@/lib/env";
 
 export function ForgotPasswordForm() {
   const [pending, setPending] = useState(false);
@@ -16,20 +14,16 @@ export function ForgotPasswordForm() {
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
-    if (!isSupabaseConfigured()) {
-      setError("Password reset is not configured on this deployment yet.");
-      return;
-    }
-    const client = createSupabaseBrowserClient();
-    if (!client) return;
     const formData = new FormData(event.currentTarget);
     const email = String(formData.get("email") ?? "").trim();
     setPending(true);
     try {
-      const { error: resetError } = await client.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent("/reset-password")}`,
+      const response = await fetch("/api/auth/forgot-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
       });
-      if (resetError) throw new Error(resetError.message);
+      if (!response.ok) throw new Error("Could not send the reset email.");
       setSent(true);
     } catch (submitError) {
       setError(submitError instanceof Error ? submitError.message : "Could not send the reset email.");
@@ -51,7 +45,7 @@ export function ForgotPasswordForm() {
         <Button variant="surface" onClick={() => setSent(false)}>
           Use a different email
         </Button>
-        <Link href="/login" className="block text-center text-xs font-semibold text-primary-soft hover:text-white">
+        <Link href="/login" className="block text-center text-xs font-semibold text-primary-soft hover:text-foreground">
           Back to sign in
         </Link>
       </div>
@@ -76,7 +70,7 @@ export function ForgotPasswordForm() {
       </Button>
       <Link
         href="/login"
-        className="mx-auto flex items-center justify-center gap-1.5 text-xs font-semibold text-muted hover:text-white"
+        className="mx-auto flex items-center justify-center gap-1.5 text-xs font-semibold text-muted hover:text-foreground"
       >
         <ArrowLeft className="size-3.5" /> Back to sign in
       </Link>

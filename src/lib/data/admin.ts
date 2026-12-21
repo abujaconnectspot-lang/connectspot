@@ -32,7 +32,7 @@ async function profilesById(ids: string[]) {
   if (ids.length === 0) return new Map<string, PublicProfile>();
   const admin = createSupabaseAdminClient();
   const { data } = await admin.from("public_profiles").select("*").in("id", ids);
-  return new Map(((data ?? []) as PublicProfile[]).map((profile) => [profile.id, profile]));
+  return new Map(((data ?? []) as PublicProfile[]).map((profile: any) => [profile.id, profile]));
 }
 
 export async function getAdminMetrics(): Promise<AdminMetrics> {
@@ -82,12 +82,12 @@ export async function getAdminMetrics(): Promise<AdminMetrics> {
   ]);
 
   const { data: plans } = await admin.from("plans").select("id, amount_kobo");
-  const planAmounts = new Map((plans ?? []).map((plan) => [plan.id as string, Number(plan.amount_kobo)]));
+  const planAmounts = new Map((plans ?? []).map((plan: any) => [plan.id as string, Number(plan.amount_kobo)]));
   const mrr = (activeSubs.data ?? []).reduce(
-    (total, row) => total + (planAmounts.get(row.plan_id as string) ?? 0),
+    (total: any, row: any) => total + (planAmounts.get(row.plan_id as string) ?? 0),
     0,
   );
-  const revenue30d = (revenue.data ?? []).reduce((total, row) => total + Number(row.amount_kobo), 0);
+  const revenue30d = (revenue.data ?? []).reduce((total: any, row: any) => total + Number(row.amount_kobo), 0);
 
   return {
     members: members.count ?? 0,
@@ -112,10 +112,10 @@ export async function getAdminReports(status: "open" | "reviewing" | "resolved" 
   if (error || !data) return [] as Report[];
 
   const rows = data as Report[];
-  const ids = Array.from(new Set(rows.flatMap((row) => [row.reporter_id, row.target_user_id])));
+  const ids = Array.from(new Set(rows.flatMap((row: any) => [row.reporter_id, row.target_user_id])));
   const profiles = await profilesById(ids);
 
-  return rows.map((row) => ({
+  return rows.map((row: any) => ({
     ...row,
     reporter: profiles.get(row.reporter_id) ?? null,
     target: profiles.get(row.target_user_id) ?? null,
@@ -134,10 +134,10 @@ export async function getPendingVerifications(): Promise<
     .limit(100);
   const rows = (data ?? []) as VerificationRequest[];
   const [profiles, urls] = await Promise.all([
-    profilesById(Array.from(new Set(rows.map((row) => row.user_id)))),
-    signPaths(rows.map((row) => row.media_path), STORAGE_BUCKETS.verification),
+    profilesById(Array.from(new Set(rows.map((row: any) => row.user_id)))),
+    signPaths(rows.map((row: any) => row.media_path), STORAGE_BUCKETS.verification),
   ]);
-  return rows.map((row) => ({
+  return rows.map((row: any) => ({
     ...row,
     profile: profiles.get(row.user_id) ?? null,
     media_url: urls.get(row.media_path) ?? null,
@@ -154,10 +154,10 @@ export async function getPendingPhotos(): Promise<Array<Photo & { profile: Publi
     .limit(120);
   const rows = (data ?? []) as Photo[];
   const [profiles, urls] = await Promise.all([
-    profilesById(Array.from(new Set(rows.map((row) => row.user_id)))),
-    signPaths(rows.map((row) => row.path), STORAGE_BUCKETS.profilePhotos),
+    profilesById(Array.from(new Set(rows.map((row: any) => row.user_id)))),
+    signPaths(rows.map((row: any) => row.path), STORAGE_BUCKETS.profilePhotos),
   ]);
-  return rows.map((row) => ({
+  return rows.map((row: any) => ({
     ...row,
     url: urls.get(row.path) ?? null,
     profile: profiles.get(row.user_id) ?? null,
@@ -177,22 +177,22 @@ export async function getAdminUsers(query = "", status = "all"): Promise<AdminUs
   const rows = (data ?? []) as Array<Profile & { created_at: string }>;
 
   const { data: users } = await admin.auth.admin.listUsers({ page: 1, perPage: 200 });
-  const emailById = new Map((users?.users ?? []).map((user) => [user.id, user.email ?? null]));
+  const emailById = new Map((users?.users ?? []).map((user: any) => [user.id, user.email ?? null]));
   const signInById = new Map(
-    (users?.users ?? []).map((user) => [user.id, user.last_sign_in_at ?? null]),
+    (users?.users ?? []).map((user: any) => [user.id, user.last_sign_in_at ?? null]),
   );
 
   const { data: subscriptions } = await admin
     .from("subscriptions")
     .select("user_id, status")
-    .in("user_id", rows.map((row) => row.id));
+    .in("user_id", rows.map((row: any) => row.id));
   const subscriptionById = new Map(
-    (subscriptions ?? []).map((row) => [row.user_id as string, row.status as AdminUserSummary["subscription_status"]]),
+    (subscriptions ?? []).map((row: any) => [row.user_id as string, row.status as AdminUserSummary["subscription_status"]]),
   );
 
-  return rows.map((row) => ({
+  return rows.map((row: any) => ({
     id: row.id,
-    email: emailById.get(row.id) ?? null,
+    email: (emailById.get(row.id) as string | null | undefined) ?? null,
     display_name: row.display_name,
     area: row.area,
     status: row.status,
@@ -200,8 +200,8 @@ export async function getAdminUsers(query = "", status = "all"): Promise<AdminUs
     verified_selfie: row.verified_selfie,
     onboarded_at: row.onboarded_at,
     created_at: row.created_at,
-    last_sign_in_at: signInById.get(row.id) ?? null,
-    subscription_status: subscriptionById.get(row.id) ?? null,
+    last_sign_in_at: (signInById.get(row.id) as string | null | undefined) ?? null,
+    subscription_status: (subscriptionById.get(row.id) as AdminUserSummary["subscription_status"] | undefined) ?? null,
   }));
 }
 
@@ -225,9 +225,9 @@ export async function getAuditLog(): Promise<AuditRow[]> {
     .limit(100);
   const rows = (data ?? []) as AuditRow[];
   const profiles = await profilesById(
-    Array.from(new Set(rows.map((row) => row.actor_id).filter((id): id is string => Boolean(id)))),
+    Array.from(new Set(rows.map((row: any) => row.actor_id).filter((id): id is string => Boolean(id)))),
   );
-  return rows.map((row) => ({
+  return rows.map((row: any) => ({
     ...row,
     actor_name: row.actor_id ? profiles.get(row.actor_id)?.display_name ?? null : "System",
   }));

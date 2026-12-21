@@ -1,14 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Info, Send, Video } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
-import { Badge, VerifiedBadge } from "@/components/ui/badge";
+import { Badge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { inputClasses } from "@/components/ui/form";
 import { useToast } from "@/components/ui/toast";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { cn, formatDateTime, timeAgo } from "@/lib/utils";
 import { BlockButton, UnmatchButton } from "@/components/app/actions";
 import { ReportButton } from "@/components/app/report-button";
@@ -36,40 +35,57 @@ export function ChatPanel({
   const [inviting, setInviting] = useState(false);
   const [sessions, setSessions] = useState<VideoSession[]>(videoSessions);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const lastCountRef = useRef(initialMessages.length);
 
   const latestSession = useMemo(
     () => sessions.find((session) => !["ended", "canceled", "declined"].includes(session.status)) ?? null,
     [sessions],
   );
 
-  useEffect(() => {
-    const supabase = createSupabaseBrowserClient();
-    if (!supabase) return;
-    const channel = supabase
-      .channel(`messages:${matchId}`)
-      .on(
-        "postgres_changes",
-        { event: "INSERT", schema: "public", table: "messages", filter: `match_id=eq.${matchId}` },
-        (payload) => {
-          const incoming = payload.new as ChatMessage;
-          setMessages((current) =>
-            current.some((message) => message.id === incoming.id) ? current : [...current, incoming],
-          );
-          if (incoming.sender_id !== currentUserId) {
-            void fetch(`/api/matches/${matchId}/read`, { method: "POST" });
-          }
-        },
-      )
-      .subscribe();
-
-    return () => {
-      void supabase.removeChannel(channel);
-    };
-  }, [matchId, currentUserId]);
-
-  useEffect(() => {
-    void fetch(`/api/matches/${matchId}/read`, { method: "POST" });
+  const markRead = useCallback(() => {
+    void fetch(`/api/matches/${matchId}/read`, { method: "POST" }).catch(() => undefined);
   }, [matchId]);
+
+  const refreshMessages = useCallback(async () => {
+    try {
+      const response = await fetch(`/api/matches/${matchId}/messages`, { cache: "no-store" });
+      if (!response.ok) return;
+      const result = (await response.json()) as { ok?: boolean; data?: { messages?: ChatMessage[] } };
+      const next = result.data?.messages;
+      if (!Array.isArray(next)) return;
+      setMessages((current) => {
+        if (next.length === current.length && next[next.length - 1]?.id === current[current.length - 1]?.id) {
+          return current;
+        }
+        return next;
+      });
+      const last = next[next.length - 1];
+      if (next.length > lastCountRef.current && last && last.sender_id !== currentUserId) {
+        markRead();
+      }
+      lastCountRef.current = next.length;
+    } catch {
+      // Polling is best-effort; the next interval retries.
+    }
+  }, [matchId, currentUserId, markRead]);
+
+  useEffect(() => {
+    markRead();
+  }, [markRead]);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      if (document.visibilityState === "visible") void refreshMessages();
+    }, 4000);
+    const onFocus = () => void refreshMessages();
+    window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onFocus);
+    return () => {
+      window.clearInterval(id);
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onFocus);
+    };
+  }, [refreshMessages]);
 
   useEffect(() => {
     const node = scrollRef.current;
@@ -96,6 +112,7 @@ export function ChatPanel({
           ? current
           : [...current, result.data.message],
       );
+      lastCountRef.current += 1;
       setBody("");
     } catch (error) {
       toast({
@@ -158,7 +175,7 @@ export function ChatPanel({
           </Link>
           <p className="truncate text-xs text-muted-2">
             {otherUser.area ?? "Abuja"}
-            {otherUser.last_active_at ? ` · active ${timeAgo(otherUser.last_active_at)}` : ""}
+            {otherUser.last_active_at ? ` ? active ${timeAgo(otherUser.last_active_at)}` : ""}
           </p>
         </div>
         {videoEnabled ? (
@@ -179,7 +196,7 @@ export function ChatPanel({
           <span className="flex items-center gap-1.5">
             <Info className="size-3.5" aria-hidden="true" />
             Video date {latestSession.status}
-            {latestSession.scheduled_for ? ` · ${formatDateTime(latestSession.scheduled_for)}` : ""}
+            {latestSession.scheduled_for ? ` ? ${formatDateTime(latestSession.scheduled_for)}` : ""}
           </span>
           <ButtonLink href="/app/video" size="sm" variant="ghost" className="h-7 px-2 text-[11px]">
             Open
@@ -237,7 +254,7 @@ export function ChatPanel({
             }}
             rows={1}
             maxLength={2000}
-            placeholder="Write a message…"
+            placeholder="Write a message..."
             className={cn(inputClasses, "max-h-32 min-h-11 resize-none py-2.5")}
           />
           <Button type="submit" size="icon" loading={sending} aria-label="Send message">
@@ -250,7 +267,7 @@ export function ChatPanel({
             <BlockButton userId={otherUser.id} name={otherUser.display_name ?? "them"} variant="ghost" />
             <ReportButton targetUserId={otherUser.id} className="text-xs font-medium text-muted-2 hover:text-danger" />
           </div>
-          <span className="text-[10px] text-muted-2">Enter to send · Shift+Enter for a new line</span>
+          <span className="text-[10px] text-muted-2">Enter to send ? Shift+Enter for a new line</span>
         </div>
       </form>
     </div>

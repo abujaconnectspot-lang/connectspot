@@ -1,24 +1,16 @@
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { isSupabaseAdminConfigured, serverEnv } from "@/lib/server/env";
-
-let adminClient: SupabaseClient | null = null;
+import "server-only";
+import { isDatabaseConfigured } from "@/lib/server/env";
+import { createCompatClient } from "@/lib/db/supabase-compat";
 
 /**
- * Service-role client. SERVER ONLY — it bypasses Row Level Security.
- * Use it for webhooks, moderation, signed URLs and admin operations that have
- * already been authorised by an explicit role check.
+ * Server-only privileged client backed by managed Turso/libSQL.
+ * Authorization is enforced in application code before calling this.
  */
-export function createSupabaseAdminClient(): SupabaseClient {
-  if (!isSupabaseAdminConfigured()) {
+export function createSupabaseAdminClient() {
+  if (!isDatabaseConfigured()) {
     throw new Error(
-      "Supabase service role is not configured. Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.",
+      "The managed database is not configured. Set TURSO_DATABASE_URL and TURSO_AUTH_TOKEN.",
     );
   }
-  if (!adminClient) {
-    adminClient = createClient(serverEnv.supabaseUrl, serverEnv.supabaseServiceRoleKey, {
-      auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
-      global: { headers: { "X-Client-Info": "abuja-connect-spot-server" } },
-    });
-  }
-  return adminClient;
+  return createCompatClient();
 }

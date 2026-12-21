@@ -79,7 +79,7 @@ export default async function AdminReportsPage({
                     <h2 className="text-sm font-bold text-white">
                       {REPORT_REASONS.find((reason) => reason.value === report.reason)?.label ?? report.reason}
                     </h2>
-                    <Badge variant={STATUS_VARIANT[report.status]}>{report.status}</Badge>
+                    <Badge variant={STATUS_VARIANT[report.status as keyof typeof STATUS_VARIANT] ?? "neutral"}>{report.status}</Badge>
                     <Badge variant="outline">{report.target_type}</Badge>
                   </div>
                   <p className="mt-1 text-xs text-muted-2">

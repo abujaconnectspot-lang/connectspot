@@ -7,9 +7,9 @@ function value(name: string, fallback = "") {
 }
 
 export const serverEnv = {
-  supabaseUrl: value("NEXT_PUBLIC_SUPABASE_URL"),
-  supabaseAnonKey: value("NEXT_PUBLIC_SUPABASE_ANON_KEY"),
-  supabaseServiceRoleKey: value("SUPABASE_SERVICE_ROLE_KEY"),
+  tursoDatabaseUrl: value("TURSO_DATABASE_URL"),
+  tursoAuthToken: value("TURSO_AUTH_TOKEN"),
+  authSecret: value("AUTH_SECRET"),
   siteUrl: value("NEXT_PUBLIC_SITE_URL", "https://abujaconnectspot.com").replace(/\/$/, ""),
   paystackPublicKey: value("PAYSTACK_PUBLIC_KEY"),
   paystackSecretKey: value("PAYSTACK_SECRET_KEY"),
@@ -39,13 +39,25 @@ export const serverEnv = {
   tiktokUrl: value("NEXT_PUBLIC_TIKTOK_URL", "https://www.tiktok.com/@abuja.connect.spot"),
   smsProvider: value("SMS_PROVIDER", "none"),
   smsApiKey: value("SMS_API_KEY"),
+  smsApiUrl: value("SMS_API_URL"),
   smsSenderId: value("SMS_SENDER_ID", "AbujaConnect"),
   paystackWebhookSecret: value("PAYSTACK_WEBHOOK_SECRET"),
 } as const;
 
-export function isSupabaseAdminConfigured() {
-  return Boolean(serverEnv.supabaseUrl && serverEnv.supabaseServiceRoleKey);
+export function isDatabaseConfigured() {
+  return Boolean(serverEnv.tursoDatabaseUrl && serverEnv.tursoAuthToken);
 }
+
+export function getAuthSecret() {
+  if (serverEnv.authSecret) return serverEnv.authSecret;
+  if (process.env.NODE_ENV !== "production") {
+    return "abuja-connect-spot-development-secret-change-me";
+  }
+  throw new Error("AUTH_SECRET is required in production.");
+}
+
+// Alias retained for callers that still use the old helper name.
+export const isSupabaseAdminConfigured = isDatabaseConfigured;
 
 export function isPaystackConfigured() {
   return Boolean(serverEnv.paystackSecretKey);

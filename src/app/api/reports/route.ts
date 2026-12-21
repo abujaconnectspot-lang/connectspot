@@ -56,7 +56,7 @@ export async function POST(request: Request) {
       .eq("role", "admin")
       .eq("status", "active");
     await Promise.all(
-      (admins ?? []).map((row) =>
+      (admins ?? []).map((row: any) =>
         notifyUser({
           userId: row.id as string,
           type: "report",

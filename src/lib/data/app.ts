@@ -52,7 +52,7 @@ async function photosByUser(userIds: string[]) {
   if (error || !data) return new Map<string, string[]>();
 
   const rows = data as RawPhoto[];
-  const urls = await safeSignedUrls(rows.map((row) => row.path));
+  const urls = await safeSignedUrls(rows.map((row: any) => row.path));
   const grouped = new Map<string, string[]>();
   for (const row of rows) {
     const url = urls.get(row.path);
@@ -74,8 +74,8 @@ export const getMyPhotos = cache(async (userId: string) => {
     .order("position", { ascending: true });
   if (error || !data) return [];
 
-  const urls = await safeSignedUrls(data.map((row) => row.path as string));
-  return data.map((row) => ({
+  const urls = await safeSignedUrls(data.map((row: any) => row.path as string));
+  return data.map((row: any) => ({
     ...row,
     url: urls.get(row.path as string) ?? null,
   }));
@@ -158,9 +158,9 @@ export async function getDiscoverCandidates(
   if (!data || data.length === 0) return [];
 
   const rows = data as Array<Record<string, unknown>>;
-  const photos = await photosByUser(rows.map((row) => row.id as string));
+  const photos = await photosByUser(rows.map((row: any) => row.id as string));
 
-  return rows.map((row) => toCandidate(row, photos.get(row.id as string) ?? []));
+  return rows.map((row: any) => toCandidate(row, photos.get(row.id as string) ?? []));
 }
 
 export async function getPublicProfile(userId: string): Promise<PublicProfile | null> {
@@ -200,8 +200,8 @@ export async function getMatches(): Promise<MatchSummary[]> {
 
   if (error || !matches || matches.length === 0) return [];
 
-  const matchIds = matches.map((match) => match.id as string);
-  const otherIds = matches.map((match) =>
+  const matchIds = matches.map((match: any) => match.id as string);
+  const otherIds = matches.map((match: any) =>
     match.user_a === user.id ? (match.user_b as string) : (match.user_a as string),
   );
 
@@ -237,7 +237,7 @@ export async function getMatches(): Promise<MatchSummary[]> {
   }
 
   return matches
-    .map((match) => {
+    .map((match: any) => {
       const otherId = match.user_a === user.id ? (match.user_b as string) : (match.user_a as string);
       const profile = profileMap.get(otherId);
       if (!profile) return null;
@@ -254,7 +254,7 @@ export async function getMatches(): Promise<MatchSummary[]> {
         unread_count: unreadByMatch.get(match.id as string) ?? 0,
       } satisfies MatchSummary;
     })
-    .filter((item): item is MatchSummary => item !== null);
+    .filter((item: any): item is MatchSummary => item !== null);
 }
 
 export interface MatchDetail {
@@ -332,16 +332,16 @@ export async function getLikesReceived(): Promise<DiscoverCandidate[]> {
     .limit(100);
 
   if (!likes || likes.length === 0) return [];
-  const ids = likes.map((like) => like.liker_id as string);
+  const ids = likes.map((like: any) => like.liker_id as string);
 
   const [{ data: profiles }, photos] = await Promise.all([
     supabase.from("public_profiles").select("*").in("id", ids),
     photosByUser(ids),
   ]);
 
-  const order = new Map(ids.map((id, index) => [id, index]));
+  const order = new Map(ids.map((id: any, index: any) => [id, index]));
   return (profiles ?? [])
-    .map((profile) => {
+    .map((profile: any) => {
       const id = (profile as PublicProfile).id;
       const urls = photos.get(id) ?? [];
       return {
@@ -350,7 +350,7 @@ export async function getLikesReceived(): Promise<DiscoverCandidate[]> {
         photo_urls: urls,
       } as DiscoverCandidate;
     })
-    .sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
+    .sort((a: any, b: any) => Number(order.get(a.id) ?? 0) - Number(order.get(b.id) ?? 0));
 }
 
 export async function getLikesSent(): Promise<DiscoverCandidate[]> {
@@ -369,14 +369,14 @@ export async function getLikesSent(): Promise<DiscoverCandidate[]> {
     .limit(100);
 
   if (!likes || likes.length === 0) return [];
-  const ids = likes.map((like) => like.likee_id as string);
+  const ids = likes.map((like: any) => like.likee_id as string);
 
   const [{ data: profiles }, photos] = await Promise.all([
     supabase.from("public_profiles").select("*").in("id", ids),
     photosByUser(ids),
   ]);
 
-  return (profiles ?? []).map((profile) => {
+  return (profiles ?? []).map((profile: any) => {
     const id = (profile as PublicProfile).id;
     const urls = photos.get(id) ?? [];
     return {
@@ -429,7 +429,7 @@ export async function getNavBadges(): Promise<{ notifications: number; messages:
     const { count } = await supabase
       .from("messages")
       .select("id", { count: "exact", head: true })
-      .in("match_id", matches.map((match) => match.id as string))
+      .in("match_id", matches.map((match: any) => match.id as string))
       .neq("sender_id", user.id)
       .is("read_at", null);
     messages = count ?? 0;
@@ -458,8 +458,8 @@ export async function getVerificationState(): Promise<{
 
   const history = (data as VerificationRequest[]) ?? [];
   return {
-    selfie: history.find((item) => item.type === "selfie") ?? null,
-    id: history.find((item) => item.type === "id") ?? null,
+    selfie: history.find((item: any) => item.type === "selfie") ?? null,
+    id: history.find((item: any) => item.type === "id") ?? null,
     history,
   };
 }
@@ -472,7 +472,7 @@ export async function getBlockedIds(): Promise<string[]> {
   } = await supabase.auth.getUser();
   if (!user) return [];
   const { data } = await supabase.from("blocks").select("blocked_id").eq("blocker_id", user.id);
-  return (data ?? []).map((row) => row.blocked_id as string);
+  return (data ?? []).map((row: any) => row.blocked_id as string);
 }
 
 export async function getBlockedProfiles(): Promise<PublicProfile[]> {
@@ -526,7 +526,7 @@ export async function getVideoSessions(): Promise<Array<VideoSession & { other_u
     .limit(30);
   if (!sessions || sessions.length === 0) return [];
 
-  const matchIds = Array.from(new Set(sessions.map((session) => session.match_id as string)));
+  const matchIds = Array.from(new Set(sessions.map((session: any) => session.match_id as string)));
   const { data: matches } = await supabase
     .from("matches")
     .select("*")
@@ -552,7 +552,7 @@ export async function getVideoSessions(): Promise<Array<VideoSession & { other_u
     profileMap.set(profile.id, { ...profile, primary_photo_url: urls[0] ?? null, photo_urls: urls });
   }
 
-  return (sessions as VideoSession[]).map((session) => ({
+  return (sessions as VideoSession[]).map((session: any) => ({
     ...session,
     other_user: profileMap.get(otherByMatch.get(session.match_id) ?? "") ?? null,
   }));

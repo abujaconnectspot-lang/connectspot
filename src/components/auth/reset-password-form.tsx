@@ -1,27 +1,25 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/form";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";
-import { isSupabaseConfigured } from "@/lib/env";
 
 export function ResetPasswordForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const token = searchParams.get("token") ?? "";
   const [pending, setPending] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(token ? null : "This reset link is missing or invalid.");
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
-    if (!isSupabaseConfigured()) {
-      setError("Password reset is not configured on this deployment yet.");
+    if (!token) {
+      setError("This reset link is missing or invalid.");
       return;
     }
-    const client = createSupabaseBrowserClient();
-    if (!client) return;
     const formData = new FormData(event.currentTarget);
     const password = String(formData.get("password") ?? "");
     const confirm = String(formData.get("confirm") ?? "");
@@ -31,8 +29,13 @@ export function ResetPasswordForm() {
     }
     setPending(true);
     try {
-      const { error: updateError } = await client.auth.updateUser({ password });
-      if (updateError) throw new Error(updateError.message);
+      const response = await fetch("/api/auth/reset-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token, password }),
+      });
+      const payload = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+      if (!response.ok || !payload?.ok) throw new Error(payload?.error || "Could not update your password.");
       router.replace("/login?reset=1");
       router.refresh();
     } catch (submitError) {
@@ -58,7 +61,7 @@ export function ResetPasswordForm() {
           {error}
         </p>
       ) : null}
-      <Button type="submit" loading={pending} className="w-full">
+      <Button type="submit" loading={pending} className="w-full" disabled={!token}>
         Update password
       </Button>
     </form>

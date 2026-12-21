@@ -337,7 +337,7 @@ export function PhoneVerificationCard({
               )}
             </div>
             <p className={cn("text-[11px] leading-relaxed text-muted-2")}>
-              SMS delivery requires an SMS provider connected to Supabase Auth. If no code arrives, contact
+              If no code arrives, confirm SMS delivery is configured for this deployment or contact
               support.
             </p>
           </>

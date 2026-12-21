@@ -358,7 +358,7 @@ export function ProfileEditor({
                   onChange={(event) => update("display_name", event.target.value)}
                 />
               </Field>
-              <Field label="Neighbourhood" htmlFor="profile-area">
+              <Field label="Location" htmlFor="profile-area">
                 <Select id="profile-area" value={form.area} onChange={(event) => update("area", event.target.value)}>
                   {ABUJA_AREAS.map((area) => (
                     <option key={area.name} value={area.name}>

@@ -55,6 +55,12 @@ export const ABUJA_AREAS = [
   { name: "Kubwa", lat: 9.158, lng: 7.324, featured: false, blurb: "Big community, big hearts." },
   { name: "Jikwoyi", lat: 9.016, lng: 7.558, featured: false, blurb: "A quieter edge of the capital." },
   { name: "Other (Abuja)", lat: 9.057, lng: 7.495, featured: false, blurb: "Somewhere else in the FCT." },
+  // International members (welcome).
+  { name: "United States", lat: 39.8283, lng: -98.5795, featured: false, blurb: "Joining from the United States." },
+  { name: "United Kingdom", lat: 55.3781, lng: -3.436, featured: false, blurb: "Joining from the United Kingdom." },
+  { name: "Canada", lat: 56.1304, lng: -106.3468, featured: false, blurb: "Joining from Canada." },
+  { name: "France", lat: 46.2276, lng: 2.2137, featured: false, blurb: "Joining from France." },
+  { name: "Other (International)", lat: 0, lng: 0, featured: false, blurb: "Somewhere else in the world." },
 ] as const;
 
 export const AREA_NAMES = ABUJA_AREAS.map((area) => area.name);

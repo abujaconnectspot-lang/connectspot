@@ -77,7 +77,7 @@ export function OnboardingWizard({
       if (lookingFor.length === 0) return "Choose who you would like to meet.";
     }
     if (index === 1) {
-      if (!area) return "Choose your Abuja neighbourhood.";
+      if (!area) return "Choose your location.";
       if (!intent) return "Choose what you are looking for.";
     }
     if (index === 2) {
@@ -248,10 +248,10 @@ export function OnboardingWizard({
 
         {step === 1 ? (
           <div className="space-y-5">
-            <StepHeading title="About you" body="Neighbourhood and intention help us rank better matches." />
+            <StepHeading title="About you" body="Your location and intention help us rank better matches." />
             <Field label="Abuja neighbourhood" htmlFor="area" hint="Only your neighbourhood is ever shown — never your exact location.">
               <Select id="area" value={area} onChange={(e) => setArea(e.target.value)}>
-                <option value="">Select your area</option>
+                <option value="">Select your location</option>
                 {ABUJA_AREAS.map((option) => (
                   <option key={option.name} value={option.name}>
                     {option.name}
@@ -301,7 +301,7 @@ export function OnboardingWizard({
           <div className="space-y-5">
             <StepHeading title="Your story" body="A real bio and shared interests lead to better conversations." />
             <Field label="Bio" htmlFor="bio" hint={`${bio.length}/600 · at least 40 characters`}>
-              <Textarea id="bio" rows={5} value={bio} maxLength={600} onChange={(e) => setBio(e.target.value)} placeholder="What should a match know about you? What do you enjoy doing around Abuja?" />
+              <Textarea id="bio" rows={5} value={bio} maxLength={600} onChange={(e) => setBio(e.target.value)} placeholder="What should a match know about you? What do you enjoy doing for fun?" />
             </Field>
             <div>
               <p className="text-[13px] font-semibold text-white/90">Interests <span className="font-normal text-muted-2">(pick 3–12)</span></p>
@@ -379,7 +379,7 @@ export function OnboardingWizard({
                 <Input id="age_max" type="number" min={18} max={99} value={ageMax} onChange={(e) => setAgeMax(Number(e.target.value))} />
               </Field>
             </div>
-            <Field label="Maximum distance" htmlFor="distance" hint={`${distanceKm} km from your neighbourhood`}>
+            <Field label="Maximum distance" htmlFor="distance" hint={`${distanceKm} km from your location`}>
               <input
                 id="distance"
                 type="range"
@@ -392,7 +392,7 @@ export function OnboardingWizard({
               />
             </Field>
             <div>
-              <p className="text-[13px] font-semibold text-white/90">Preferred areas <span className="font-normal text-muted-2">(leave blank for all Abuja)</span></p>
+              <p className="text-[13px] font-semibold text-white/90">Preferred areas <span className="font-normal text-muted-2">(leave blank for all areas)</span></p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {ABUJA_AREAS.map((option) => (
                   <Chip
@@ -427,7 +427,7 @@ export function OnboardingWizard({
             <StepHeading title="Review & finish" body="Check the details below, then accept the terms to publish your profile." />
             <dl className="grid gap-3 rounded-2xl border border-white/10 bg-white/[0.02] p-4 text-sm sm:grid-cols-2">
               <Summary label="Name" value={displayName} />
-              <Summary label="Neighbourhood" value={area} />
+              <Summary label="Location" value={area} />
               <Summary label="Looking for" value={INTENTS.find((item) => item.value === intent)?.short ?? intent} />
               <Summary label="Photos" value={`${photos.length} uploaded`} />
               <Summary label="Age range" value={`${ageMin}–${ageMax}`} />

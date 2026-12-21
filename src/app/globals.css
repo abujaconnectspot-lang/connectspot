@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #0b0b10;
-  --color-surface: #14141c;
-  --color-surface-2: #191922;
-  --color-surface-3: #20202c;
-  --color-primary: #ff5c9e;
-  --color-primary-soft: #ffc2dc;
-  --color-primary-dark: #c92a66;
-  --color-ink: #1a0710;
-  --color-foreground: #ffffff;
-  --color-muted: #b8b8c6;
-  --color-muted-2: #8f8fa1;
-  --color-success: #3ddc97;
-  --color-warning: #ffb020;
-  --color-danger: #ff5470;
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-strong: rgba(255, 255, 255, 0.16);
-  --color-pink-border: rgba(255, 92, 158, 0.28);
+  --color-background: #fff8fb;
+  --color-surface: #ffffff;
+  --color-surface-2: #fff1f6;
+  --color-surface-3: #ffeaf2;
+  --color-primary: #e84b8a;
+  --color-primary-soft: #c92a66;
+  --color-primary-dark: #b4235a;
+  --color-ink: #ffffff;
+  --color-foreground: #1f1220;
+  --color-muted: #6f5f6d;
+  --color-muted-2: #8a7a87;
+  --color-success: #179a67;
+  --color-warning: #c07a00;
+  --color-danger: #e0425f;
+  --color-border: rgba(31, 18, 32, 0.1);
+  --color-border-strong: rgba(31, 18, 32, 0.18);
+  --color-pink-border: rgba(232, 75, 138, 0.28);
 
   --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui,
     -apple-system, "Segoe UI", sans-serif;
@@ -104,10 +104,10 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
     --page-glow: radial-gradient(
       ellipse 80% 55% at 50% -10%,
-      rgba(255, 92, 158, 0.16),
+      rgba(232, 75, 138, 0.1),
       transparent 60%
     );
   }
@@ -400,4 +400,27 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+@layer utilities {
+  /* Light-theme compatibility: the codebase was originally dark-themed. */
+  .text-white { color: var(--color-foreground) !important; }
+  .text-white\/90 { color: color-mix(in srgb, var(--color-foreground) 90%, transparent) !important; }
+  .text-white\/80 { color: color-mix(in srgb, var(--color-foreground) 80%, transparent) !important; }
+  .text-white\/70 { color: color-mix(in srgb, var(--color-foreground) 70%, transparent) !important; }
+  .text-white\/60 { color: color-mix(in srgb, var(--color-foreground) 60%, transparent) !important; }
+  .hover\:text-white:hover { color: var(--color-foreground) !important; }
+  .bg-black\/20, .bg-black\/30, .bg-black\/40, .bg-black\/50, .bg-black\/60 {
+    background-color: rgba(31, 18, 32, 0.04) !important;
+  }
+  .bg-white\/5, .bg-white\/\[0\.02\], .bg-white\/\[0\.03\], .bg-white\/\[0\.04\], .bg-white\/\[0\.05\], .bg-white\/\[0\.06\] {
+    background-color: rgba(31, 18, 32, 0.03) !important;
+  }
+  .bg-white\/10, .bg-white\/\[0\.08\] { background-color: rgba(31, 18, 32, 0.06) !important; }
+  .border-white\/10, .border-white\/\[0\.08\], .border-white\/12, .border-white\/15 { border-color: rgba(31, 18, 32, 0.1) !important; }
+  .border-white\/20, .border-white\/25, .border-white\/30 { border-color: rgba(31, 18, 32, 0.18) !important; }
+  .from-\[\#0B0B10\] { --tw-gradient-from: #fff1f6 !important; }
+  .via-\[\#0B0B10\] { --tw-gradient-via: #fff8fb !important; }
+  .to-\[\#0B0B10\] { --tw-gradient-to: #ffffff !important; }
+  .bg-\[\#0B0B10\] { background-color: #fff8fb !important; }
 }

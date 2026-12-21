@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Where Love Meets in Abuja. A premium, verification-first dating platform. 18+.",
     start_url: "/",
     display: "standalone",
-    background_color: "#0B0B10",
-    theme_color: "#0B0B10",
+    background_color: "#FFF8FB",
+    theme_color: "#FFF8FB",
     orientation: "portrait",
     categories: ["social", "lifestyle"],
     icons: [

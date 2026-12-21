@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { requireSubscriber } from "@/lib/auth/session";
+import { requireVerified } from "@/lib/auth/session";
 import { getDiscoverCandidates, getMyPreferences } from "@/lib/data/app";
 import { DiscoverBoard, type DiscoverFilterState } from "@/components/app/discover";
 import type { DiscoverFilters } from "@/types";
@@ -24,7 +24,7 @@ export default async function DiscoverPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const state = await requireSubscriber("/app/discover");
+  const state = await requireVerified("/app/discover");
   if (!state.user) return null;
 
   const params = await searchParams;

@@ -38,6 +38,7 @@ export const getAccessState = cache(async (): Promise<AccessState> => {
       subscription: null,
       isSubscribed: false,
       isOnboarded: false,
+      isVerified: false,
       isAdmin: false,
       isModerator: false,
     };
@@ -64,6 +65,7 @@ export const getAccessState = cache(async (): Promise<AccessState> => {
     subscription,
     isSubscribed: isSubscriptionActive(subscription),
     isOnboarded: Boolean(profile?.onboarded_at) && profile?.status === "active",
+    isVerified: Boolean(profile?.verified_selfie),
     isAdmin: profile?.role === "admin",
     isModerator: profile?.role === "admin" || profile?.role === "moderator",
   };
@@ -103,6 +105,14 @@ export async function requireSubscriber(nextPath = "/app/discover"): Promise<Acc
   const state = await requireOnboarded();
   if (!state.isSubscribed) {
     redirect(`/app/billing?reason=subscription&next=${encodeURIComponent(nextPath)}`);
+  }
+  return state;
+}
+
+export async function requireVerified(nextPath = "/app/discover"): Promise<AccessState> {
+  const state = await requireSubscriber(nextPath);
+  if (!state.isVerified) {
+    redirect(`/app/verification?reason=required&next=${encodeURIComponent(nextPath)}`);
   }
   return state;
 }

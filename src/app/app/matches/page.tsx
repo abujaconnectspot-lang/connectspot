@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MessageCircle } from "lucide-react";
-import { requireSubscriber } from "@/lib/auth/session";
+import { requireVerified } from "@/lib/auth/session";
 import { getMatches } from "@/lib/data/app";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function MatchesPage() {
-  await requireSubscriber("/app/matches");
+  await requireVerified("/app/matches");
   const matches = await getMatches();
 
   return (

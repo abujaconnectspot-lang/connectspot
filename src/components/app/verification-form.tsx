@@ -277,7 +277,8 @@ export function PhoneVerificationCard({
           <Badge variant={verified ? "success" : "neutral"}>{verified ? "Verified" : "Not verified"}</Badge>
         </div>
         <p className="mt-1 text-xs leading-relaxed text-muted-2">
-          A verified Nigerian number helps us keep the community real and protect your account.
+          A verified phone number helps us confirm you are a real person and protect your account. Nigerian and
+          international numbers (US, UK, Canada, France) are supported.
         </p>
       </CardHeader>
       <CardBody className="space-y-3 p-5 pt-0">
@@ -287,13 +288,17 @@ export function PhoneVerificationCard({
           </p>
         ) : (
           <>
-            <Field label="Nigerian mobile number" htmlFor="phone-number">
+            <Field
+              label="Mobile number"
+              htmlFor="phone-number"
+              hint="Include country code. Examples: +234 803 123 4567, +1 415 555 2671, +44 7700 900123, +33 6 12 34 56 78."
+            >
               <Input
                 id="phone-number"
                 type="tel"
                 inputMode="tel"
                 value={value}
-                placeholder="0803 123 4567"
+                placeholder="+234 803 123 4567"
                 onChange={(event) => setValue(event.target.value)}
                 autoComplete="tel"
               />

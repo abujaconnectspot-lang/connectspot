@@ -1,4 +1,4 @@
-import { getApiSession, requireApiSubscriber, jsonOk, handleApiError, readJson, ApiError } from "@/lib/api";
+import { getApiSession, requireApiVerified, jsonOk, handleApiError, readJson, ApiError } from "@/lib/api";
 import { rateLimit } from "@/lib/rate-limit";
 import { LIKE_RATE_LIMIT } from "@/lib/constants";
 import { notifyUser } from "@/lib/notifications";
@@ -15,7 +15,7 @@ const schema = z.object({
 
 export async function POST(request: Request) {
   try {
-    const session = await requireApiSubscriber();
+    const session = await requireApiVerified();
     const { target_user_id, type } = schema.parse(await readJson(request));
 
     if (target_user_id === session.user.id) throw new ApiError("You cannot like your own profile.", 422);

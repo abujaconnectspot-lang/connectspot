@@ -5,7 +5,7 @@ export const STEPS = [
     number: "01",
     title: "Join securely",
     description:
-      "Create your account with an email and Nigerian phone number. We check that every member is 18 or older before anything else.",
+      "Create your account with an email and phone number. We welcome members in Abuja and from the US, UK, Canada, and France. We check that every member is 18 or older before anything else.",
     icon: "UserPlus",
   },
   {

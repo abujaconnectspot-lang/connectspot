@@ -23,7 +23,7 @@ export const FALLBACK_FAQS: Faq[] = [
     id: "faq-3",
     question: "How does verification work?",
     answer:
-      "You take a live selfie in the app using a random pose prompt. A member of our team compares it with your profile photos and approves or rejects it. You can also optionally verify a government ID for a higher trust badge, and verify your Nigerian phone number with a one-time code. Verification usually takes one to two working days.",
+      "You take a live selfie in the app using a random pose prompt. A member of our team compares it with your profile photos and approves or rejects it. You can also optionally verify a government ID for a higher trust badge, and verify your phone number with a one-time code (Nigeria, US, UK, Canada, and France supported). Verification usually takes one to two working days.",
     category: "Trust & safety",
     position: 3,
     published: true,

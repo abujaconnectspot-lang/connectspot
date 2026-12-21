@@ -1,4 +1,4 @@
-import { requireApiSubscriber, jsonOk, handleApiError, readJson, ApiError } from "@/lib/api";
+import { requireApiVerified, jsonOk, handleApiError, readJson, ApiError } from "@/lib/api";
 import { getVideoProvider, isVideoConfigured, videoRoomUrl } from "@/lib/video";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { z } from "zod";
@@ -13,7 +13,7 @@ const joinSchema = z.object({ session_id: z.string().uuid() });
  */
 export async function POST(request: Request) {
   try {
-    const session = await requireApiSubscriber();
+    const session = await requireApiVerified();
     const { session_id } = joinSchema.parse(await readJson(request));
 
     const { data: videoSession } = await session.supabase

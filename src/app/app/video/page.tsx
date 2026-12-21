@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { requireSubscriber } from "@/lib/auth/session";
+import { requireVerified } from "@/lib/auth/session";
 import { getVideoSessions } from "@/lib/data/app";
 import { getSiteSettings } from "@/lib/data/settings";
 import { isVideoConfigured } from "@/lib/video";
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function VideoDatesPage() {
-  const state = await requireSubscriber("/app/video");
+  const state = await requireVerified("/app/video");
   if (!state.user) return null;
 
   const [sessions, settings] = await Promise.all([getVideoSessions(), getSiteSettings()]);

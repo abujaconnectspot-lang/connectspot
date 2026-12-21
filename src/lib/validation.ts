@@ -9,7 +9,7 @@ import {
   REPORT_REASONS,
   MIN_AGE,
 } from "@/lib/constants";
-import { isValidNigerianPhone, isAdult, sanitizeText } from "@/lib/utils";
+import { isValidPhone, isAdult, sanitizeText } from "@/lib/utils";
 
 const genderValues = GENDERS.map((item) => item.value) as [string, ...string[]];
 const intentValues = INTENTS.map((item) => item.value) as [string, ...string[]];
@@ -26,7 +26,10 @@ export const phoneSchema = z
   .string()
   .trim()
   .min(7, "Enter your phone number.")
-  .refine((value) => isValidNigerianPhone(value), "Enter a valid Nigerian mobile number.");
+  .refine(
+    (value) => isValidPhone(value),
+    "Enter a valid phone number with country code (e.g. +234, +1, +44, +33).",
+  );
 
 export const dobSchema = z
   .string()

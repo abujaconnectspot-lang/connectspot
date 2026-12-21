@@ -1,6 +1,6 @@
 import { getApiSession, jsonOk, handleApiError, readJson, ApiError } from "@/lib/api";
 import { phoneRequestSchema } from "@/lib/validation";
-import { normalizeNigerianPhone } from "@/lib/utils";
+import { normalizePhone } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -8,7 +8,7 @@ export async function POST(request: Request) {
   try {
     const session = await getApiSession();
     const { phone } = phoneRequestSchema.parse(await readJson(request));
-    const normalized = normalizeNigerianPhone(phone);
+    const normalized = normalizePhone(phone);
 
     const { error } = await session.supabase.auth.updateUser({ phone: normalized });
     if (error) {

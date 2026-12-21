@@ -107,18 +107,61 @@ export function safeNextPath(value: string | null | undefined, fallback = "/app"
   return value;
 }
 
-/** Nigeria-first phone normalisation. Accepts 0803…, 803…, 234803…, +234803… */
-export function normalizeNigerianPhone(input: string) {
-  const digits = input.replace(/[^\d+]/g, "").replace(/^\+/, "");
-  if (digits.startsWith("234")) return `+${digits}`;
-  if (digits.startsWith("0")) return `+234${digits.slice(1)}`;
-  if (digits.length === 10) return `+234${digits}`;
+/**
+ * Phone normalisation. Supports Nigerian local formats and international E.164
+ * numbers (including US/Canada +1, UK +44, France +33, Nigeria +234).
+ */
+export function normalizePhone(input: string) {
+  const raw = input.trim().replace(/[^\d+]/g, "");
+  if (!raw) return "";
+
+  // Already international (+...) or 00-prefixed international.
+  if (raw.startsWith("+")) {
+    return `+${raw.slice(1).replace(/\D/g, "")}`;
+  }
+  if (raw.startsWith("00")) {
+    return `+${raw.slice(2).replace(/\D/g, "")}`;
+  }
+
+  const digits = raw.replace(/\D/g, "");
+
+  // Nigerian local formats: 0803..., 803...
+  if (digits.startsWith("0") && digits.length === 11) return `+234${digits.slice(1)}`;
+  if (/^[789][01]\d{8}$/.test(digits)) return `+234${digits}`;
+  if (digits.startsWith("234") && digits.length === 13) return `+${digits}`;
+
+  // Known supported international country codes without a leading +.
+  if (digits.startsWith("1") && digits.length === 11) return `+${digits}`; // US/CA
+  if (digits.startsWith("44") && digits.length >= 12 && digits.length <= 13) return `+${digits}`; // UK
+  if (digits.startsWith("33") && digits.length >= 11 && digits.length <= 12) return `+${digits}`; // FR
+  if (digits.startsWith("234") && digits.length >= 13) return `+${digits}`;
+
+  // Fallback: treat as international if it looks plausible.
   return `+${digits}`;
 }
 
+export function isValidPhone(input: string) {
+  const normalized = normalizePhone(input);
+  // Nigeria
+  if (/^\+234[789][01]\d{8}$/.test(normalized)) return true;
+  // US / Canada (NANP)
+  if (/^\+1[2-9]\d{2}[2-9]\d{6}$/.test(normalized)) return true;
+  // UK (mobile/landline ranges vary; accept common E.164 lengths)
+  if (/^\+44\d{9,10}$/.test(normalized)) return true;
+  // France
+  if (/^\+33[1-9]\d{8}$/.test(normalized)) return true;
+  // Generic E.164 fallback for other supported international numbers.
+  return /^\+[1-9]\d{7,14}$/.test(normalized);
+}
+
+/** @deprecated Use normalizePhone */
+export function normalizeNigerianPhone(input: string) {
+  return normalizePhone(input);
+}
+
+/** @deprecated Use isValidPhone */
 export function isValidNigerianPhone(input: string) {
-  const normalized = normalizeNigerianPhone(input);
-  return /^\+234[789][01]\d{8}$/.test(normalized);
+  return isValidPhone(input);
 }
 
 export function maskPhone(phone: string | null | undefined) {

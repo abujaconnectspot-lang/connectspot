@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { requireSubscriber } from "@/lib/auth/session";
+import { requireVerified } from "@/lib/auth/session";
 import { getMatchDetail } from "@/lib/data/app";
 import { getSiteSettings } from "@/lib/data/settings";
 import { ChatPanel } from "@/components/app/chat-panel";
@@ -18,7 +18,7 @@ export default async function ConversationPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const state = await requireSubscriber("/app/matches");
+  const state = await requireVerified("/app/matches");
   if (!state.user) return null;
 
   const { id } = await params;

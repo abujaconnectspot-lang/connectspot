@@ -328,6 +328,7 @@ export interface AccessState {
   subscription: Subscription | null;
   isSubscribed: boolean;
   isOnboarded: boolean;
+  isVerified: boolean;
   isAdmin: boolean;
   isModerator: boolean;
 }

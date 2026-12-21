@@ -47,7 +47,7 @@ const steps = [
       "Uploads are re-encoded to strip location and camera metadata",
       "Selfie verification with a random pose prompt",
       "Optional government ID verification for a higher trust badge",
-      "Nigerian phone number verification with a one-time code",
+      "Phone number verification with a one-time code (Nigeria, US, UK, Canada, France)",
     ],
   },
   {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Heart, MapPin, Sparkles } from "lucide-react";
-import { requireSubscriber } from "@/lib/auth/session";
+import { requireVerified } from "@/lib/auth/session";
 import { getLikesReceived, getLikesSent } from "@/lib/data/app";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge, VerifiedBadge } from "@/components/ui/badge";
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function LikesPage() {
-  await requireSubscriber("/app/likes");
+  await requireVerified("/app/likes");
   const [received, sent] = await Promise.all([getLikesReceived(), getLikesSent()]);
 
   return (

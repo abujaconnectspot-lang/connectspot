@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Briefcase, GraduationCap, MapPin, Sparkles, Church } from "lucide-react";
-import { requireSubscriber } from "@/lib/auth/session";
+import { requireVerified } from "@/lib/auth/session";
 import { getProfileRelationship, getPublicProfile } from "@/lib/data/app";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge, VerifiedBadge } from "@/components/ui/badge";
@@ -24,7 +24,7 @@ export default async function PublicProfilePage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const state = await requireSubscriber("/app/discover");
+  const state = await requireVerified("/app/discover");
   if (!state.user) return null;
 
   const { id } = await params;

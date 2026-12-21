@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
@@ -54,49 +55,14 @@ export function Logo({
 
 export function LogoMark({ className }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 140 160"
-      className={cn("shrink-0", className)}
-      role="img"
-      aria-label="Abuja Hook Spot"
-    >
-      <defs>
-        <linearGradient id="ahs-logo-pink" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#FFC2DC" />
-          <stop offset="0.55" stopColor="#FF5C9E" />
-          <stop offset="1" stopColor="#C92A66" />
-        </linearGradient>
-        <filter id="ahs-logo-glow" x="-60%" y="-60%" width="220%" height="220%">
-          <feGaussianBlur stdDeviation="2.2" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-      <g filter="url(#ahs-logo-glow)">
-        <path
-          d="M70 148c-4-3-52-38-52-75 0-20 16-33 34-27 8 3 14 9 18 16 4-7 10-13 18-16 18-6 34 7 34 27 0 37-48 72-52 75Z"
-          fill="#0B0B10"
-          stroke="url(#ahs-logo-pink)"
-          strokeWidth="3.2"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M43 68c7-7 17-6 23 1-9 1-16 6-20 14-4-5-6-10-3-15Z"
-          fill="#ffffff"
-          opacity="0.22"
-        />
-        <path
-          d="M70 8c-10 0-17 7-17 17 0 13 17 29 17 29s17-16 17-29c0-10-7-17-17-17Z"
-          fill="#FF5C9E"
-          stroke="#FFC2DC"
-          strokeWidth="1.6"
-        />
-        <circle cx="70" cy="25" r="5.5" fill="#0B0B10" />
-      </g>
-      <path d="M112 34l2.2 6 6 2.2-6 2.2-2.2 6-2.2-6-6-2.2 6-2.2Z" fill="#FFC2DC" opacity="0.9" />
-    </svg>
+    <Image
+      src="/abuja-connect-spot-logo.png"
+      alt="Abuja Hook Spot logo"
+      width={160}
+      height={160}
+      className={cn("shrink-0 object-contain", className)}
+      priority
+    />
   );
 }
 

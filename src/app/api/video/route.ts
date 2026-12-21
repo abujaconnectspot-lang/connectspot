@@ -1,4 +1,4 @@
-import { requireApiSubscriber, jsonOk, handleApiError, readJson, ApiError } from "@/lib/api";
+import { requireApiVerified, jsonOk, handleApiError, readJson, ApiError } from "@/lib/api";
 import { getSiteSettings } from "@/lib/data/settings";
 import { getVideoProvider, isVideoConfigured, videoRoomName } from "@/lib/video";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -15,7 +15,7 @@ const updateSchema = z.object({
 
 export async function POST(request: Request) {
   try {
-    const session = await requireApiSubscriber();
+    const session = await requireApiVerified();
     const { match_id } = createSchema.parse(await readJson(request));
 
     const settings = await getSiteSettings();
@@ -83,7 +83,7 @@ export async function POST(request: Request) {
 
 export async function PATCH(request: Request) {
   try {
-    const session = await requireApiSubscriber();
+    const session = await requireApiVerified();
     const { session_id, action } = updateSchema.parse(await readJson(request));
 
     const { data: existing } = await session.supabase

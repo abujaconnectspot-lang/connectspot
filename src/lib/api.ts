@@ -93,6 +93,7 @@ export async function getApiSession(): Promise<ApiSession> {
     subscription: (subscription as Subscription | null) ?? null,
     isSubscribed: isSubscriptionActive(subscription as Subscription | null),
     isOnboarded: Boolean(profile.onboarded_at) && profile.status === "active",
+    isVerified: Boolean((profile as Profile).verified_selfie),
     isAdmin: profile.role === "admin",
     isModerator: profile.role === "admin" || profile.role === "moderator",
   };
@@ -111,6 +112,14 @@ export async function requireApiSubscriber(): Promise<ApiSession> {
   if (!session.access.isOnboarded) throw new ApiError("Finish your profile first.", 403);
   if (!session.access.isSubscribed) {
     throw new ApiError("An active membership is required for this feature.", 402);
+  }
+  return session;
+}
+
+export async function requireApiVerified(): Promise<ApiSession> {
+  const session = await requireApiSubscriber();
+  if (!session.access.isVerified) {
+    throw new ApiError("Selfie verification is required before you can use this feature.", 403);
   }
   return session;
 }

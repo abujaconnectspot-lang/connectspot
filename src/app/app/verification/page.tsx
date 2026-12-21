@@ -9,9 +9,14 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default async function VerificationPage() {
+export default async function VerificationPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ reason?: string }>;
+}) {
   const state = await requireOnboarded();
   if (!state.profile) return null;
+  const { reason } = await searchParams;
 
   const { selfie, id, history } = await getVerificationState();
 
@@ -24,6 +29,16 @@ export default async function VerificationPage() {
           your selfie and ID are only seen by our moderation team.
         </p>
       </div>
+
+      {reason === "required" && !state.profile.verified_selfie ? (
+        <div className="rounded-card border border-warning/30 bg-warning/[0.08] p-4 text-sm leading-relaxed text-warning">
+          <p className="font-semibold">Selfie verification is required</p>
+          <p className="mt-1 text-warning/90">
+            To keep Abuja Hook Spot safe and real, members need an approved selfie verification before using
+            discovery, likes, matches, chat, or video dates. Submit a clear selfie below — our team reviews it.
+          </p>
+        </div>
+      ) : null}
 
       <VerificationForm selfie={selfie} id={id} history={history} />
 

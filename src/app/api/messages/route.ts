@@ -1,4 +1,4 @@
-import { requireApiSubscriber, jsonOk, handleApiError, readJson, ApiError } from "@/lib/api";
+import { requireApiVerified, jsonOk, handleApiError, readJson, ApiError } from "@/lib/api";
 import { messageSchema } from "@/lib/validation";
 import { rateLimit } from "@/lib/rate-limit";
 import { MESSAGE_RATE_LIMIT } from "@/lib/constants";
@@ -14,7 +14,7 @@ const schema = messageSchema.and(z.object({ match_id: z.string().uuid() }));
 
 export async function POST(request: Request) {
   try {
-    const session = await requireApiSubscriber();
+    const session = await requireApiVerified();
     const payload = schema.parse(await readJson(request));
 
     const limit = await rateLimit(

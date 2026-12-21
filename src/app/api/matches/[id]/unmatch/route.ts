@@ -1,4 +1,4 @@
-import { requireApiSubscriber, jsonOk, handleApiError, ApiError } from "@/lib/api";
+import { requireApiVerified, jsonOk, handleApiError, ApiError } from "@/lib/api";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
 export const dynamic = "force-dynamic";
@@ -8,7 +8,7 @@ export async function POST(
   { params }: { params: Promise<{ id: string }> },
 ) {
   try {
-    const session = await requireApiSubscriber();
+    const session = await requireApiVerified();
     const { id } = await params;
 
     const { data: match } = await session.supabase

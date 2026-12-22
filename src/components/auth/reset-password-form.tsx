@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/form";
@@ -11,6 +11,7 @@ export function ResetPasswordForm() {
   const searchParams = useSearchParams();
   const token = searchParams.get("token") ?? "";
   const [pending, setPending] = useState(false);
+  const [, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(token ? null : "This reset link is missing or invalid.");
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -36,8 +37,10 @@ export function ResetPasswordForm() {
       });
       const payload = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
       if (!response.ok || !payload?.ok) throw new Error(payload?.error || "Could not update your password.");
-      router.replace("/login?reset=1");
-      router.refresh();
+      startTransition(() => {
+        router.replace("/login?reset=1");
+        router.refresh();
+      });
     } catch (submitError) {
       setError(submitError instanceof Error ? submitError.message : "Could not update your password.");
     } finally {

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { ArrowRight, Lock, Mail, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input } from "@/components/ui/form";
@@ -16,6 +16,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const searchParams = useSearchParams();
   const { toast } = useToast();
   const [pending, setPending] = useState(false);
+  const [, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(
     searchParams.get("error") === "account"
       ? "This account is not available. Contact support if you need help."
@@ -69,15 +70,19 @@ export function AuthForm({ mode }: { mode: Mode }) {
 
       if (mode === "login") {
         toast({ title: "Signed in", variant: "success" });
-        router.replace(nextPath);
-        router.refresh();
+        startTransition(() => {
+          router.replace(nextPath);
+          router.refresh();
+        });
         return;
       }
 
       if (payload.data?.authenticated) {
         toast({ title: "Account created", description: "Let's build your profile.", variant: "success" });
-        router.replace(payload.data.next || "/app/onboarding");
-        router.refresh();
+        startTransition(() => {
+          router.replace(payload.data?.next || "/app/onboarding");
+          router.refresh();
+        });
         return;
       }
 

@@ -197,7 +197,17 @@ export function AuthForm({ mode }: { mode: Mode }) {
 
       {error ? (
         <p role="alert" className="rounded-xl border border-danger/30 bg-danger/[0.08] px-4 py-3 text-sm text-danger">
-          {error}
+          {error.toLowerCase().includes("already exists") ? (
+            <>
+              An account with this email already exists.{" "}
+              <Link href="/login" className="font-semibold underline underline-offset-2">
+                Log in instead
+              </Link>
+              .
+            </>
+          ) : (
+            error
+          )}
         </p>
       ) : null}
       {notice ? (

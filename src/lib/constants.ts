@@ -3,13 +3,22 @@
  * Server-only configuration lives in `src/lib/server/env.ts`.
  */
 
+function resolveSiteUrl() {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "");
+  if (configured && /^https?:\/\//i.test(configured)) {
+    const isLocal = /localhost|127\.0\.0\.1/i.test(configured);
+    if (!isLocal || process.env.NODE_ENV !== "production") return configured;
+  }
+  return "https://abujaconnectspot.com";
+}
+
 export const SITE = {
   name: "Abuja Connect Spot",
   shortName: "ACS",
   tagline: "Real people. Real conversations.",
   description:
     "A verification-first dating space for adults in Abuja and beyond. Meet intentional singles through real profiles, private chat and in-app video dates.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://abujaconnectspot.com").replace(/\/$/, ""),
+  url: resolveSiteUrl(),
   email: "support@abujaconnectspot.com",
   locale: "en_NG",
   twitterHandle: "@abujaconnectspot",

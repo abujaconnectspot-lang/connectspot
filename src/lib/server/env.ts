@@ -6,11 +6,18 @@ function value(name: string, fallback = "") {
   return process.env[name]?.trim() || fallback;
 }
 
+function resolveSiteUrl() {
+  const configured = value("NEXT_PUBLIC_SITE_URL", "https://abujaconnectspot.com").replace(/\/$/, "");
+  const isLocal = /localhost|127\.0\.0\.1/i.test(configured);
+  if (isLocal && process.env.NODE_ENV === "production") return "https://abujaconnectspot.com";
+  return configured;
+}
+
 export const serverEnv = {
   tursoDatabaseUrl: value("TURSO_DATABASE_URL"),
   tursoAuthToken: value("TURSO_AUTH_TOKEN"),
   authSecret: value("AUTH_SECRET"),
-  siteUrl: value("NEXT_PUBLIC_SITE_URL", "https://abujaconnectspot.com").replace(/\/$/, ""),
+  siteUrl: resolveSiteUrl(),
   paystackPublicKey: value("PAYSTACK_PUBLIC_KEY"),
   paystackSecretKey: value("PAYSTACK_SECRET_KEY"),
   paystackPlanMonthly: value("PAYSTACK_PLAN_CODE_MONTHLY"),

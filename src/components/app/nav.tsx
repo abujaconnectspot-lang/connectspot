@@ -2,9 +2,33 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import {
+  Bell,
+  Compass,
+  CreditCard,
+  Heart,
+  MessageCircle,
+  Settings,
+  ShieldCheck,
+  UserRound,
+  Video,
+  type LucideIcon,
+} from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { cn } from "@/lib/utils";
-import type { NavDestination } from "@/components/app/nav-config";
+import type { NavDestination, NavIconName } from "@/components/app/nav-config";
+
+const ICONS: Record<NavIconName, LucideIcon> = {
+  compass: Compass,
+  heart: Heart,
+  message: MessageCircle,
+  video: Video,
+  user: UserRound,
+  bell: Bell,
+  "credit-card": CreditCard,
+  shield: ShieldCheck,
+  settings: Settings,
+};
 
 function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -30,6 +54,7 @@ export function AppSidebar({ destinations, displayName }: { destinations: NavDes
       <nav aria-label="Member navigation" className="mt-3 flex flex-1 flex-col gap-1">
         {destinations.map((item) => {
           const active = isActive(pathname, item.href);
+          const Icon = ICONS[item.icon];
           return (
             <Link
               key={item.href}
@@ -42,7 +67,7 @@ export function AppSidebar({ destinations, displayName }: { destinations: NavDes
                   : "text-muted hover:bg-white/[0.05] hover:text-white",
               )}
             >
-              <item.icon
+              <Icon
                 className={cn("size-[18px] shrink-0", active ? "text-primary" : "text-muted-2")}
                 aria-hidden="true"
               />
@@ -77,6 +102,7 @@ export function AppMobileNav({ destinations }: { destinations: NavDestination[] 
       <div className="mx-auto grid max-w-md grid-cols-5 px-1">
         {items.map((item) => {
           const active = isActive(pathname, item.href);
+          const Icon = ICONS[item.icon];
           return (
             <Link
               key={item.href}
@@ -87,7 +113,7 @@ export function AppMobileNav({ destinations }: { destinations: NavDestination[] 
                 active ? "text-primary" : "text-muted-2",
               )}
             >
-              <item.icon className="size-5" aria-hidden="true" />
+              <Icon className="size-5" aria-hidden="true" />
               <span>{item.label === "Notifications" ? "Alerts" : item.label}</span>
               {item.badge && item.badge > 0 ? (
                 <span className="absolute right-[22%] top-1.5 size-2 rounded-full bg-primary" aria-hidden="true" />

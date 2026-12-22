@@ -6,8 +6,18 @@
  * only to application route handlers, which use the server-only libSQL client.
  */
 
+function resolveSiteUrl() {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "");
+  if (configured && /^https?:\/\//i.test(configured)) {
+    // Never let a localhost URL leak into production metadata/canonicals.
+    const isLocal = /localhost|127\.0\.0\.1/i.test(configured);
+    if (!isLocal || process.env.NODE_ENV !== "production") return configured;
+  }
+  return "https://abujaconnectspot.com";
+}
+
 export const publicEnv = {
-  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://abujaconnectspot.com").replace(/\/$/, ""),
+  siteUrl: resolveSiteUrl(),
   turnstileSiteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "",
   vapidPublicKey: process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? "",
   plausibleDomain: process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN ?? "",

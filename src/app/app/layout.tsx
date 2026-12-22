@@ -3,7 +3,8 @@ import { isSupabaseConfigured } from "@/lib/env";
 import { requireAccess } from "@/lib/auth/session";
 import { getMyPhotos, getNavBadges } from "@/lib/data/app";
 import { ConfigurationRequired } from "@/components/shared/configuration-required";
-import { AppSidebar, AppMobileNav, buildDestinations } from "@/components/app/nav";
+import { AppSidebar, AppMobileNav } from "@/components/app/nav";
+import { buildDestinations } from "@/components/app/nav-config";
 import { AppTopbar } from "@/components/app/topbar";
 
 export const dynamic = "force-dynamic";

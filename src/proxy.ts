@@ -43,16 +43,6 @@ function buildCsp(nonce: string) {
 }
 
 export function proxy(request: NextRequest) {
-  // Canonical host redirect: keep sessions/cookies consistent across www and apex.
-  const host = request.headers.get("host")?.toLowerCase() ?? "";
-  if (host === "www.abujaconnectspot.com") {
-    const url = request.nextUrl.clone();
-    url.host = "abujaconnectspot.com";
-    url.protocol = "https:";
-    url.port = "";
-    return NextResponse.redirect(url, 308);
-  }
-
   const nonce = crypto.randomUUID().replace(/-/g, "");
   const csp = buildCsp(nonce);
   const requestHeaders = new Headers(request.headers);

@@ -100,10 +100,10 @@ export default function MatchesPreviewPage() {
               {filters.map((filter) => (
                 <span
                   key={filter.label}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs text-muted"
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-2/60 px-3.5 py-2 text-xs text-muted"
                 >
                   <span className="text-muted-2">{filter.label}</span>
-                  <span className="font-semibold text-white">{filter.value}</span>
+                  <span className="font-semibold text-foreground">{filter.value}</span>
                 </span>
               ))}
               <span className="inline-flex items-center gap-2 rounded-full border border-pink-border bg-primary/[0.08] px-3.5 py-2 text-xs font-semibold text-primary-soft">
@@ -127,15 +127,15 @@ export default function MatchesPreviewPage() {
                       <VerifiedBadge />
                     </div>
                     <div className="absolute inset-x-4 bottom-4">
-                      <p className="font-serif text-xl font-semibold text-white/90">Verified member photo</p>
-                      <p className="mt-1 text-[11px] text-white/50">
+                      <p className="font-serif text-xl font-semibold text-foreground/90">Verified member photo</p>
+                      <p className="mt-1 text-[11px] text-foreground/50">
                         Photos are only visible to signed-in members.
                       </p>
                     </div>
                   </div>
                   <div className="space-y-3 p-4">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-sm font-semibold text-white">Member profile</p>
+                      <p className="text-sm font-semibold text-foreground">Member profile</p>
                       <span className="inline-flex items-center gap-1 text-[11px] text-muted-2">
                         <MapPin className="size-3 text-primary" aria-hidden="true" />
                         {card.area} · {card.distance}
@@ -150,7 +150,7 @@ export default function MatchesPreviewPage() {
                       ))}
                     </div>
                     <div className="flex gap-2 pt-1">
-                      <span className="grid h-9 flex-1 place-items-center rounded-full border border-white/10 text-xs text-muted-2">
+                      <span className="grid h-9 flex-1 place-items-center rounded-full border border-border text-xs text-muted-2">
                         Pass
                       </span>
                       <span className="grid h-9 flex-1 place-items-center rounded-full bg-primary/15 text-xs font-semibold text-primary-soft">
@@ -165,7 +165,7 @@ export default function MatchesPreviewPage() {
                 <span className="grid size-12 place-items-center rounded-2xl bg-primary/10 text-primary">
                   <Lock className="size-5" aria-hidden="true" />
                 </span>
-                <p className="mt-4 text-sm font-bold text-white">Real profiles unlock after membership</p>
+                <p className="mt-4 text-sm font-bold text-foreground">Real profiles unlock after membership</p>
                 <p className="mt-1.5 text-xs leading-relaxed text-muted">
                   We do not publish member photos, names or private details on the public site.
                 </p>
@@ -185,7 +185,7 @@ export default function MatchesPreviewPage() {
           <div className="space-y-4 lg:sticky lg:top-28">
             <Card className="p-6">
               <PillBadge>Discovery</PillBadge>
-              <h2 className="mt-4 font-heading text-2xl font-bold text-white">
+              <h2 className="mt-4 font-heading text-2xl font-bold text-foreground">
                 Search less.{" "}
                 <span className="font-serif italic text-gradient">Notice more.</span>
               </h2>
@@ -201,11 +201,11 @@ export default function MatchesPreviewPage() {
                   { icon: MapPin, label: "Approximate distance", body: "Only a distance band is shown — never an exact address or live location." },
                 ].map((item) => (
                   <div key={item.label} className="flex gap-3">
-                    <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg bg-white/[0.05] text-primary">
+                    <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg bg-surface-2/60 text-primary">
                       <item.icon className="size-4" aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="text-[13px] font-semibold text-white">{item.label}</p>
+                      <p className="text-[13px] font-semibold text-foreground">{item.label}</p>
                       <p className="mt-0.5 text-xs leading-relaxed text-muted">{item.body}</p>
                     </div>
                   </div>
@@ -218,7 +218,7 @@ export default function MatchesPreviewPage() {
                 <SafetyBadge />
                 <Badge variant="neutral">18+</Badge>
               </div>
-              <h3 className="mt-4 text-sm font-bold text-white">What you will never see</h3>
+              <h3 className="mt-4 text-sm font-bold text-foreground">What you will never see</h3>
               <ul className="mt-3 space-y-2 text-xs leading-relaxed text-muted">
                 <li>· A member&apos;s exact coordinates or home address</li>
                 <li>· Phone numbers or emails on a public profile</li>
@@ -233,7 +233,7 @@ export default function MatchesPreviewPage() {
         </div>
       </section>
 
-      <section className="border-y border-white/8 bg-[#09090e] py-16 sm:py-20">
+      <section className="border-y border-border bg-surface-2/60 py-16 sm:py-20">
         <div className="container-page">
           <SectionHeading
             eyebrow="Coverage"
@@ -249,7 +249,7 @@ export default function MatchesPreviewPage() {
             {AREA_NAMES.map((area) => (
               <span
                 key={area}
-                className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-muted"
+                className="rounded-full border border-border bg-surface-2/60 px-3 py-1.5 text-xs text-muted"
               >
                 {area}
               </span>

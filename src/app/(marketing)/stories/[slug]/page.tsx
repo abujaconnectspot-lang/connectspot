@@ -78,7 +78,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
       <article className="py-12 sm:py-16">
         <div className="container-page grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
           <div>
-            <div className="overflow-hidden rounded-card border border-white/10">
+            <div className="overflow-hidden rounded-card border border-border">
               <div className={`h-44 bg-gradient-to-br sm:h-56 ${story.cover_gradient ?? "from-primary/30 to-surface"}`}>
                 <div className="size-full pattern-grid opacity-30" aria-hidden="true" />
               </div>
@@ -105,11 +105,11 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
               </ReactMarkdown>
             </div>
 
-            <div className="mt-10 flex items-start gap-3 rounded-2xl border border-white/10 bg-surface/50 p-5">
+            <div className="mt-10 flex items-start gap-3 rounded-2xl border border-border bg-surface/50 p-5">
               <ShieldCheck className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
               <p className="text-xs leading-relaxed text-muted">
                 This is editorial guidance, not legal, medical or professional advice. If you are in
-                immediate danger, call <span className="font-semibold text-white">112</span>. To
+                immediate danger, call <span className="font-semibold text-foreground">112</span>. To
                 report someone on Abuja Connect Spot, use the report button inside the app.
               </p>
             </div>
@@ -117,7 +117,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
             <div className="mt-8">
               <Link
                 href="/stories"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-soft hover:text-white"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-soft hover:text-foreground"
               >
                 <ArrowLeft className="size-4" /> All stories
               </Link>
@@ -133,7 +133,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
                 {related.length > 0 ? (
                   related.map((item) => (
                     <Link key={item.id} href={`/stories/${item.slug}`} className="group block">
-                      <p className="text-sm font-semibold leading-snug text-white transition group-hover:text-primary-soft">
+                      <p className="text-sm font-semibold leading-snug text-foreground transition group-hover:text-primary-soft">
                         {item.title}
                       </p>
                       <p className="mt-1 text-[11px] text-muted-2">
@@ -147,7 +147,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
               </div>
             </Card>
             <Card className="p-5">
-              <p className="text-sm font-bold text-white">Meet someone real in Abuja</p>
+              <p className="text-sm font-bold text-foreground">Meet someone real in Abuja</p>
               <p className="mt-1.5 text-xs leading-relaxed text-muted">
                 Verified profiles, private chat and video dates. Membership is ₦20,000 per month.
               </p>

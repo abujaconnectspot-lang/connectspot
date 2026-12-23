@@ -50,7 +50,7 @@ export function Avatar({
   return (
     <span
       className={cn(
-        "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-gradient-to-br font-semibold text-white/80",
+        "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-gradient-to-br font-semibold text-foreground/80",
         gradient,
         sizeClasses[size],
         className,

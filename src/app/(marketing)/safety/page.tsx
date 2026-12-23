@@ -83,7 +83,7 @@ export default function SafetyPage() {
                 <span className="grid size-10 place-items-center rounded-xl bg-success/10 text-success">
                   <ShieldCheck className="size-5" aria-hidden="true" />
                 </span>
-                <h2 className="mt-4 text-base font-bold text-white">{tip.title}</h2>
+                <h2 className="mt-4 text-base font-bold text-foreground">{tip.title}</h2>
                 <p className="mt-2 text-[13.5px] leading-relaxed text-muted">{tip.body}</p>
               </Card>
             ))}
@@ -91,11 +91,11 @@ export default function SafetyPage() {
         </div>
       </section>
 
-      <section className="border-y border-white/8 bg-[#09090e] py-16 sm:py-20">
+      <section className="border-y border-border bg-surface-2/60 py-16 sm:py-20">
         <div className="container-page grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <PillBadge>First date checklist</PillBadge>
-            <h2 className="mt-5 font-heading text-3xl font-bold text-white sm:text-4xl">
+            <h2 className="mt-5 font-heading text-3xl font-bold text-foreground sm:text-4xl">
               Before you{" "}
               <span className="font-serif italic text-gradient">meet</span>
             </h2>
@@ -115,7 +115,7 @@ export default function SafetyPage() {
 
           <div>
             <PillBadge>Red flags</PillBadge>
-            <h2 className="mt-5 font-heading text-3xl font-bold text-white sm:text-4xl">
+            <h2 className="mt-5 font-heading text-3xl font-bold text-foreground sm:text-4xl">
               When to{" "}
               <span className="font-serif italic text-gradient">walk away</span>
             </h2>
@@ -132,7 +132,7 @@ export default function SafetyPage() {
               ))}
             </ul>
             <div className="mt-6 rounded-2xl border border-danger/25 bg-danger/[0.06] p-4">
-              <p className="text-sm font-bold text-white">Never send money. Ever.</p>
+              <p className="text-sm font-bold text-foreground">Never send money. Ever.</p>
               <p className="mt-1.5 text-xs leading-relaxed text-muted">
                 No genuine match needs airtime, transport fare, hospital bills, data bundles or
                 crypto. Requests for money are the most common sign of a dating scam.
@@ -191,7 +191,7 @@ export default function SafetyPage() {
                 <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary">
                   <item.icon className="size-5" aria-hidden="true" />
                 </span>
-                <h3 className="mt-4 text-base font-bold text-white">{item.title}</h3>
+                <h3 className="mt-4 text-base font-bold text-foreground">{item.title}</h3>
                 <p className="mt-2 text-[13.5px] leading-relaxed text-muted">{item.body}</p>
               </Card>
             ))}
@@ -199,11 +199,11 @@ export default function SafetyPage() {
         </div>
       </section>
 
-      <section className="border-y border-white/8 bg-[#09090e] py-16 sm:py-20">
+      <section className="border-y border-border bg-surface-2/60 py-16 sm:py-20">
         <div className="container-page grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
           <div>
             <PillBadge>Reporting</PillBadge>
-            <h2 className="mt-5 font-heading text-3xl font-bold text-white sm:text-4xl">
+            <h2 className="mt-5 font-heading text-3xl font-bold text-foreground sm:text-4xl">
               How to report{" "}
               <span className="font-serif italic text-gradient">someone</span>
             </h2>
@@ -239,12 +239,12 @@ export default function SafetyPage() {
                   <PhoneCall className="size-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="text-sm font-bold text-white">If you are in immediate danger</h3>
+                  <h3 className="text-sm font-bold text-foreground">If you are in immediate danger</h3>
                   <p className="text-xs text-muted-2">Nigeria emergency line</p>
                 </div>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-muted">
-                Call <span className="font-bold text-white">112</span> or go to the nearest police
+                Call <span className="font-bold text-foreground">112</span> or go to the nearest police
                 station. Abuja Connect Spot is not an emergency service and cannot dispatch help.
               </p>
               <p className="mt-2 text-xs leading-relaxed text-muted-2">
@@ -258,7 +258,7 @@ export default function SafetyPage() {
                   <HeartHandshake className="size-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="text-sm font-bold text-white">Support, not judgment</h3>
+                  <h3 className="text-sm font-bold text-foreground">Support, not judgment</h3>
                   <p className="text-xs text-muted-2">Reach a human</p>
                 </div>
               </div>
@@ -271,7 +271,7 @@ export default function SafetyPage() {
               </ButtonLink>
             </Card>
             <Card className="p-6">
-              <h3 className="text-sm font-bold text-white">Underage users</h3>
+              <h3 className="text-sm font-bold text-foreground">Underage users</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">
                 Abuja Connect Spot is strictly 18+. If you believe a member is under 18, report the
                 profile immediately and select “Suspected underage user”. We prioritise these reports

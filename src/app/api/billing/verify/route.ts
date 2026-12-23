@@ -3,6 +3,7 @@ import { getPaymentProvider } from "@/lib/paystack";
 import { isPaystackConfigured, serverEnv } from "@/lib/server/env";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { recordSuccessfulPayment, markPaymentFailed } from "@/lib/billing";
+import { getExchangeRates, convertBaseAmountToCurrency, PAYSTACK_SUPPORTED_CURRENCIES } from "@/lib/currencies";
 import { sendSubscriptionReceiptEmail } from "@/lib/email";
 import { formatDate, formatNaira } from "@/lib/utils";
 
@@ -47,14 +48,26 @@ export async function GET(request: NextRequest) {
         null;
 
       if (!userId) throw new Error("Payment is missing a member reference.");
-      if (payment && result.amountKobo < Number(payment.amount_kobo)) {
-        throw new Error("Verified amount is lower than the expected amount.");
+      const paymentCurrency = String(result.currency ?? payment?.currency ?? "NGN").toUpperCase();
+      if (!PAYSTACK_SUPPORTED_CURRENCIES.includes(paymentCurrency as never)) {
+        throw new Error("Unsupported payment currency.");
+      }
+      const rates = await getExchangeRates();
+      const expectedAmount = convertBaseAmountToCurrency(
+        Number(payment?.amount_kobo ?? 2_000_000),
+        paymentCurrency,
+        rates,
+      );
+      const verifiedAmount = result.amountKobo / 100;
+      if (Math.abs(verifiedAmount - expectedAmount) > Math.max(0.5, expectedAmount * 0.01)) {
+        throw new Error("Verified amount does not match the expected price.");
       }
 
       const { subscription, plan, periodEnd } = await recordSuccessfulPayment({
         userId,
         reference,
         amountKobo: result.amountKobo,
+        amount: result.amountKobo / 100,
         currency: result.currency,
         planCode,
         paidAt: result.paidAt,

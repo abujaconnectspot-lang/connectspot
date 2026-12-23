@@ -22,7 +22,8 @@ import { EmptyState } from "@/components/ui/feedback";
 import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
 import { ReportButton } from "@/components/app/report-button";
-import { ABUJA_AREAS, INTENTS } from "@/lib/constants";
+import { INTENTS } from "@/lib/constants";
+import { ALL_AREAS } from "@/lib/locations";
 import { cn } from "@/lib/utils";
 import type { DiscoverCandidate } from "@/types";
 
@@ -35,6 +36,10 @@ export interface DiscoverFilterState {
   onlineNow: boolean;
   distanceKm: number;
   query: string;
+  country?: string;
+  state?: string;
+  city?: string;
+  neighbourhood?: string;
 }
 
 export function DiscoverBoard({
@@ -435,7 +440,7 @@ function FilterModal({
         <div>
           <p className="text-[13px] font-semibold text-white/90">Neighbourhood</p>
           <div className="mt-2 flex flex-wrap gap-2">
-            {ABUJA_AREAS.map((area) => (
+            {ALL_AREAS.map((area) => (
               <FilterChip key={area.name} active={state.areas.includes(area.name)} onClick={() => toggleArea(area.name)}>
                 {area.name}
               </FilterChip>

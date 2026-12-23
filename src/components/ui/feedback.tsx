@@ -17,7 +17,7 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center rounded-card border border-dashed border-white/12 bg-surface/40 px-6 py-14 text-center",
+        "flex flex-col items-center justify-center rounded-card border border-dashed border-border bg-surface/40 px-6 py-14 text-center",
         className,
       )}
     >
@@ -26,7 +26,7 @@ export function EmptyState({
           {icon}
         </div>
       ) : null}
-      <h3 className="font-heading text-lg font-bold text-white">{title}</h3>
+      <h3 className="font-heading text-lg font-bold text-foreground">{title}</h3>
       {description ? (
         <div className="mt-2 max-w-md text-sm leading-relaxed text-muted">{description}</div>
       ) : null}
@@ -63,7 +63,7 @@ export function SectionHeading({
           {eyebrow}
         </p>
       ) : null}
-      <h2 id={id} className="font-heading text-3xl font-bold leading-[1.15] text-white sm:text-4xl">
+      <h2 id={id} className="font-heading text-3xl font-bold leading-[1.15] text-foreground sm:text-4xl">
         {title}
       </h2>
       {description ? (
@@ -80,7 +80,7 @@ export function Skeleton({ className }: { className?: string }) {
 export function Spinner({ className, label = "Loading" }: { className?: string; label?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2 text-sm text-muted", className)} role="status">
-      <span className="size-4 animate-spin rounded-full border-2 border-white/20 border-t-primary" />
+      <span className="size-4 animate-spin rounded-full border-2 border-border border-t-primary" />
       <span className="sr-only">{label}</span>
     </span>
   );

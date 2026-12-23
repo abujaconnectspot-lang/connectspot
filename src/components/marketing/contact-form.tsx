@@ -71,7 +71,7 @@ export function ContactForm() {
   if (success) {
     return (
       <div className="rounded-card border border-success/25 bg-success/[0.06] p-7">
-        <h2 className="font-heading text-xl font-bold text-white">Thank you — message received</h2>
+        <h2 className="font-heading text-xl font-bold text-foreground">Thank you — message received</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">
           We have your message. A member of the support team will reply to the email address you
           provided. For urgent safety concerns, please also use the report tools in the app or call

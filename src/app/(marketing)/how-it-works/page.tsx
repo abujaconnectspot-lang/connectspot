@@ -131,12 +131,12 @@ export default function HowItWorksPage() {
                     <span className="grid size-12 place-items-center rounded-2xl border border-pink-border bg-primary/10 text-primary">
                       <step.icon className="size-5" aria-hidden="true" />
                     </span>
-                    <span className="font-serif text-2xl font-semibold text-white/20 lg:mt-3 lg:block">
+                    <span className="font-serif text-2xl font-semibold text-foreground/20 lg:mt-3 lg:block">
                       0{index + 1}
                     </span>
                   </div>
                   <div>
-                    <h2 className="font-heading text-xl font-bold text-white sm:text-2xl">{step.title}</h2>
+                    <h2 className="font-heading text-xl font-bold text-foreground sm:text-2xl">{step.title}</h2>
                     <p className="mt-2 text-sm leading-relaxed text-muted">{step.body}</p>
                   </div>
                   <ul className="space-y-2.5">
@@ -154,11 +154,11 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
-      <section className="border-y border-white/8 bg-[#09090e] py-16 sm:py-20">
+      <section className="border-y border-border bg-surface-2/60 py-16 sm:py-20">
         <div className="container-page grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <PillBadge>Membership</PillBadge>
-            <h2 className="mt-5 font-heading text-3xl font-bold text-white sm:text-4xl">
+            <h2 className="mt-5 font-heading text-3xl font-bold text-foreground sm:text-4xl">
               What {PRICE_DISPLAY} a month{" "}
               <span className="font-serif italic text-gradient">actually buys</span>
             </h2>
@@ -196,7 +196,7 @@ export default function HowItWorksPage() {
                   <CreditCard className="size-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="text-sm font-bold text-white">Payments by Paystack</h3>
+                  <h3 className="text-sm font-bold text-foreground">Payments by Paystack</h3>
                   <p className="text-xs text-muted-2">Card, bank transfer, USSD and mobile money</p>
                 </div>
               </div>
@@ -211,7 +211,7 @@ export default function HowItWorksPage() {
                   <Lock className="size-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="text-sm font-bold text-white">Your privacy</h3>
+                  <h3 className="text-sm font-bold text-foreground">Your privacy</h3>
                   <p className="text-xs text-muted-2">Private storage and short-lived links</p>
                 </div>
               </div>
@@ -227,7 +227,7 @@ export default function HowItWorksPage() {
                   <ShieldCheck className="size-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="text-sm font-bold text-white">Real humans, real consequences</h3>
+                  <h3 className="text-sm font-bold text-foreground">Real humans, real consequences</h3>
                   <p className="text-xs text-muted-2">Reports are reviewed, not auto-closed</p>
                 </div>
               </div>

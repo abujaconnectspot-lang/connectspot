@@ -32,6 +32,7 @@ import {
   SITE,
   areaSlug,
 } from "@/lib/constants";
+import { CurrencySelector } from "@/components/marketing/currency-selector";
 import type { Faq, SuccessStory } from "@/types";
 
 const JOIN_LABEL = `Join ${SITE.name}`;
@@ -70,30 +71,6 @@ function TrustStrip() {
 }
 
 export function Hero() {
-  const samples = [
-    {
-      initials: "AD",
-      name: "Ada, 31",
-      detail: "Maitama · Serious relationship",
-      interests: "Coffee · Books",
-      tone: "rose" as const,
-    },
-    {
-      initials: "TO",
-      name: "Tobi, 34",
-      detail: "Wuse 2 · Marriage-minded",
-      interests: "Live music · Food",
-      tone: "sage" as const,
-    },
-    {
-      initials: "NN",
-      name: "Nneka, 29",
-      detail: "United Kingdom · Serious",
-      interests: "Travel · Film",
-      tone: "sand" as const,
-    },
-  ];
-
   return (
     <section className="relative overflow-hidden pb-16 pt-10 sm:pb-24 sm:pt-16 lg:pb-28">
       <div className="pointer-events-none absolute inset-0 page-glow" aria-hidden="true" />
@@ -101,18 +78,15 @@ export function Hero() {
 
       <div className="container-page relative grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
         <div className="max-w-2xl">
-          <PillBadge>Verification-first dating · Abuja, Lagos & beyond</PillBadge>
+          <PillBadge>Verification-first dating</PillBadge>
 
- <h1 className="mt-6 font-heading text-[2.6rem] font-bold leading-[1.06] tracking-[-0.04em] text-foreground sm:text-6xl lg:text-[4rem]">
- Abuja Hook Spot
- <br />
- <span className="font-serif font-medium italic text-gradient">Where Love Meets</span>
- <br />
- Abuja, Lagos &amp; Beyond
- </h1>
+          <h1 className="mt-6 font-heading text-[2.6rem] font-bold leading-[1.06] tracking-[-0.04em] text-foreground sm:text-6xl lg:text-[4rem]">
+            Abuja Hook Spot – Where Love Meets Abuja, Lagos &amp; Beyond
+          </h1>
 
           <p className="mt-6 max-w-xl text-[15.5px] leading-relaxed text-muted sm:text-lg">
-            A calm space for adults who are tired of swipe apps. See honest profiles, talk privately
+            A calm space for adults in Nigeria, the United States, the United Kingdom, Canada,
+            Ghana, South Africa and other supported countries. See honest profiles, talk privately
             and meet when it feels right.
           </p>
           <p className="mt-4 text-sm font-semibold text-foreground">
@@ -121,14 +95,11 @@ export function Hero() {
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <ButtonLink href="/join" size="lg" rightIcon={<ArrowRight className="size-4" />}>
-              {JOIN_LABEL}
+              Start Dating Today
             </ButtonLink>
-            <Link
-              href="/matches"
-              className="inline-flex items-center justify-center gap-1.5 px-2 py-2 text-sm font-semibold text-muted underline decoration-border-strong underline-offset-4 transition hover:text-primary-soft"
-            >
-              See a sample profile
-            </Link>
+            <ButtonLink href="/how-it-works" variant="outline" size="lg" rightIcon={<ArrowRight className="size-4" />}>
+              How It Works
+            </ButtonLink>
           </div>
 
           <TrustStrip />
@@ -139,13 +110,25 @@ export function Hero() {
           </p>
         </div>
 
- <div className="relative mx-auto w-full max-w-md lg:max-w-none">
- <div className="relative aspect-[4/5] w-full">
- <img src="/images/site/hero-couple-1.webp" alt="Couple enjoying a romantic outdoor dinner" className="absolute left-0 top-0 h-[78%] w-[62%] rounded-3xl border-2 border-pink-400/40 object-cover shadow-glow transition hover:scale-[1.02]" />
- <img src="/images/site/hero-couple-2.webp" alt="Couple together at sunset on the beach" className="absolute bottom-0 right-0 h-[78%] w-[62%] rounded-3xl border-2 border-pink-400/40 object-cover shadow-glow transition hover:scale-[1.02]" />
- </div>
- </div>
- </div>
+        <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <figure className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-pink-border bg-surface shadow-glow transition-transform duration-300 hover:scale-[1.02]">
+              <img
+                src="/images/site/hero-couple-1.webp"
+                alt="Couple enjoying a romantic outdoor dinner"
+                className="h-full w-full object-cover"
+              />
+            </figure>
+            <figure className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-pink-border bg-surface shadow-glow transition-transform duration-300 hover:scale-[1.02]">
+              <img
+                src="/images/site/hero-couple-2.webp"
+                alt="Couple together at sunset on the beach"
+                className="h-full w-full object-cover"
+              />
+            </figure>
+          </div>
+        </div>
+      </div>
       <div className="container-page relative mt-14 sm:mt-20">
         <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
           <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted-2">Start in</span>
@@ -515,11 +498,12 @@ export function NeighbourhoodsSection() {
 
 export function PricingSection({ pricingNote }: { pricingNote?: string | null }) {
   const includes = [
+    "Access to compatible matches",
+    "Private messaging",
+    "Video dating",
+    "Verified profiles",
+    "Location-based matching",
     "Discovery and filters",
-    "Chat with your matches",
-    "In-app video dates",
-    "See who liked you",
-    "Verified-only filters",
     "Human moderation",
   ];
 
@@ -562,11 +546,8 @@ export function PricingSection({ pricingNote }: { pricingNote?: string | null })
               <Badge variant="soft">{MONEY_BACK_DAYS}-day guarantee</Badge>
             </div>
 
-            <div className="mt-7 flex items-end gap-2">
-              <span className="font-heading text-5xl font-bold tracking-tight text-foreground">
-                {PRICE_DISPLAY}
-              </span>
-              <span className="pb-1.5 text-sm text-muted-2">/ month</span>
+            <div className="mt-5">
+              <CurrencySelector />
             </div>
             <p className="mt-2 text-xs leading-relaxed text-muted">
               Or {QUARTERLY_PRICE_DISPLAY} for 3 months — about {QUARTERLY_MONTHLY_EQUIVALENT} per month.
@@ -692,56 +673,6 @@ function CalendarHeartIcon() {
   return <FileCheck2 className="size-6" aria-hidden="true" />;
 }
 
-const COMMUNITY_MOMENTS = [
-  {
-    src: "/images/site/whatsapp-1.jpg",
-    alt: "Happy couple from different backgrounds spending time together",
-  },
-  {
-    src: "/images/site/whatsapp-2.jpg",
-    alt: "Happy couple from different backgrounds smiling together",
-  },
-  {
-    src: "/images/site/whatsapp-3.jpg",
-    alt: "Happy couple from different backgrounds sharing a moment together",
-  },
-] as const;
-
-export function CommunityMomentsSection() {
-  return (
-    <section className="py-16 sm:py-20">
-      <div className="container-page">
-        <div className="max-w-2xl">
-          <PillBadge>Real connection</PillBadge>
-          <h2 className="mt-5 font-heading text-3xl font-bold leading-[1.14] text-foreground sm:text-4xl">
-            Love has no <span className="font-serif italic text-gradient">one look.</span>
-          </h2>
-          <p className="mt-4 text-[15px] leading-relaxed text-muted">
-            Abuja Connect Spot welcomes real people from different backgrounds, at home and abroad.
-          </p>
-        </div>
-
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {COMMUNITY_MOMENTS.map((photo) => (
-            <figure
-              key={photo.src}
-              className="overflow-hidden rounded-[1.5rem] border border-border bg-surface shadow-card"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={photo.src}
-                alt={photo.alt}
-                loading="lazy"
-                decoding="async"
-                className="block h-auto w-full"
-              />
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 export function FinalCtaSection() {
   return (

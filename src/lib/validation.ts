@@ -10,6 +10,7 @@ import {
   MIN_AGE,
 } from "@/lib/constants";
 import { isValidPhone, isAdult, sanitizeText } from "@/lib/utils";
+import { COUNTRIES, getStates, getAreasForState } from "@/lib/locations";
 
 const genderValues = GENDERS.map((item) => item.value) as [string, ...string[]];
 const intentValues = INTENTS.map((item) => item.value) as [string, ...string[]];
@@ -40,6 +41,12 @@ export const dobSchema = z
 const areaSchema = z
   .string()
   .refine((value) => (AREA_NAMES as readonly string[]).includes(value), "Choose a valid Abuja neighbourhood.");
+
+const countrySchema = z.string().refine((value) => COUNTRIES.some((c) => c.name === value), "Choose a valid country.");
+const stateSchema = (country: string) =>
+  z.string().refine((value) => getStates(country).some((s) => s.name === value), "Choose a valid state / region.");
+const citySchema = (state: string) =>
+  z.string().refine((value) => getAreasForState(state).some((a) => a.name === value), "Choose a valid city / neighbourhood.");
 
 const interestSchema = z
   .string()
@@ -72,7 +79,11 @@ export const onboardingSchema = z.object({
   dob: dobSchema,
   gender: z.enum(genderValues as [string, ...string[]]),
   looking_for: z.array(z.enum(genderValues as [string, ...string[]])).min(1, "Choose at least one option."),
-  area: areaSchema,
+  area: areaSchema.optional().or(z.literal("")),
+  country: countrySchema.optional().or(z.literal("")),
+  state: z.string().optional().or(z.literal("")),
+  city: z.string().optional().or(z.literal("")),
+  neighbourhood: z.string().optional().or(z.literal("")),
   bio: trimmed(40, 600, "Bio"),
   interests: z.array(interestSchema).min(3, "Pick at least three interests.").max(12, "Choose up to 12 interests."),
   intent: z.enum(intentValues as [string, ...string[]]),
@@ -91,6 +102,10 @@ export const profileUpdateSchema = z.object({
   display_name: trimmed(2, 40, "Display name").optional(),
   bio: z.string().trim().min(40, "Your bio needs a little more detail.").max(600).optional(),
   area: areaSchema.optional(),
+  country: countrySchema.optional(),
+  state: z.string().optional(),
+  city: z.string().optional(),
+  neighbourhood: z.string().optional(),
   occupation: z.string().trim().max(80).optional(),
   religion: religionSchema.optional(),
   education: educationSchema.optional(),
@@ -141,6 +156,7 @@ export const contactSchema = z.object({
 
 export const paymentInitSchema = z.object({
   plan_code: z.string().trim().min(3).max(60),
+  currency: z.string().trim().toUpperCase().optional(),
 });
 
 export const verificationSchema = z.object({

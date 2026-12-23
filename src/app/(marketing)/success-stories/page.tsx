@@ -80,7 +80,7 @@ export default async function SuccessStoriesPage() {
                     <Badge variant="soft">{story.area ?? "Abuja"}</Badge>
                     <Badge variant="success">Consent on file</Badge>
                   </div>
-                  <p className="mt-5 font-serif text-lg leading-relaxed text-white/95">
+                  <p className="mt-5 font-serif text-lg leading-relaxed text-foreground/95">
                     “{story.story}”
                   </p>
                   <p className="mt-5 text-sm font-semibold text-primary-soft">{story.couple_names}</p>
@@ -90,12 +90,12 @@ export default async function SuccessStoriesPage() {
             </div>
           )}
 
-          <div className="mx-auto mt-12 max-w-3xl rounded-card border border-white/10 bg-surface/50 p-6 sm:p-8">
+          <div className="mx-auto mt-12 max-w-3xl rounded-card border border-border bg-surface/50 p-6 sm:p-8">
             <div className="flex items-center gap-3">
               <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary">
                 <HeartHandshake className="size-5" aria-hidden="true" />
               </span>
-              <h2 className="font-heading text-xl font-bold text-white">Our consent standard</h2>
+              <h2 className="font-heading text-xl font-bold text-foreground">Our consent standard</h2>
             </div>
             <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-muted">
               <li>· Both people confirm in writing that the story and names may be published.</li>

@@ -13,11 +13,11 @@ function resolveSiteUrl() {
 }
 
 export const SITE = {
-  name: "Abuja Connect Spot",
-  shortName: "ACS",
-  tagline: "Real people. Real conversations.",
+  name: "Abuja Hook Spot",
+  shortName: "AHS",
+  tagline: "Where love meets Nigeria and beyond.",
   description:
-    "A verification-first dating space for adults in Abuja and beyond. Meet intentional singles through real profiles, private chat and in-app video dates.",
+    "A verification-first dating space for adults in Nigeria, United States, United Kingdom, Canada, Ghana, South Africa and other supported countries. Meet intentional singles through real profiles, private chat and in-app video dates.",
   url: resolveSiteUrl(),
   email: "support@abujaconnectspot.com",
   locale: "en_NG",
@@ -213,10 +213,10 @@ export const ICEBREAKERS = [
 
 export const PUBLIC_NAV = [
   { href: "/", label: "Home" },
-  { href: "/how-it-works", label: "How it works" },
-  { href: "/areas", label: "Areas" },
-  { href: "/pricing", label: "Pricing" },
+  { href: "/matches", label: "Matches" },
+  { href: "/stories", label: "Stories" },
   { href: "/safety", label: "Safety" },
+  { href: "/success-stories", label: "Success Stories" },
 ] as const;
 
 export const FOOTER_LINKS = {

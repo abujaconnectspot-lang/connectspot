@@ -3,6 +3,7 @@ import { paymentInitSchema } from "@/lib/validation";
 import { getPlanByCode } from "@/lib/data/plans";
 import { getPaymentProvider, paymentReference, planPaystackCode } from "@/lib/paystack";
 import { isPaystackConfigured, serverEnv } from "@/lib/server/env";
+import { getExchangeRates, convertBaseAmountToCurrency, PAYSTACK_SUPPORTED_CURRENCIES } from "@/lib/currencies";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
 export const dynamic = "force-dynamic";
@@ -12,7 +13,11 @@ export async function POST(request: Request) {
     const session = await getApiSession();
     if (!session.access.isOnboarded) throw new ApiError("Finish your profile before subscribing.", 403);
 
-    const { plan_code } = paymentInitSchema.parse(await readJson(request));
+    const { plan_code, currency: currencyRaw } = paymentInitSchema.parse(await readJson(request));
+    const currency = (currencyRaw ?? "NGN").toUpperCase();
+    if (!PAYSTACK_SUPPORTED_CURRENCIES.includes(currency as never)) {
+      throw new ApiError("That currency is not supported for payments.", 422);
+    }
     const plan = await getPlanByCode(plan_code);
     if (!plan || !plan.active) {
       throw new ApiError("That membership plan is not available.", 422);
@@ -25,12 +30,15 @@ export async function POST(request: Request) {
     }
 
     const reference = paymentReference(session.user.id);
+    const rates = await getExchangeRates();
+    const amountInCurrency = convertBaseAmountToCurrency(plan.amount_kobo, currency, rates);
     const admin = createSupabaseAdminClient();
     const { error: paymentError } = await admin.from("payments").insert({
       user_id: session.user.id,
       reference,
       amount_kobo: plan.amount_kobo,
-      currency: "NGN",
+      amount: amountInCurrency,
+      currency,
       status: "pending",
       plan_code: plan.code,
     });
@@ -40,7 +48,8 @@ export async function POST(request: Request) {
     try {
       const result = await provider.initialize({
         email: session.user.email ?? "",
-        amountKobo: plan.amount_kobo,
+        amount: Math.round(amountInCurrency * 100),
+        currency,
         reference,
         callbackUrl: `${serverEnv.siteUrl}/api/billing/verify?reference=${encodeURIComponent(reference)}`,
         planCode: planPaystackCode(plan),
@@ -48,6 +57,7 @@ export async function POST(request: Request) {
           user_id: session.user.id,
           plan_code: plan.code,
           plan_id: plan.id,
+          currency,
         },
       });
 

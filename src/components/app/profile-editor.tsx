@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Field, Input, Select, Textarea } from "@/components/ui/form";
+import { LocationCascade } from "@/components/locations/LocationCascade";
 import { Switch } from "@/components/ui/switch";
 import { useToast } from "@/components/ui/toast";
 import { ABUJA_AREAS, EDUCATION_LEVELS, GENDERS, INTENTS, INTERESTS, MAX_PHOTOS, RELIGIONS } from "@/lib/constants";
@@ -18,6 +19,10 @@ export interface ProfileFormState {
   display_name: string;
   bio: string;
   area: string;
+  country: string;
+  state: string;
+  city: string;
+  neighbourhood: string;
   occupation: string;
   religion: string;
   education: string;
@@ -34,6 +39,10 @@ export function toProfileForm(profile: Profile): ProfileFormState {
     display_name: profile.display_name ?? "",
     bio: profile.bio ?? "",
     area: profile.area ?? ABUJA_AREAS[0].name,
+    country: profile.country ?? "",
+    state: profile.state ?? "",
+    city: profile.city ?? profile.area ?? "",
+    neighbourhood: profile.neighbourhood ?? profile.area ?? "",
     occupation: profile.occupation ?? "",
     religion: profile.religion ?? "",
     education: profile.education ?? "",
@@ -97,7 +106,11 @@ export function ProfileEditor({
     const payload: Record<string, unknown> = {
       display_name: form.display_name.trim(),
       bio: form.bio.trim(),
-      area: form.area,
+      area: form.city || form.area,
+      country: form.country,
+      state: form.state,
+      city: form.city,
+      neighbourhood: form.neighbourhood,
       interests: form.interests,
       intent: form.intent,
       looking_for: form.looking_for,
@@ -358,14 +371,17 @@ export function ProfileEditor({
                   onChange={(event) => update("display_name", event.target.value)}
                 />
               </Field>
-              <Field label="Location" htmlFor="profile-area">
-                <Select id="profile-area" value={form.area} onChange={(event) => update("area", event.target.value)}>
-                  {ABUJA_AREAS.map((area) => (
-                    <option key={area.name} value={area.name}>
-                      {area.name}
-                    </option>
-                  ))}
-                </Select>
+              <Field label="Location" htmlFor="profile-location">
+                <LocationCascade
+                  value={{ country: form.country, state: form.state, city: form.city, neighbourhood: form.neighbourhood }}
+                  onChange={(next) => {
+                    update("country", next.country);
+                    update("state", next.state);
+                    update("city", next.city);
+                    update("neighbourhood", next.neighbourhood);
+                    update("area", next.city || form.area);
+                  }}
+                />
               </Field>
             </div>
 

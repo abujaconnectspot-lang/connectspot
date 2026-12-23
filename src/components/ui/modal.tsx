@@ -91,7 +91,7 @@ export function Modal({
       {open ? (
         <div className="fixed inset-0 z-[100] flex items-end justify-center p-0 sm:items-center sm:p-6">
           <motion.div
-            className="absolute inset-0 bg-black/75 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -107,7 +107,7 @@ export function Modal({
             aria-describedby={description ? descriptionId : undefined}
             tabIndex={-1}
             className={cn(
-              "relative z-10 max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl border border-white/10 bg-surface p-6 shadow-2xl outline-none sm:rounded-3xl sm:p-7",
+              "relative z-10 max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl border border-border bg-surface p-6 shadow-2xl outline-none sm:rounded-3xl sm:p-7",
               widths[size],
               className,
             )}
@@ -118,7 +118,7 @@ export function Modal({
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h2 id={titleId} className="font-heading text-xl font-bold text-white">
+                <h2 id={titleId} className="font-heading text-xl font-bold text-foreground">
                   {title}
                 </h2>
                 {description ? (
@@ -131,7 +131,7 @@ export function Modal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close dialog"
-                className="grid size-9 shrink-0 place-items-center rounded-full border border-white/10 text-muted transition hover:bg-white/5 hover:text-white"
+                className="grid size-9 shrink-0 place-items-center rounded-full border border-border text-muted transition hover:bg-surface-2/70 hover:text-foreground"
               >
                 <X className="size-4" />
               </button>

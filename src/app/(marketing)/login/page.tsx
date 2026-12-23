@@ -25,7 +25,7 @@ export default function LoginPage() {
         <div className="lg:sticky lg:top-28">
           <Logo showTagline />
           <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.24em] text-primary">Welcome back</p>
-          <h1 className="mt-3 font-heading text-4xl font-bold leading-tight text-white sm:text-5xl">
+          <h1 className="mt-3 font-heading text-4xl font-bold leading-tight text-foreground sm:text-5xl">
             Good to see you{" "}
             <span className="font-serif italic text-gradient">again</span>.
           </h1>

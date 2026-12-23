@@ -70,6 +70,7 @@ export async function POST(request: Request) {
             userId,
             reference: data.reference,
             amountKobo: Number(data.amount ?? 0),
+            amount: Number(data.amount ?? 0) / 100,
             currency: data.currency ?? "NGN",
             planCode: data.metadata?.plan_code ?? null,
             paidAt: data.paid_at ?? null,

@@ -17,6 +17,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SectionHeading } from "@/components/ui/feedback";
 import { MONEY_BACK_DAYS, SITE } from "@/lib/constants";
+import { CurrencySelector } from "@/components/marketing/currency-selector";
 import { getActivePlans } from "@/lib/data/plans";
 import { getSiteSettings } from "@/lib/data/settings";
 import { formatNaira, absoluteUrl } from "@/lib/utils";
@@ -34,13 +35,15 @@ export const metadata: Metadata = {
 };
 
 const included = [
+  "Access to compatible matches",
+  "Private messaging",
+  "Video dating",
+  "Verified profiles",
+  "Location-based matching",
   "Unlimited discovery and advanced filters",
   "Private, real-time chat with matches",
-  "See who liked you",
   "In-app video dates",
-  "Verified-only filtering",
   "Human moderation and scam checks",
-  "Control your visibility and online status",
   "Cancel any time from Billing",
 ];
 
@@ -148,6 +151,9 @@ export default async function PricingPage() {
 
       <section className="py-16 sm:py-20">
         <div className="container-page">
+          <div className="mb-6">
+            <CurrencySelector />
+          </div>
           <div className={`grid gap-4 ${visiblePlans.length > 1 ? "lg:grid-cols-3" : "mx-auto max-w-xl"}`}>
             {visiblePlans.map((plan, index) => {
               const featured = plan.interval === "monthly" || index === 0;

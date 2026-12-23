@@ -39,7 +39,7 @@ export function AnnouncementBanner({ announcement }: { announcement: Announcemen
           {announcement.href ? (
             <Link
               href={announcement.href}
-              className="ml-2 font-semibold underline decoration-primary/50 underline-offset-2 hover:text-white"
+              className="ml-2 font-semibold underline decoration-primary/50 underline-offset-2 hover:text-foreground"
             >
               {announcement.linkLabel ?? "Learn more"}
             </Link>
@@ -48,7 +48,7 @@ export function AnnouncementBanner({ announcement }: { announcement: Announcemen
         <button
           type="button"
           onClick={dismiss}
-          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-primary-soft/70 transition hover:bg-white/10 hover:text-white"
+          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-primary-soft/70 transition hover:bg-surface-2/70 hover:text-foreground"
           aria-label="Dismiss announcement"
         >
           <X className="size-4" />

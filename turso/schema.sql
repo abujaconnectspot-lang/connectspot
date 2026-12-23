@@ -84,6 +84,19 @@ CREATE TABLE IF NOT EXISTS areas (
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 );
 
+CREATE TABLE IF NOT EXISTS countries (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+);
+
+CREATE TABLE IF NOT EXISTS regions (
+  id TEXT PRIMARY KEY,
+  country_id TEXT NOT NULL REFERENCES countries(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+);
+
 CREATE TABLE IF NOT EXISTS profiles (
   id                      TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
   display_name            TEXT,
@@ -92,6 +105,10 @@ CREATE TABLE IF NOT EXISTS profiles (
   looking_for             TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(looking_for)),
   bio                     TEXT,
   area                    TEXT REFERENCES areas(name) ON UPDATE CASCADE ON DELETE SET NULL,
+  country TEXT,
+  state TEXT,
+  city TEXT,
+  neighbourhood TEXT,
   intent                  TEXT CHECK (intent IN ('serious','casual','friendship','marriage')),
   religion                TEXT,
   education               TEXT,
@@ -320,6 +337,7 @@ CREATE TABLE IF NOT EXISTS payments (
   subscription_id TEXT REFERENCES subscriptions(id) ON DELETE SET NULL,
   reference       TEXT NOT NULL UNIQUE,
   amount_kobo     INTEGER NOT NULL CHECK (amount_kobo >= 0),
+  amount REAL,
   currency        TEXT NOT NULL DEFAULT 'NGN',
   status          TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','success','failed','refunded')),
   plan_code       TEXT,

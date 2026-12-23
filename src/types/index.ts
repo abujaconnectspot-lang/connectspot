@@ -34,6 +34,10 @@ export interface Profile {
   looking_for: Gender[];
   bio: string | null;
   area: string | null;
+  country: string | null;
+  state: string | null;
+  city: string | null;
+  neighbourhood: string | null;
   intent: Intent | null;
   religion: string | null;
   education: string | null;
@@ -63,6 +67,10 @@ export interface PublicProfile {
   gender: Gender | null;
   bio: string | null;
   area: string | null;
+  country: string | null;
+  state: string | null;
+  city: string | null;
+  neighbourhood: string | null;
   intent: Intent | null;
   religion: string | null;
   education: string | null;
@@ -142,6 +150,7 @@ export interface Payment {
   subscription_id: string | null;
   reference: string;
   amount_kobo: number;
+  amount?: number | null;
   currency: string;
   status: PaymentStatus;
   plan_code: string | null;
@@ -307,6 +316,10 @@ export interface DiscoverFilters {
   onlineNow?: boolean;
   distanceKm?: number;
   query?: string;
+  country?: string;
+  state?: string;
+  city?: string;
+  neighbourhood?: string;
 }
 
 export interface DiscoverCandidate extends PublicProfile {

@@ -106,7 +106,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                     >
                       <Icon className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-semibold text-white">{item.title}</p>
+                        <p className="text-sm font-semibold text-foreground">{item.title}</p>
                         {item.description ? (
                           <p className="mt-0.5 text-xs leading-relaxed text-muted">{item.description}</p>
                         ) : null}
@@ -114,7 +114,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                       <button
                         type="button"
                         onClick={() => dismiss(item.id)}
-                        className="rounded-full p-1 text-muted transition hover:bg-white/10 hover:text-white"
+                        className="rounded-full p-1 text-muted transition hover:bg-surface-2/70 hover:text-foreground"
                         aria-label="Dismiss notification"
                       >
                         <X className="size-3.5" />

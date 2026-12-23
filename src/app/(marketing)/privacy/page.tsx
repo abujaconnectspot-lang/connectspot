@@ -39,7 +39,7 @@ export default function PrivacyPage() {
         <div className="mx-auto max-w-3xl space-y-9">
           <LegalTemplateNotice updated={LEGAL_VERSION} />
 
-          <div className="prose-brand rounded-card border border-white/10 bg-surface/40 p-5 text-sm">
+          <div className="prose-brand rounded-card border border-border bg-surface/40 p-5 text-sm">
             <p>
               <strong>Quick summary:</strong> we collect the information needed to run a verified
               dating platform, protect members and take payments. We do not sell your personal data.
@@ -298,7 +298,7 @@ export default function PrivacyPage() {
             </p>
           </LegalSection>
 
-          <div className="flex flex-wrap gap-3 border-t border-white/8 pt-8">
+          <div className="flex flex-wrap gap-3 border-t border-border pt-8">
             <ButtonLink href="/terms" variant="outline">
               Terms of Service
             </ButtonLink>

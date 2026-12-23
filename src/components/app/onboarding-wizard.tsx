@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, Check, ImagePlus, Loader2, Trash2 } from "lucide
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Checkbox, Field, Input, Select, Textarea } from "@/components/ui/form";
+import { LocationCascade } from "@/components/locations/LocationCascade";
 import { useToast } from "@/components/ui/toast";
 import {
   ABUJA_AREAS,
@@ -46,7 +47,10 @@ export function OnboardingWizard({
   const [dob, setDob] = useState("");
   const [gender, setGender] = useState<Gender | "">("");
   const [lookingFor, setLookingFor] = useState<Gender[]>([]);
-  const [area, setArea] = useState("");
+  const [country, setCountry] = useState("");
+  const [state, setState] = useState("");
+  const [city, setCity] = useState("");
+  const [neighbourhood, setNeighbourhood] = useState("");
   const [intent, setIntent] = useState<Intent | "">("");
   const [religion, setReligion] = useState("");
   const [education, setEducation] = useState("");
@@ -77,7 +81,7 @@ export function OnboardingWizard({
       if (lookingFor.length === 0) return "Choose who you would like to meet.";
     }
     if (index === 1) {
-      if (!area) return "Choose your location.";
+      if (!city) return "Choose your location.";
       if (!intent) return "Choose what you are looking for.";
     }
     if (index === 2) {
@@ -153,7 +157,11 @@ export function OnboardingWizard({
           dob,
           gender,
           looking_for: lookingFor,
-          area,
+          area: city,
+          country,
+          state,
+          city,
+          neighbourhood,
           bio,
           interests,
           intent,
@@ -249,15 +257,16 @@ export function OnboardingWizard({
         {step === 1 ? (
           <div className="space-y-5">
             <StepHeading title="About you" body="Your location and intention help us rank better matches." />
-            <Field label="Abuja neighbourhood" htmlFor="area" hint="Only your neighbourhood is ever shown — never your exact location.">
-              <Select id="area" value={area} onChange={(e) => setArea(e.target.value)}>
-                <option value="">Select your location</option>
-                {ABUJA_AREAS.map((option) => (
-                  <option key={option.name} value={option.name}>
-                    {option.name}
-                  </option>
-                ))}
-              </Select>
+            <Field label="Location" htmlFor="location" hint="Only your neighbourhood is ever shown — never your exact location.">
+              <LocationCascade
+                value={{ country, state, city, neighbourhood }}
+                onChange={(next) => {
+                  setCountry(next.country);
+                  setState(next.state);
+                  setCity(next.city);
+                  setNeighbourhood(next.neighbourhood);
+                }}
+              />
             </Field>
             <Field label="What are you looking for?" htmlFor="intent">
               <Select id="intent" value={intent} onChange={(e) => setIntent(e.target.value as Intent)}>
@@ -427,7 +436,7 @@ export function OnboardingWizard({
             <StepHeading title="Review & finish" body="Check the details below, then accept the terms to publish your profile." />
             <dl className="grid gap-3 rounded-2xl border border-white/10 bg-white/[0.02] p-4 text-sm sm:grid-cols-2">
               <Summary label="Name" value={displayName} />
-              <Summary label="Location" value={area} />
+              <Summary label="Location" value={neighbourhood || city} />
               <Summary label="Looking for" value={INTENTS.find((item) => item.value === intent)?.short ?? intent} />
               <Summary label="Photos" value={`${photos.length} uploaded`} />
               <Summary label="Age range" value={`${ageMin}–${ageMax}`} />

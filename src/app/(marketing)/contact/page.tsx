@@ -43,7 +43,7 @@ export default function ContactPage() {
       <section className="py-16 sm:py-20">
         <div className="container-page grid gap-8 lg:grid-cols-[1fr_0.7fr] lg:gap-12">
           <Card className="p-6 sm:p-8">
-            <h2 className="font-heading text-2xl font-bold text-white">Send us a message</h2>
+            <h2 className="font-heading text-2xl font-bold text-foreground">Send us a message</h2>
             <p className="mt-1.5 text-sm leading-relaxed text-muted">
               Do not include passwords or full card details. For safety reports, include the
               approximate time and the account involved.
@@ -58,7 +58,7 @@ export default function ContactPage() {
               <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary">
                 <Mail className="size-5" aria-hidden="true" />
               </span>
-              <h3 className="mt-4 text-sm font-bold text-white">Email</h3>
+              <h3 className="mt-4 text-sm font-bold text-foreground">Email</h3>
               <a
                 href={`mailto:${serverEnv.supportEmail}`}
                 className="mt-1 block text-sm text-primary-soft underline decoration-primary/40 underline-offset-4"
@@ -75,13 +75,13 @@ export default function ContactPage() {
               <span className="grid size-10 place-items-center rounded-xl bg-success/10 text-success">
                 <ShieldCheck className="size-5" aria-hidden="true" />
               </span>
-              <h3 className="mt-4 text-sm font-bold text-white">Safety reports</h3>
+              <h3 className="mt-4 text-sm font-bold text-foreground">Safety reports</h3>
               <p className="mt-1 text-xs leading-relaxed text-muted">
                 Report from inside the app wherever possible so we have the account and message
                 context. If you cannot sign in, email us with “SAFETY” in the subject.
               </p>
               <p className="mt-2 text-xs leading-relaxed text-muted">
-                In immediate danger, call <span className="font-semibold text-white">112</span>.
+                In immediate danger, call <span className="font-semibold text-foreground">112</span>.
               </p>
             </Card>
 
@@ -89,7 +89,7 @@ export default function ContactPage() {
               <span className="grid size-10 place-items-center rounded-xl bg-warning/10 text-warning">
                 <MapPin className="size-5" aria-hidden="true" />
               </span>
-              <h3 className="mt-4 text-sm font-bold text-white">Based in Abuja</h3>
+              <h3 className="mt-4 text-sm font-bold text-foreground">Based in Abuja</h3>
               <p className="mt-1 text-xs leading-relaxed text-muted">
                 Abuja Connect Spot serves the Federal Capital Territory. We do not operate walk-in
                 offices or accept cash payments.
@@ -100,7 +100,7 @@ export default function ContactPage() {
               <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary">
                 <MessageSquare className="size-5" aria-hidden="true" />
               </span>
-              <h3 className="mt-4 text-sm font-bold text-white">Privacy requests</h3>
+              <h3 className="mt-4 text-sm font-bold text-foreground">Privacy requests</h3>
               <p className="mt-1 text-xs leading-relaxed text-muted">
                 You can export or delete your data from Settings. For a formal NDPA request, email
                 support with “PRIVACY” in the subject and we will verify your identity first.

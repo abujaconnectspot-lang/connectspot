@@ -7,7 +7,8 @@ const PAYSTACK_BASE = "https://api.paystack.co";
 
 export interface InitializePaymentInput {
   email: string;
-  amountKobo: number;
+  amount: number;
+  currency: string;
   reference: string;
   callbackUrl: string;
   planCode?: string | null;
@@ -83,11 +84,11 @@ export const paystackProvider: PaymentProvider = {
       method: "POST",
       body: JSON.stringify({
         email: input.email,
-        amount: input.amountKobo,
+        amount: input.amount,
         reference: input.reference,
         callback_url: input.callbackUrl,
         plan: input.planCode || undefined,
-        currency: "NGN",
+        currency: input.currency,
         channels: ["card", "bank", "ussd", "bank_transfer", "mobile_money"],
         metadata: input.metadata ?? {},
       }),

@@ -4,6 +4,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { isSupabaseAdminConfigured } from "@/lib/server/env";
 import { signedUrlMap, STORAGE_BUCKETS } from "@/lib/storage";
 import { distanceBand } from "@/lib/utils";
+import { matchesLocationFilter } from "@/lib/locations";
 import type {
   ChatMessage,
   DiscoverCandidate,
@@ -104,6 +105,10 @@ function toCandidate(
     gender: (row.gender as PublicProfile["gender"]) ?? null,
     bio: (row.bio as string | null) ?? null,
     area: (row.area as string | null) ?? null,
+    country: (row.country as string | null) ?? null,
+    state: (row.state as string | null) ?? null,
+    city: (row.city as string | null) ?? null,
+    neighbourhood: (row.neighbourhood as string | null) ?? null,
     intent: (row.intent as PublicProfile["intent"]) ?? null,
     religion: (row.religion as string | null) ?? null,
     education: (row.education as string | null) ?? null,
@@ -158,9 +163,26 @@ export async function getDiscoverCandidates(
   if (!data || data.length === 0) return [];
 
   const rows = data as Array<Record<string, unknown>>;
-  const photos = await photosByUser(rows.map((row: any) => row.id as string));
+  const filtered = rows.filter((row: any) =>
+    matchesLocationFilter(
+      {
+        area: row.area as string | null,
+        country: row.country as string | null,
+        state: row.state as string | null,
+        city: row.city as string | null,
+        neighbourhood: row.neighbourhood as string | null,
+      },
+      {
+        country: filters.country,
+        state: filters.state,
+        city: filters.city,
+        neighbourhood: filters.neighbourhood,
+      },
+    ),
+  );
+  const photos = await photosByUser(filtered.map((row: any) => row.id as string));
 
-  return rows.map((row: any) => toCandidate(row, photos.get(row.id as string) ?? []));
+  return filtered.map((row: any) => toCandidate(row, photos.get(row.id as string) ?? []));
 }
 
 export async function getPublicProfile(userId: string): Promise<PublicProfile | null> {

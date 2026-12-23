@@ -23,6 +23,7 @@ export interface RecordPaymentInput {
   userId: string;
   reference: string;
   amountKobo: number;
+  amount?: number | null;
   currency?: string | null;
   planCode?: string | null;
   paidAt?: string | null;
@@ -48,6 +49,7 @@ export async function recordSuccessfulPayment({
   userId,
   reference,
   amountKobo,
+  amount = null,
   currency = "NGN",
   planCode,
   paidAt,
@@ -122,6 +124,7 @@ export async function recordSuccessfulPayment({
     subscription_id: subscription.id as string,
     reference,
     amount_kobo: amountKobo,
+    amount: amount ?? null,
     currency: currency || "NGN",
     status: "success" as const,
     plan_code: planCode ?? null,

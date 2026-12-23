@@ -61,7 +61,7 @@ export function StatCard({
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-muted-2">{label}</p>
-          <p className="mt-2 font-heading text-2xl font-bold text-white">{value}</p>
+          <p className="mt-2 font-heading text-2xl font-bold text-foreground">{value}</p>
           {hint ? <p className="mt-1 text-xs text-muted-2">{hint}</p> : null}
         </div>
         {icon ? (

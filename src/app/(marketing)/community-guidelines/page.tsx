@@ -41,7 +41,7 @@ export default function CommunityGuidelinesPage() {
 
           <div className="rounded-card border border-pink-border bg-primary/[0.05] p-5">
             <p className="text-sm leading-relaxed text-primary-soft">
-              <strong className="text-white">The short version:</strong> be a real person, be 18+,
+              <strong className="text-foreground">The short version:</strong> be a real person, be 18+,
               be honest about what you want, treat people with respect, ask before you escalate, and
               never ask for money. If someone breaks these rules, report them.
             </p>
@@ -167,7 +167,7 @@ export default function CommunityGuidelinesPage() {
             </p>
           </LegalSection>
 
-          <div className="flex flex-wrap gap-3 border-t border-white/8 pt-8">
+          <div className="flex flex-wrap gap-3 border-t border-border pt-8">
             <ButtonLink href="/safety" variant="outline">
               Safety centre
             </ButtonLink>

@@ -44,7 +44,7 @@ export function Accordion({
                 <span className="text-[15px] font-semibold text-foreground">{item.title}</span>
                 <span
                   className={cn(
-                    "grid size-7 shrink-0 place-items-center rounded-full border border-border bg-white/[0.03] text-muted transition-transform duration-300",
+                    "grid size-7 shrink-0 place-items-center rounded-full border border-border bg-surface-2/60 text-muted transition-transform duration-300",
                     isOpen && "rotate-45 border-primary/40 text-primary",
                   )}
                 >

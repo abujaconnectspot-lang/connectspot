@@ -22,10 +22,7 @@ export function Navbar({
   const [scrolled, setScrolled] = useState(false);
   const reduceMotion = useReducedMotion();
 
-  const links = [
-    ...PUBLIC_NAV,
-    ...(showSuccessStories ? [{ href: "/success-stories", label: "Success Stories" }] : []),
-  ];
+  const links = [...PUBLIC_NAV];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -50,7 +47,7 @@ export function Navbar({
       className={cn(
         "sticky top-0 z-50 border-b transition-all duration-300",
         scrolled || open
-          ? "border-border bg-background/90 shadow-[0_16px_50px_-38px_rgba(74,30,50,0.45)] backdrop-blur-xl"
+          ? "border-border bg-background/90 shadow-glow backdrop-blur-xl"
           : "border-transparent bg-background/70",
       )}
     >
@@ -91,7 +88,7 @@ export function Navbar({
                 Login
               </ButtonLink>
               <ButtonLink href="/join" size="sm">
-                Join now
+                Join Now
               </ButtonLink>
             </>
           )}
@@ -141,13 +138,13 @@ export function Navbar({
                       Login
                     </ButtonLink>
                     <ButtonLink href="/join" onClick={() => setOpen(false)}>
-                      Join now
+                      Join Now
                     </ButtonLink>
                   </>
                 )}
               </div>
               <p className="mt-4 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-2">
-                18+ only · Abuja and beyond
+                18+ only · Nigeria & beyond
               </p>
             </div>
           </motion.div>

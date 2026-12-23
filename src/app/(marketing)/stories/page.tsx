@@ -81,19 +81,19 @@ export default async function StoriesPage() {
               {featured ? (
                 <Link
                   href={`/stories/${featured.slug}`}
-                  className="group grid overflow-hidden rounded-card border border-white/10 bg-surface/60 transition hover:border-primary/35 lg:grid-cols-[0.9fr_1.1fr]"
+                  className="group grid overflow-hidden rounded-card border border-border bg-surface/60 transition hover:border-primary/35 lg:grid-cols-[0.9fr_1.1fr]"
                 >
                   <div className={`relative min-h-56 bg-gradient-to-br ${featured.cover_gradient ?? "from-primary/30 to-surface"}`}>
                     <div className="absolute inset-0 pattern-dots opacity-20" aria-hidden="true" />
                     <div className="absolute inset-x-6 bottom-6">
                       <Badge variant="soft">{featured.category}</Badge>
-                      <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60">
+                      <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground/60">
                         Featured guide
                       </p>
                     </div>
                   </div>
                   <div className="p-6 sm:p-8">
-                    <h2 className="font-heading text-2xl font-bold leading-tight text-white transition group-hover:text-primary-soft sm:text-3xl">
+                    <h2 className="font-heading text-2xl font-bold leading-tight text-foreground transition group-hover:text-primary-soft sm:text-3xl">
                       {featured.title}
                     </h2>
                     <p className="mt-3 text-sm leading-relaxed text-muted">{featured.excerpt}</p>
@@ -117,7 +117,7 @@ export default async function StoriesPage() {
                     <Link
                       key={story.id}
                       href={`/stories/${story.slug}`}
-                      className="group overflow-hidden rounded-card border border-white/10 bg-surface/60 transition hover:border-primary/35"
+                      className="group overflow-hidden rounded-card border border-border bg-surface/60 transition hover:border-primary/35"
                     >
                       <div className={`relative h-32 bg-gradient-to-br ${story.cover_gradient ?? "from-primary/30 to-surface"}`}>
                         <div className="absolute inset-0 pattern-dots opacity-15" aria-hidden="true" />
@@ -126,7 +126,7 @@ export default async function StoriesPage() {
                         </div>
                       </div>
                       <div className="p-5">
-                        <h3 className="text-base font-bold leading-snug text-white transition group-hover:text-primary-soft">
+                        <h3 className="text-base font-bold leading-snug text-foreground transition group-hover:text-primary-soft">
                           {story.title}
                         </h3>
                         <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-muted">
@@ -141,10 +141,10 @@ export default async function StoriesPage() {
             </>
           )}
 
-          <div className="mt-12 rounded-card border border-white/10 bg-surface/50 p-6 text-center">
+          <div className="mt-12 rounded-card border border-border bg-surface/50 p-6 text-center">
             <p className="text-sm leading-relaxed text-muted">
               These guides are editorial content, not member testimonials or professional advice. For
-              immediate safety concerns, call <span className="font-semibold text-white">112</span>.
+              immediate safety concerns, call <span className="font-semibold text-foreground">112</span>.
             </p>
             <div className="mt-4 flex flex-wrap justify-center gap-3">
               <ButtonLink href="/safety" variant="surface">

@@ -10,8 +10,8 @@ const badgeStyles: Record<BadgeVariant, string> = {
   success: "bg-success/12 text-success border border-success/25",
   warning: "bg-warning/12 text-warning border border-warning/25",
   danger: "bg-danger/12 text-danger border border-danger/25",
-  neutral: "bg-white/[0.06] text-muted border border-white/10",
-  outline: "border border-white/15 text-muted",
+  neutral: "bg-surface-3/60 text-muted border border-border",
+  outline: "border border-border text-muted",
 };
 
 export function Badge({

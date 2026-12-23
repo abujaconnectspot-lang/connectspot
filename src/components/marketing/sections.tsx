@@ -101,13 +101,15 @@ export function Hero() {
 
       <div className="container-page relative grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
         <div className="max-w-2xl">
-          <PillBadge>Verification-first dating · Abuja and beyond</PillBadge>
+          <PillBadge>Verification-first dating · Abuja, Lagos & beyond</PillBadge>
 
-          <h1 className="mt-6 font-heading text-[2.6rem] font-bold leading-[1.06] tracking-[-0.04em] text-foreground sm:text-6xl lg:text-[4rem]">
-            Meet someone real.
-            <br />
-            <span className="font-serif font-medium italic text-gradient">Go on a real date.</span>
-          </h1>
+ <h1 className="mt-6 font-heading text-[2.6rem] font-bold leading-[1.06] tracking-[-0.04em] text-foreground sm:text-6xl lg:text-[4rem]">
+ Abuja Hook Spot
+ <br />
+ <span className="font-serif font-medium italic text-gradient">Where Love Meets</span>
+ <br />
+ Abuja, Lagos &amp; Beyond
+ </h1>
 
           <p className="mt-6 max-w-xl text-[15.5px] leading-relaxed text-muted sm:text-lg">
             A calm space for adults who are tired of swipe apps. See honest profiles, talk privately
@@ -141,6 +143,7 @@ export function Hero() {
  <div className="relative aspect-[4/5] w-full">
  <img src="/images/site/hero-couple-1.webp" alt="Couple enjoying a romantic outdoor dinner" className="absolute left-0 top-0 h-[78%] w-[62%] rounded-3xl border-2 border-pink-400/40 object-cover shadow-glow transition hover:scale-[1.02]" />
  <img src="/images/site/hero-couple-2.webp" alt="Couple together at sunset on the beach" className="absolute bottom-0 right-0 h-[78%] w-[62%] rounded-3xl border-2 border-pink-400/40 object-cover shadow-glow transition hover:scale-[1.02]" />
+ </div>
  </div>
  </div>
       <div className="container-page relative mt-14 sm:mt-20">

@@ -137,75 +137,12 @@ export function Hero() {
           </p>
         </div>
 
-        <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-          <Card className="relative overflow-hidden rounded-[2rem] border-pink-border bg-surface shadow-glow" aria-label="Illustrative product preview with sample profiles">
-            <div className="flex items-center justify-between border-b border-border bg-surface-2/80 px-5 py-4">
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
-                  Discovery · sample
-                </p>
-                <p className="mt-1 text-sm font-bold text-foreground">People with clear intentions</p>
-              </div>
-              <Badge variant="soft">Preview</Badge>
-            </div>
-
-            <div className="divide-y divide-border px-4 sm:px-5">
-              {samples.map((sample) => (
-                <div key={sample.name} className="flex items-center gap-3.5 py-4">
-                  <SampleAvatar initials={sample.initials} tone={sample.tone} />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                      <p className="text-sm font-bold text-foreground">{sample.name}</p>
-                      <VerifiedBadge />
-                    </div>
-                    <p className="mt-0.5 flex items-center gap-1 text-[11px] text-muted">
-                      <MapPin className="size-3" aria-hidden="true" />
-                      {sample.detail}
-                    </p>
-                    <p className="mt-1 text-[11px] text-muted-2">{sample.interests}</p>
-                  </div>
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full border border-border text-primary">
-                    <HeartHandshake className="size-3.5" aria-hidden="true" />
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            <div className="border-t border-border bg-surface-2/60 px-5 py-4">
-              <div className="flex items-start gap-2.5">
-                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary/12 text-primary">
-                  <Video className="size-4" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-xs font-semibold text-foreground">Video date, when you are ready</p>
-                  <p className="mt-0.5 text-[11px] leading-relaxed text-muted">
-                    A private room for two, before you meet in person.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </Card>
-
-          <p className="mt-3 text-center text-[10px] text-muted-2">
-            Sample profiles are illustrative. They are not real members.
-          </p>
-
-          <div className="absolute -left-3 top-20 hidden rounded-2xl border border-pink-border bg-surface px-3.5 py-3 shadow-card sm:block">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="size-4 text-success" aria-hidden="true" />
-              <p className="text-[11px] font-semibold text-foreground">Selfie checked by a human</p>
-            </div>
-          </div>
-
-          <div className="absolute -right-2 bottom-24 hidden rounded-2xl border border-border bg-surface px-3.5 py-3 shadow-card sm:block">
-            <div className="flex items-center gap-2">
-              <Lock className="size-4 text-primary" aria-hidden="true" />
-              <p className="text-[11px] font-semibold text-foreground">Exact location never shown</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
+ <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+ <div className="relative aspect-[4/5] w-full">
+ <img src="/images/site/hero-couple-1.webp" alt="Couple enjoying a romantic outdoor dinner" className="absolute left-0 top-0 h-[78%] w-[62%] rounded-3xl border-2 border-pink-400/40 object-cover shadow-glow transition hover:scale-[1.02]" />
+ <img src="/images/site/hero-couple-2.webp" alt="Couple together at sunset on the beach" className="absolute bottom-0 right-0 h-[78%] w-[62%] rounded-3xl border-2 border-pink-400/40 object-cover shadow-glow transition hover:scale-[1.02]" />
+ </div>
+ </div>
       <div className="container-page relative mt-14 sm:mt-20">
         <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
           <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted-2">Start in</span>

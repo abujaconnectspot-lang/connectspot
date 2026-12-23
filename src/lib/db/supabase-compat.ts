@@ -288,13 +288,23 @@ class QueryBuilder {
       return { data: null, error: null };
     }
 
-    if (this.state.action === "upsert") {
+    const hasIdColumnCache = new Map<string, boolean>();
+async function tableHasIdColumn(table: string): Promise<boolean> {
+  if (hasIdColumnCache.has(table)) return hasIdColumnCache.get(table)!;
+  const rows = await dbQuery(`PRAGMA table_info(${table})`, []);
+  const has = rows.some((r: any) => r.name === "id");
+  hasIdColumnCache.set(table, has);
+  return has;
+}
+
+if (this.state.action === "upsert") {
       const rows = Array.isArray(this.state.values) ? this.state.values : [this.state.values ?? {}];
       const conflict = (this.state.upsertConflict ?? "id").split(",").map((s) => s.trim()).filter(Boolean);
       const out: Row[] = [];
       for (const row of rows) {
         const record = { ...row } as Row;
-        if (!record.id && !conflict.includes("id")) record.id = randomUUID();
+        const hasId = await tableHasIdColumn(table);
+if (!record.id && !conflict.includes("id") && hasId) record.id = randomUUID();
         const keys = Object.keys(record);
         const updateKeys = keys.filter((k) => !conflict.includes(k));
         const sql = `INSERT INTO ${table} (${keys.map(quoteIdent).join(", ")}) VALUES (${keys.map(() => "?").join(", ")}) ON CONFLICT(${conflict.map(quoteIdent).join(", ")}) DO UPDATE SET ${updateKeys.map((k) => `${quoteIdent(k)} = excluded.${quoteIdent(k)}`).join(", ")}`;

@@ -1,5 +1,5 @@
 ﻿import "server-only";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { dbExecute, dbQuery, dbQueryOne } from "@/lib/db/client";
 import { signPayload, verifyPayload } from "@/lib/security";
 
@@ -26,14 +26,23 @@ export async function uploadPrivateObject({
   body: Buffer;
   contentType: string;
 }) {
-  const id = randomUUID();
   const ownerId = path.split("/")[0] || null;
+  const sha256 = createHash("sha256").update(body).digest("hex");
   await dbExecute(
-    `INSERT INTO media_objects (id, bucket, path, owner_user_id, content_type, byte_size, bytes, created_at)
+    `INSERT INTO media_objects (path, bucket, owner_id, content_type, size_bytes, sha256, data, created_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-    [id, bucket, path, ownerId, contentType, body.byteLength, new Uint8Array(body), new Date().toISOString()],
+    [path, bucket, ownerId, contentType, body.byteLength, sha256, new Uint8Array(body), new Date().toISOString()],
   );
   return path;
+}
+
+export async function getMediaObject(bucket: StorageBucket | string, path: string) {
+  const row = await dbQueryOne(
+    "SELECT content_type, data FROM media_objects WHERE bucket = ? AND path = ?",
+    [bucket, path],
+  ) as { content_type: string; data: unknown } | null;
+  if (!row) return null;
+  return { content_type: row.content_type, bytes: row.data as Uint8Array };
 }
 
 export async function removePrivateObjects(bucket: StorageBucket, paths: string[]) {
@@ -43,6 +52,18 @@ export async function removePrivateObjects(bucket: StorageBucket, paths: string[
       console.error("[storage] remove failed", { bucket, path, error });
     });
   }
+}
+
+export function signedUrl(path: string, bucket: StorageBucket, expiresInSeconds = 3600) {
+  return signMediaUrl(bucket, path, expiresInSeconds);
+}
+
+export async function signedUrlMap(paths: Array<string | null | undefined>, bucket: StorageBucket) {
+  const result = new Map<string, string>();
+  for (const path of paths) {
+    if (path) result.set(path, signMediaUrl(bucket, path, 3600));
+  }
+  return result;
 }
 
 type MediaTokenPayload = { bucket: string; path: string; exp: number };
@@ -56,42 +77,4 @@ export function verifyMediaToken(token: string): { bucket: string; path: string 
   const payload = verifyPayload<MediaTokenPayload>(token);
   if (!payload || typeof payload.bucket !== "string" || typeof payload.path !== "string") return null;
   return { bucket: payload.bucket, path: payload.path };
-}
-
-export async function signedUrlMap(
-  paths: Array<string | null | undefined>,
-  bucket: StorageBucket = STORAGE_BUCKETS.profilePhotos,
-  expiresInSeconds = 3600,
-): Promise<Map<string, string>> {
-  const unique = Array.from(new Set(paths.filter((path): path is string => Boolean(path))));
-  const result = new Map<string, string>();
-  if (unique.length === 0) return result;
-
-  // Only sign paths that actually exist to avoid broken image links.
-  const rows = await dbQuery(
-    `SELECT path FROM media_objects WHERE bucket = ? AND path IN (${unique.map(() => "?").join(", ")})`,
-    [bucket, ...unique],
-  );
-  const existing = new Set(rows.map((r) => String(r.path)));
-  for (const path of unique) {
-    if (existing.has(path)) result.set(path, signMediaUrl(bucket, path, expiresInSeconds));
-  }
-  return result;
-}
-
-export async function signedUrl(
-  path: string | null | undefined,
-  bucket: StorageBucket = STORAGE_BUCKETS.profilePhotos,
-  expiresInSeconds = 3600,
-) {
-  if (!path) return null;
-  const map = await signedUrlMap([path], bucket, expiresInSeconds);
-  return map.get(path) ?? null;
-}
-
-export async function getMediaObject(bucket: string, path: string) {
-  return dbQueryOne(
-    "SELECT bucket, path, content_type, byte_size, bytes FROM media_objects WHERE bucket = ? AND path = ?",
-    [bucket, path],
-  );
 }

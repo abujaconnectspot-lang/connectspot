@@ -19,7 +19,7 @@ import { getSiteSettings } from "@/lib/data/settings";
 import { OG_IMAGE } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/utils";
 
-const title = "Abuja Hook Spot — Verified dating, real dates";
+const title = "Abuja Connect Spot — Verified dating, real dates";
 const description =
   "Verification-first dating for adults in Nigeria, United States, United Kingdom, Canada, Ghana, South Africa and other supported countries. Real profiles, private chat and video dates. Build your profile free.";
 

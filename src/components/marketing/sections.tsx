@@ -81,7 +81,7 @@ export function Hero() {
           <PillBadge>Verification-first dating</PillBadge>
 
           <h1 className="mt-6 font-heading text-[2.6rem] font-bold leading-[1.06] tracking-[-0.04em] text-foreground sm:text-6xl lg:text-[4rem]">
-            Abuja Hook Spot – Where Love Meets Abuja, Lagos &amp; Beyond
+            Abuja Connect Spot – Where Love Meets Abuja, Lagos &amp; Beyond
           </h1>
 
           <p className="mt-6 max-w-xl text-[15.5px] leading-relaxed text-muted sm:text-lg">

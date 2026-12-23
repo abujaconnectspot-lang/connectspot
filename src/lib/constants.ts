@@ -13,8 +13,8 @@ function resolveSiteUrl() {
 }
 
 export const SITE = {
-  name: "Abuja Hook Spot",
-  shortName: "AHS",
+  name: "Abuja Connect Spot",
+  shortName: "ACS",
   tagline: "Where love meets Nigeria and beyond.",
   description:
     "A verification-first dating space for adults in Nigeria, United States, United Kingdom, Canada, Ghana, South Africa and other supported countries. Meet intentional singles through real profiles, private chat and in-app video dates.",

@@ -235,6 +235,7 @@ function ProfileCard({
               {candidate.display_name ?? "Member"}
               {candidate.age ? <span className="font-normal text-white/80">, {candidate.age}</span> : null}
             </h2>
+            {candidate.verified_selfie || candidate.verified_id ? <VerifiedBadge idVerified={candidate.verified_id && !candidate.verified_selfie} /> : null}
             {candidate.liked_you ? <Sparkles className="size-4 text-primary" aria-hidden="true" /> : null}
           </div>
           <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/85">

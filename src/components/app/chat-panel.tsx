@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Info, Send, Video } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
+import { Badge, VerifiedBadge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { inputClasses } from "@/components/ui/form";
 import { useToast } from "@/components/ui/toast";
@@ -170,8 +170,10 @@ export function ChatPanel({
         </Link>
         <div className="min-w-0 flex-1">
           <Link href={`/app/people/${otherUser.id}`} className="flex items-center gap-1.5 truncate text-sm font-bold text-white hover:text-primary-soft">
-            {otherUser.display_name ?? "Member"}
-            {otherUser.verified_id ? <Badge variant="soft">ID</Badge> : null}
+            <span className="truncate">{otherUser.display_name ?? "Member"}</span>
+            {otherUser.verified_selfie || otherUser.verified_id ? (
+              <VerifiedBadge idVerified={otherUser.verified_id && !otherUser.verified_selfie} />
+            ) : null}
           </Link>
           <p className="truncate text-xs text-muted-2">
             {otherUser.area ?? "Abuja"}

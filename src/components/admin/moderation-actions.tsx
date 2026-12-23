@@ -317,3 +317,93 @@ export function UserActions({
     </>
   );
 }
+export function VerificationActions({
+  requestId,
+  status,
+}: {
+  requestId: string;
+  status: "pending" | "approved" | "rejected" | "revoked";
+}) {
+  const { pending, run } = useModerationMutation();
+  const [mode, setMode] = useState<"approve" | "reject" | "revoke" | null>(null);
+  const [note, setNote] = useState("");
+
+  async function submit(action: "approve" | "reject" | "revoke") {
+    if ((action === "reject" || action === "revoke") && !note.trim()) {
+      // UI guard; server enforces too.
+      return;
+    }
+    const success = await run(
+      "/api/admin/verifications",
+      { request_id: requestId, action, note: note.trim() || undefined },
+      action === "approve" ? "Verification approved" : action === "reject" ? "Verification rejected" : "Verification revoked",
+    );
+    if (success) {
+      setMode(null);
+      setNote("");
+    }
+  }
+
+  return (
+    <>
+      <div className="flex flex-wrap gap-1.5">
+        {status === "pending" ? (
+          <>
+            <Button size="sm" leftIcon={<Check className="size-3.5" />} onClick={() => setMode("approve")}>
+              Approve
+            </Button>
+            <Button size="sm" variant="ghost" leftIcon={<X className="size-3.5" />} onClick={() => setMode("reject")}>
+              Reject
+            </Button>
+          </>
+        ) : null}
+        {status === "approved" ? (
+          <Button size="sm" variant="danger" onClick={() => setMode("revoke")}>
+            Revoke badge
+          </Button>
+        ) : null}
+      </div>
+
+      <Modal
+        open={mode !== null}
+        onClose={() => setMode(null)}
+        title={mode === "approve" ? "Approve verification" : mode === "reject" ? "Reject verification" : "Revoke verification badge"}
+        description={
+          mode === "approve"
+            ? "This will grant the verified badge and notify the member."
+            : mode === "reject"
+              ? "Provide a clear rejection reason. The member will be notified and can resubmit."
+              : "This removes the verified badge from the member's profile and notifies them. Provide a reason."
+        }
+        footer={
+          <>
+            <Button variant="ghost" onClick={() => setMode(null)}>Cancel</Button>
+            <Button
+              variant={mode === "approve" ? "primary" : "danger"}
+              loading={pending}
+              disabled={(mode === "reject" || mode === "revoke") && !note.trim()}
+              onClick={() => mode && submit(mode)}
+            >
+              {mode === "approve" ? "Approve" : mode === "reject" ? "Reject" : "Revoke badge"}
+            </Button>
+          </>
+        }
+      >
+        <Field
+          label={mode === "approve" ? "Note to member" : mode === "reject" ? "Rejection reason" : "Revocation reason"}
+          htmlFor="verification-note"
+          optional={mode === "approve"}
+        >
+          <Textarea
+            id="verification-note"
+            rows={3}
+            maxLength={1000}
+            value={note}
+            onChange={(event) => setNote(event.target.value)}
+            placeholder={mode === "reject" ? "e.g. Face does not match profile photos, or pose prompt not followed." : mode === "revoke" ? "Explain why the badge is being removed." : "Optional note"}
+          />
+        </Field>
+      </Modal>
+    </>
+  );
+}

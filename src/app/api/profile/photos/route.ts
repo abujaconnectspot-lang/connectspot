@@ -1,12 +1,96 @@
-import { getApiSession, jsonOk, handleApiError, ApiError, assertContentLength } from "@/lib/api";
+﻿import { getApiSession, jsonOk, handleApiError, ApiError, assertContentLength } from "@/lib/api";
 import { processImage, MAX_IMAGE_BYTES } from "@/lib/images";
 import { buildStoragePath, removePrivateObjects, signedUrlMap, STORAGE_BUCKETS, uploadPrivateObject } from "@/lib/storage";
 import { moderateImage } from "@/lib/moderation";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { MAX_PHOTOS } from "@/lib/constants";
 import { isSupabaseAdminConfigured } from "@/lib/server/env";
+import { randomUUID } from "node:crypto";
 
 export const dynamic = "force-dynamic";
+
+async function getPrimaryApprovedPhotoPath(admin: ReturnType<typeof createSupabaseAdminClient>, userId: string) {
+  const { data } = await admin
+    .from("photos")
+    .select("path")
+    .eq("user_id", userId)
+    .eq("moderation_status", "approved")
+    .order("position", { ascending: true })
+    .limit(1)
+    .maybeSingle();
+  return (data?.path as string | undefined) ?? null;
+}
+
+async function requireReverificationIfPrimaryChanged(
+  admin: ReturnType<typeof createSupabaseAdminClient>,
+  userId: string,
+  previousPrimaryPath: string | null,
+) {
+  const { data: profile } = await admin
+    .from("profiles")
+    .select("id, verified_selfie")
+    .eq("id", userId)
+    .maybeSingle();
+  if (!profile?.verified_selfie) return;
+
+  const nextPrimary = await getPrimaryApprovedPhotoPath(admin, userId);
+  if (nextPrimary === previousPrimaryPath) return;
+
+  await admin.from("profiles").update({ verified_selfie: false }).eq("id", userId);
+
+  // Revoke the latest approved selfie verification so history reflects why badge was removed.
+  const { data: latestApproved } = await admin
+    .from("verification_requests")
+    .select("id")
+    .eq("user_id", userId)
+    .eq("type", "selfie")
+    .eq("status", "approved")
+    .order("reviewed_at", { ascending: false })
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  const now = new Date().toISOString();
+  const reason = "Primary profile photo changed. Please submit a new selfie for verification.";
+  if (latestApproved?.id) {
+    await admin
+      .from("verification_requests")
+      .update({
+        status: "revoked",
+        reviewed_at: now,
+        notes: reason,
+        rejection_reason: reason,
+      })
+      .eq("id", latestApproved.id);
+  } else {
+    await admin.from("verification_requests").insert({
+      id: randomUUID(),
+      user_id: userId,
+      type: "selfie",
+      media_path: "system://primary-photo-changed",
+      profile_photo_path: nextPrimary,
+      pose_prompt: null,
+      status: "revoked",
+      reviewed_at: now,
+      notes: reason,
+      rejection_reason: reason,
+    });
+  }
+
+  await admin.from("notifications").insert({
+    id: randomUUID(),
+    user_id: userId,
+    type: "verification",
+    payload: {
+      approved: false,
+      status: "revoked",
+      reason,
+      target: "/app/verification",
+    },
+    read_at: null,
+    created_at: now,
+  });
+}
 
 export async function POST(request: Request) {
   try {
@@ -80,6 +164,8 @@ export async function POST(request: Request) {
       url = urls.get(path) ?? null;
     }
 
+    // Uploading does not change the current primary, so no re-verification trigger here.
+
     return jsonOk({
       id: photo.id as string,
       url,
@@ -99,6 +185,7 @@ export async function DELETE(request: Request) {
     if (!id) throw new ApiError("Missing photo id.", 400);
 
     const admin = createSupabaseAdminClient();
+    const previousPrimary = await getPrimaryApprovedPhotoPath(admin, session.user.id);
     const { data: photo } = await admin
       .from("photos")
       .select("id, path, user_id")
@@ -109,6 +196,8 @@ export async function DELETE(request: Request) {
 
     await admin.from("photos").delete().eq("id", id);
     await removePrivateObjects(STORAGE_BUCKETS.profilePhotos, [photo.path as string]);
+
+    await requireReverificationIfPrimaryChanged(admin, session.user.id, previousPrimary);
 
     return jsonOk({ deleted: true });
   } catch (error) {
@@ -125,6 +214,7 @@ export async function PATCH(request: Request) {
     }
 
     const admin = createSupabaseAdminClient();
+    const previousPrimary = await getPrimaryApprovedPhotoPath(admin, session.user.id);
     const { data: photos } = await admin
       .from("photos")
       .select("id")
@@ -139,6 +229,8 @@ export async function PATCH(request: Request) {
         admin.from("photos").update({ position: Math.min(index, MAX_PHOTOS - 1) }).eq("id", id),
       ),
     );
+
+    await requireReverificationIfPrimaryChanged(admin, session.user.id, previousPrimary);
 
     return jsonOk({ reordered: true });
   } catch (error) {

@@ -38,24 +38,62 @@ export async function GET(request: Request) {
 
     let hardDeleted = 0;
     for (const row of pendingDeletion ?? []) {
-      const { error: deleteError } = await admin.auth.admin.deleteUser(row.id as string);
+      const userId = row.id as string;
+      // Privacy cleanup: remove any leftover private media objects for the account before hard delete.
+      await admin.from("media_objects").delete().eq("owner_id", userId);
+      const { error: deleteError } = await admin.auth.admin.deleteUser(userId);
       if (deleteError) {
-        console.error("[cron] hard delete failed", row.id, deleteError.message);
+        console.error("[cron] hard delete failed", userId, deleteError.message);
       } else {
         hardDeleted += 1;
       }
+    }
+
+    // Selfie verification retention policy:
+    // - Keep pending verification selfies until reviewed.
+    // - Keep resolved verification selfies for 30 days after review for safety/audit disputes.
+    // - After 30 days, delete the private media object and null the media_path reference.
+    const verificationRetentionCutoff = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+    const { data: expiredVerifications } = await admin
+      .from("verification_requests")
+      .select("id, media_path")
+      .in("status", ["approved", "rejected", "revoked"])
+      .not("media_path", "is", null)
+      .not("reviewed_at", "is", null)
+      .lt("reviewed_at", verificationRetentionCutoff)
+      .limit(200);
+
+    let verificationMediaDeleted = 0;
+    for (const row of expiredVerifications ?? []) {
+      const mediaPath = row.media_path as string | null;
+      const requestId = row.id as string;
+      if (!mediaPath) continue;
+      await admin.from("media_objects").delete().eq("path", mediaPath).eq("bucket", "verification");
+      const { error: clearError } = await admin
+        .from("verification_requests")
+        .update({ media_path: `deleted://${requestId}` })
+        .eq("id", requestId);
+      if (!clearError) verificationMediaDeleted += 1;
     }
 
     await admin.from("audit_log").insert({
       actor_id: null,
       action: "cron.housekeeping",
       target_type: "system",
-      metadata: { expired_subscriptions: expired ?? 0, hard_deleted_accounts: hardDeleted },
+      metadata: {
+        expired_subscriptions: expired ?? 0,
+        hard_deleted_accounts: hardDeleted,
+        verification_media_deleted: verificationMediaDeleted,
+      },
     });
 
     return NextResponse.json({
       ok: true,
-      data: { expired_subscriptions: expired ?? 0, hard_deleted_accounts: hardDeleted },
+      data: {
+        expired_subscriptions: expired ?? 0,
+        hard_deleted_accounts: hardDeleted,
+        verification_media_deleted: verificationMediaDeleted,
+      },
     });
   } catch (error) {
     console.error("[cron] housekeeping failed", error);

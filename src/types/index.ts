@@ -5,7 +5,7 @@ export type Intent = "serious" | "casual" | "friendship" | "marriage";
 export type LikeType = "like" | "super_like";
 export type MatchStatus = "active" | "unmatched";
 export type VerificationType = "selfie" | "id";
-export type VerificationStatus = "pending" | "approved" | "rejected";
+export type VerificationStatus = "pending" | "approved" | "rejected" | "revoked";
 export type ModerationStatus = "pending" | "approved" | "rejected";
 export type ReportTarget = "user" | "message" | "photo";
 export type ReportStatus = "open" | "reviewing" | "resolved" | "dismissed";
@@ -217,11 +217,13 @@ export interface VerificationRequest {
   user_id: string;
   type: VerificationType;
   media_path: string;
+  profile_photo_path: string | null;
   pose_prompt: string | null;
   status: VerificationStatus;
   reviewed_by: string | null;
   reviewed_at: string | null;
   notes: string | null;
+  rejection_reason: string | null;
   created_at: string;
 }
 

@@ -168,15 +168,31 @@ export async function sendMatchEmail(to: string, name: string, matchName: string
   });
 }
 
-export async function sendVerificationEmail(to: string, approved: boolean) {
+export async function sendVerificationEmail(
+  to: string,
+  outcome: "approved" | "rejected" | "revoked",
+  reason?: string | null,
+) {
+  const approved = outcome === "approved";
+  const revoked = outcome === "revoked";
   return sendEmail({
     to,
-    subject: approved ? "Your profile is verified" : "About your verification request",
+    subject: approved
+      ? "Your profile is verified"
+      : revoked
+        ? "Your verification badge was removed"
+        : "About your verification request",
     html: emailLayout({
-      title: approved ? "You're verified" : "We could not verify this request",
+      title: approved
+        ? "You're verified"
+        : revoked
+          ? "Verification badge removed"
+          : "We could not verify this request",
       intro: approved
         ? "Your selfie verification was approved. Your verified badge now appears on your profile."
-        : "We could not approve your last verification request. This can happen when the selfie does not match your photos or the pose prompt is unclear. You can try again from your account.",
+        : revoked
+          ? `Your selfie verification badge was removed by our moderation team.${reason ? ` Reason: ${reason}` : ""} If you believe this was a mistake, you can submit a new verification request.`
+          : `We could not approve your last verification request.${reason ? ` Reason: ${reason}` : " This can happen when the selfie does not match your photos or the pose prompt is unclear."} You can try again from your account.`,
       ctaLabel: "Open verification",
       ctaUrl: `${serverEnv.siteUrl}/app/verification`,
     }),

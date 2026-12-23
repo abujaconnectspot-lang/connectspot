@@ -122,9 +122,53 @@ export async function getAdminReports(status: "open" | "reviewing" | "resolved" 
   }));
 }
 
-export async function getPendingVerifications(): Promise<
-  Array<VerificationRequest & { profile: PublicProfile | null; media_url: string | null }>
-> {
+export type VerificationQueueItem = VerificationRequest & {
+  profile: PublicProfile | null;
+  media_url: string | null;
+  profile_photo_url: string | null;
+  reviewer_name: string | null;
+};
+
+async function hydrateVerificationRows(rows: VerificationRequest[]): Promise<VerificationQueueItem[]> {
+  const admin = createSupabaseAdminClient();
+  const userIds = Array.from(new Set(rows.map((row: any) => row.user_id).filter(Boolean)));
+  const reviewerIds = Array.from(new Set(rows.map((row: any) => row.reviewed_by).filter((id): id is string => Boolean(id))));
+
+  // Resolve current primary approved profile photo for comparison (fallback when profile_photo_path missing).
+  const { data: photoRows } = userIds.length > 0
+    ? await admin
+        .from("photos")
+        .select("user_id, path, position")
+        .in("user_id", userIds)
+        .eq("moderation_status", "approved")
+        .order("position", { ascending: true })
+    : { data: [] as any[] };
+  const primaryPhotoByUser = new Map<string, string>();
+  for (const row of (photoRows ?? []) as Array<{ user_id: string; path: string }>) {
+    if (!primaryPhotoByUser.has(row.user_id)) primaryPhotoByUser.set(row.user_id, row.path);
+  }
+
+  const profilePhotoPaths = rows.map((row: any) => row.profile_photo_path || primaryPhotoByUser.get(row.user_id) || null);
+  const [profiles, selfieUrls, profilePhotoUrls, reviewerProfiles] = await Promise.all([
+    profilesById(Array.from(new Set([...userIds, ...reviewerIds]))),
+    signPaths(rows.map((row: any) => row.media_path).filter((p: string) => p && !String(p).startsWith("deleted://")), STORAGE_BUCKETS.verification),
+    signPaths(profilePhotoPaths.filter((p: string | null): p is string => Boolean(p)), STORAGE_BUCKETS.profilePhotos),
+    profilesById(reviewerIds),
+  ]);
+
+  return rows.map((row: any) => {
+    const profilePhotoPath = row.profile_photo_path || primaryPhotoByUser.get(row.user_id) || null;
+    return {
+      ...row,
+      profile: profiles.get(row.user_id) ?? null,
+      media_url: row.media_path && !String(row.media_path).startsWith("deleted://") ? (selfieUrls.get(row.media_path) ?? null) : null,
+      profile_photo_url: profilePhotoPath ? (profilePhotoUrls.get(profilePhotoPath) ?? null) : null,
+      reviewer_name: row.reviewed_by ? (reviewerProfiles.get(row.reviewed_by)?.display_name ?? null) : null,
+    };
+  });
+}
+
+export async function getPendingVerifications(): Promise<VerificationQueueItem[]> {
   const admin = createSupabaseAdminClient();
   const { data } = await admin
     .from("verification_requests")
@@ -132,16 +176,19 @@ export async function getPendingVerifications(): Promise<
     .eq("status", "pending")
     .order("created_at", { ascending: true })
     .limit(100);
-  const rows = (data ?? []) as VerificationRequest[];
-  const [profiles, urls] = await Promise.all([
-    profilesById(Array.from(new Set(rows.map((row: any) => row.user_id)))),
-    signPaths(rows.map((row: any) => row.media_path), STORAGE_BUCKETS.verification),
-  ]);
-  return rows.map((row: any) => ({
-    ...row,
-    profile: profiles.get(row.user_id) ?? null,
-    media_url: urls.get(row.media_path) ?? null,
-  }));
+  return hydrateVerificationRows((data ?? []) as VerificationRequest[]);
+}
+
+export async function getVerificationHistory(limit = 100): Promise<VerificationQueueItem[]> {
+  const admin = createSupabaseAdminClient();
+  const { data } = await admin
+    .from("verification_requests")
+    .select("*")
+    .neq("status", "pending")
+    .order("reviewed_at", { ascending: false })
+    .order("created_at", { ascending: false })
+    .limit(limit);
+  return hydrateVerificationRows((data ?? []) as VerificationRequest[]);
 }
 
 export async function getPendingPhotos(): Promise<Array<Photo & { profile: PublicProfile | null }>> {

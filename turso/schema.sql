@@ -276,16 +276,19 @@ CREATE TABLE IF NOT EXISTS verification_requests (
   user_id     TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
   type        TEXT NOT NULL CHECK (type IN ('selfie','id')),
   media_path  TEXT NOT NULL,
+  profile_photo_path TEXT,
   pose_prompt TEXT,
-  status      TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','approved','rejected')),
+  status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','approved','rejected','revoked')),
   reviewed_by TEXT REFERENCES profiles(id) ON DELETE SET NULL,
   reviewed_at TEXT,
   notes       TEXT,
+  rejection_reason TEXT,
   created_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 );
 
 CREATE INDEX IF NOT EXISTS verification_requests_status_idx ON verification_requests(status, created_at);
 CREATE INDEX IF NOT EXISTS verification_requests_user_idx ON verification_requests(user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS verification_requests_user_status_idx ON verification_requests(user_id, status, created_at DESC);
 
 CREATE TABLE IF NOT EXISTS saved_profiles (
   id            TEXT PRIMARY KEY,

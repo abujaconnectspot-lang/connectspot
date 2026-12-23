@@ -73,9 +73,14 @@ export default async function LikesPage() {
               <div key={candidate.id} className="flex items-center gap-3 p-3.5">
                 <Avatar name={candidate.display_name} src={candidate.primary_photo_url} id={candidate.id} size="md" />
                 <div className="min-w-0 flex-1">
-                  <Link href={`/app/people/${candidate.id}`} className="truncate text-sm font-semibold text-white hover:text-primary-soft">
-                    {candidate.display_name ?? "Member"}
-                    {candidate.age ? <span className="font-normal text-muted">, {candidate.age}</span> : null}
+                  <Link href={`/app/people/${candidate.id}`} className="inline-flex items-center gap-1.5 truncate text-sm font-semibold text-white hover:text-primary-soft">
+                    <span className="truncate">
+                      {candidate.display_name ?? "Member"}
+                      {candidate.age ? <span className="font-normal text-muted">, {candidate.age}</span> : null}
+                    </span>
+                    {candidate.verified_selfie || candidate.verified_id ? (
+                      <VerifiedBadge idVerified={candidate.verified_id && !candidate.verified_selfie} />
+                    ) : null}
                   </Link>
                   <p className="truncate text-xs text-muted-2">
                     {candidate.area ?? "Abuja"}

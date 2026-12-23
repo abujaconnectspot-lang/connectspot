@@ -185,8 +185,23 @@ export const adminModerationSchema = z.object({
 
 export const adminVerificationSchema = z.object({
   request_id: z.string().uuid(),
-  action: z.enum(["approve", "reject"]),
+  action: z.enum(["approve", "reject", "revoke"]),
   note: z.string().trim().max(1000).optional(),
+}).superRefine((value, ctx) => {
+  if (value.action === "reject" && !value.note?.trim()) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ["note"],
+      message: "Please provide a rejection reason so the member knows what to fix.",
+    });
+  }
+  if (value.action === "revoke" && !value.note?.trim()) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ["note"],
+      message: "Please provide a reason for revoking this badge.",
+    });
+  }
 });
 
 export const adminReportSchema = z.object({

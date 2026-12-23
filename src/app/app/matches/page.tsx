@@ -4,7 +4,7 @@ import { MessageCircle } from "lucide-react";
 import { requireVerified } from "@/lib/auth/session";
 import { getMatches } from "@/lib/data/app";
 import { Avatar } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
+import { Badge, VerifiedBadge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/feedback";
 import { timeAgo, truncate } from "@/lib/utils";
@@ -65,8 +65,11 @@ export default async function MatchesPage() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="truncate font-semibold text-white">
-                      {match.other_user.display_name ?? "Member"}
+                    <p className="flex min-w-0 items-center gap-1.5 truncate font-semibold text-white">
+                      <span className="truncate">{match.other_user.display_name ?? "Member"}</span>
+                      {match.other_user.verified_selfie || match.other_user.verified_id ? (
+                        <VerifiedBadge idVerified={match.other_user.verified_id && !match.other_user.verified_selfie} />
+                      ) : null}
                     </p>
                     <span className="shrink-0 text-[11px] text-muted-2">
                       {match.last_message_at ? timeAgo(match.last_message_at) : timeAgo(match.created_at)}

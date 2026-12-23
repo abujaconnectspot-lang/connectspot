@@ -2,7 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import { ArrowDown, ArrowUp, ImagePlus, Loader2, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, BadgeCheck, ImagePlus, Loader2, Trash2 } from "lucide-react";
+import Link from "next/link";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -235,6 +236,35 @@ export function ProfileEditor({
   return (
     <div className="grid gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">
       <div className="space-y-4">
+        <Card>
+          <CardHeader className="p-5">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-heading text-base font-bold text-white">Verification</h2>
+              <Badge variant={profile.verified_selfie ? "success" : "warning"}>
+                {profile.verified_selfie ? "Verified" : "Not verified"}
+              </Badge>
+            </div>
+            <p className="mt-1 text-xs leading-relaxed text-muted-2">
+              Get a blue verified badge by taking a live selfie that matches your profile photo.
+            </p>
+          </CardHeader>
+          <CardBody className="p-5 pt-0">
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/app/verification"
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-ink transition hover:brightness-110"
+              >
+                <BadgeCheck className="size-4" aria-hidden="true" />
+                {profile.verified_selfie ? "Manage verification" : "Get Verified"}
+              </Link>
+              {profile.verified_selfie ? (
+                <span className="text-xs text-success">Your selfie badge is active.</span>
+              ) : (
+                <span className="text-xs text-muted-2">Manual review by our team.</span>
+              )}
+            </div>
+          </CardBody>
+        </Card>
         <Card>
           <CardHeader className="p-5">
             <div className="flex items-center justify-between gap-2">

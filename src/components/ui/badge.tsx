@@ -1,4 +1,6 @@
-import type { HTMLAttributes, ReactNode } from "react";
+﻿"use client";
+
+import { useState, type HTMLAttributes, type ReactNode } from "react";
 import { BadgeCheck, Gem, ShieldCheck, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -57,18 +59,28 @@ export function VerifiedBadge({
   showLabel?: boolean;
   className?: string;
 }) {
+  const [open, setOpen] = useState(false);
+  const label = idVerified ? "ID verified" : "Selfie verified";
   return (
-    <span
+    <button
+      type="button"
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setOpen((v) => !v);
+      }}
       className={cn(
-        "inline-flex items-center gap-1 rounded-full bg-primary/15 text-primary-soft",
-        showLabel ? "px-2 py-1 text-[11px] font-semibold" : "p-1",
+        "inline-flex items-center gap-1 rounded-full bg-sky-500/15 text-sky-400 ring-1 ring-sky-400/25 transition hover:bg-sky-500/20",
+        showLabel || open ? "px-2 py-1 text-[11px] font-semibold" : "p-1",
         className,
       )}
-      title={idVerified ? "ID verified" : "Selfie verified"}
+      title={label}
+      aria-label={label}
+      aria-pressed={open}
     >
       <BadgeCheck className="size-4" aria-hidden="true" />
-      {showLabel ? <span>{idVerified ? "ID verified" : "Verified"}</span> : <span className="sr-only">{idVerified ? "ID verified" : "Selfie verified"}</span>}
-    </span>
+      {showLabel || open ? <span>{label}</span> : <span className="sr-only">{label}</span>}
+    </button>
   );
 }
 
